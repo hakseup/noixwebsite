@@ -31,9 +31,9 @@ function Header({route}){
  </header>;
 }
 
-function Hero({title,subtitle,kicker,aside}){
- return <section className="hero"><div className="wrap hero-inner">
-  <div>{kicker&&<p className="hand hero-kicker">{kicker}</p>}<h1 className="hand">{title}</h1>{subtitle&&<p className="hero-sub">{subtitle}</p>}</div>
+function Hero({title,subtitle,kicker,aside,className=''}){
+ return <section className={'hero '+className}><div className="wrap hero-inner">
+  <div className="hero-copy">{kicker&&<p className="hand hero-kicker">{kicker}</p>}<h1 className="hand">{title}</h1>{subtitle&&<p className="hero-sub">{subtitle}</p>}</div>
   {aside&&<div className="hero-aside">{aside}</div>}
  </div></section>;
 }
@@ -51,7 +51,7 @@ function Home(){
  const stats=useMemo(()=>overview(BANKS,account.user?.id),[account.user?.id]);
  const name=account.user?.email?.split('@')[0];
  return <>
-  <Hero title={<>{HERO.line1}<br/>{HERO.line2}</>} subtitle={`你好${name?' '+name:''}，今天想从哪里开始？`}
+  <Hero className="home-hero" title={<>{HERO.line1}<br/>{' '}{HERO.line2}</>} subtitle={`你好${name?' '+name:''}，今天想从哪里开始？`}
    aside={<><p className="hand hero-date">{frDate()}</p><p>连续学习 {stats.streak} 天 · 本周学习 {stats.thisWeek} 天 · 已练 {stats.practiced} 组题</p></>}/>
   <main className="grid-bg"><div className="wrap home-grid">
    <section className="card bank-card">
