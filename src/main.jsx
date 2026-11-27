@@ -18,11 +18,11 @@ function Header({route}){
  const account=useAccount(),[open,setOpen]=useState(false),[q,setQ]=useState('');
  useEffect(()=>setOpen(false),[route]);
  const initial=(account.user?.email||'').slice(0,1).toUpperCase()||'N';
- return <header className="site-header">
+ return <header className={'site-header'+(open?' nav-open':'')}>
   <a className="brand" href="#/" aria-label="胡桃法语首页"><img src="/images/logo.png" alt="" width="46" height="46"/><span><b>胡桃法语</b><small className="hand">Noix · le français</small></span></a>
-  <button className="icon-btn nav-toggle" aria-label={open?'关闭导航':'打开导航'} aria-expanded={open} onClick={()=>setOpen(v=>!v)}>{open?<X size={20}/>:<Menu size={20}/>}</button>
-  <nav className={'main-nav'+(open?' open':'')} aria-label="主导航">
-   {NAV.map(n=><a key={n.id} href={'#/'+n.id} className={route===n.id?'active':''} aria-current={route===n.id?'page':undefined}>{n.zh}<small className="hand">{n.fr}</small></a>)}
+  <button className="icon-btn nav-toggle" aria-label={open?'关闭导航':'打开导航'} aria-expanded={open} aria-controls="portal-navigation" onClick={()=>setOpen(v=>!v)}>{open?<X size={20}/>:<Menu size={20}/>}</button>
+  <nav id="portal-navigation" className={'main-nav'+(open?' open':'')} aria-label="主导航">
+   {NAV.map(n=><a key={n.id} href={'#/'+n.id} onClick={()=>setOpen(false)} className={route===n.id?'active':''} aria-current={route===n.id?'page':undefined}>{n.zh}<small className="hand">{n.fr}</small></a>)}
   </nav>
   <form className="search" role="search" onSubmit={e=>{e.preventDefault();location.hash='#/recherche?q='+encodeURIComponent(q.trim());}}>
    <Search size={16} aria-hidden="true"/><input aria-label="搜索" placeholder="搜索语法、词汇、文章" value={q} onChange={e=>setQ(e.target.value)}/>
