@@ -1,4 +1,4 @@
-import React,{useState,useEffect,useRef,useMemo,useLayoutEffect} from 'react';
+import React,{useState,useEffect,useRef,useMemo} from 'react';
 import {createRoot} from 'react-dom/client';
 import {Headphones,AudioLines,BookOpen,PenLine,Mic,ArrowUpRight,ArrowRight,ArrowLeft,Search,Bookmark,NotebookPen,Library,SlidersHorizontal,ChevronDown,ChevronRight,Check,CheckCircle2,XCircle,Clock3,Flame,Sparkles,Play,Pause,RotateCcw,RotateCw,Highlighter,MessageSquarePlus,X,Download,Upload,Settings,Menu,Volume2,FileText,Plus,Minus,Trash2,Eye,EyeOff,PanelLeftClose,CheckCheck,AlertCircle,Target,Leaf,Heart,Maximize2,Minimize2} from 'lucide-react';
 import {CATEGORIES,TOPICS,EMPTY_STATE,STORAGE_KEY,readStored,gradeExercise,annotationParts,wordCount,dateKey,streak,validImport,downloadJson,downloadText} from './lib.js';
@@ -20,12 +20,14 @@ import {PlatformProvider,usePlatform,Paywall,useCloudProgress} from './platform.
 import {reconcileAnnotations} from './annotation-utils.js';
 import './responsive.css';
 
+import '../../shared/bank-sidebar.css';
+
 const ICONS={headphones:Headphones,audio:AudioLines,book:BookOpen,pen:PenLine,mic:Mic};
 const category=id=>CATEGORIES.find(c=>c.id===id)||CATEGORIES[0];
 const preserveSelection=e=>{const s=getSelection();if(s&&!s.isCollapsed&&s.rangeCount&&e.currentTarget.contains(s.getRangeAt(0).commonAncestorContainer))e.preventDefault();};
 
 const imageAsset=name=>window.__NOIX_EMBEDDED_IMAGES__?.[name]||import.meta.env.BASE_URL+'images/'+name;
-function Walnut({small=false}){const logo=useRef(null);useLayoutEffect(()=>{if(small)return;const img=logo.current,side=img?.closest('.sidebar');if(!side)return;const fit=()=>{const last=side.lastElementChild;if(!last||!side.clientHeight)return;const c=getComputedStyle(side),used=last.offsetTop+last.offsetHeight+parseFloat(c.paddingBottom),size=Math.max(64,Math.min(side.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight),img.offsetHeight+side.clientHeight-used));img.style.width=size+'px';img.style.height=size+'px';};const frame=requestAnimationFrame(fit);document.fonts.ready.then(fit);window.addEventListener('resize',fit);const observer=new ResizeObserver(fit);observer.observe(side);observer.observe(side.lastElementChild);return()=>{cancelAnimationFrame(frame);observer.disconnect();window.removeEventListener('resize',fit);};},[small]);return <img ref={logo} className={'walnut-logo '+(small?'small':'')} src={imageAsset('hutao-logo.png')} alt="胡桃法语 · Français"/>;}
+function Walnut({small=false}){return <img className={'walnut-logo'+(small?' small':'')} src={imageAsset('hutao-logo.png')} alt="胡桃法语 · Français"/>;}
 function HomeHero({counts,nav,exercises,state}){
  const pool=useMemo(()=>{
   const marked=Object.entries(state.annotations).flatMap(([id,marks])=>marks.filter(m=>m.text?.trim()).map(m=>({fr:m.text,zh:m.note||'',source:exercises.find(e=>e.id===id)?.titleZh||'我的单词本'})));

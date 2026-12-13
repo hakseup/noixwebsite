@@ -3,6 +3,8 @@ import {gateway,fail,identity,setSession,sameOrigin,privatePath} from '../cloud/
 const catalog=JSON.parse(readFileSync(new URL('../cloud/catalog.json',import.meta.url)));
 const build=JSON.parse(readFileSync(new URL('../cloud/build.json',import.meta.url)));
 const contentRevisions=JSON.parse(readFileSync(new URL('../cloud/content-revisions.json',import.meta.url)));
+const c1Pdfs=JSON.parse(readFileSync(new URL('../cloud/c1-pdf-downloads.json',import.meta.url)));
+const c1PdfNames=new Map([...c1Pdfs.resources,...c1Pdfs.sections.flatMap(section=>section.files)].map(file=>[file.asset,file.filename]));
 const BANKS=['c1'];
 const defaultRelease={version:'1.0.0',notes:'邮箱账号、兑换码与云端学习记录。',build:build.id};
 export default async function handler(req,res){
@@ -13,9 +15,9 @@ export default async function handler(req,res){
   if(!['GET','POST','PUT','HEAD'].includes(method))fail('不支持此操作。',405);
   if(!['GET','HEAD'].includes(method)){sameOrigin(req);if(!String(req.headers['content-type']).startsWith('application/json'))fail('请求格式错误。',415);}
   let body=req.body||{};if(typeof body==='string'){if(Buffer.byteLength(body)>4100000)fail('内容过大。',413);body=JSON.parse(body);}
+  if(path==='catalog'&&method==='GET')return send(catalog);
   const sb=gateway();const rpc=(name,args={},token)=>sb('/rest/v1/rpc/'+name,{method:'POST',body:args,token});
   const news=async token=>{const [notices,settings]=await Promise.all([sb('/rest/v1/noix_notices?select=*&order=published_at.desc&limit=50',{token}),sb('/rest/v1/noix_settings?select=value&key=eq.release',{token})]);return {notices:notices.map(n=>({...n,published:Date.parse(n.published_at)})),release:{...defaultRelease,...settings[0]?.value,build:build.id}};};
-  if(path==='catalog'&&method==='GET')return send(catalog);
   if(path==='news'&&method==='GET')return send(await news());
   if(['register','forgot','login'].includes(path)&&method==='POST'){
    if(typeof body.email!=='string'||!/^\S+@\S+\.\S+$/.test(body.email)||body.email.length>254)fail('请输入有效邮箱。');
@@ -66,10 +68,14 @@ export default async function handler(req,res){
    if(!contentRevisions.categories.includes(part))fail('未找到此内容。',404);
    return send(JSON.parse(readFileSync(new URL('../cloud/revisions-'+part+'.json',import.meta.url))));
   }
-  const asset=privatePath('/'+path);
+  const c1Asset=path.startsWith('c1-pdfs/')?path.slice('c1-pdfs/'.length):null;
+  const filename=c1Asset&&c1PdfNames.get(c1Asset);
+  const asset=filename?'c1-pdfs/'+c1Asset:privatePath('/'+path);
   if(asset&&['GET','HEAD'].includes(method)){
    const signed=await sb('/storage/v1/object/sign/noix-private/'+asset.split('/').map(encodeURIComponent).join('/'),{method:'POST',token,body:{expiresIn:120}});
-   res.statusCode=302;res.setHeader('Location',process.env.SUPABASE_URL+'/storage/v1'+signed.signedURL);return res.end();
+   const location=new URL(process.env.SUPABASE_URL+'/storage/v1'+signed.signedURL);
+   if(filename)location.searchParams.set('download',filename);
+   res.statusCode=302;res.setHeader('Location',location.href);return res.end();
   }
   fail('未找到此内容。',404);
  }catch(error){send({error:error.status?error.message:'服务暂时无法连接，请稍后重试。'},error.status||503);}

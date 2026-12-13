@@ -18,7 +18,7 @@ const isEmpty=s=>equal(s,EMPTY_STATE);
 export class StudyStore{
  constructor({storage,fetcher=fetch,enabled=false,delay=900}={}){
   this.storage=storage;this.fetcher=(...args)=>fetcher.call(globalThis,...args);this.enabled=enabled;this.delay=delay;this.listeners=new Set();this.key=STORAGE_KEY;this.epoch=0;this.version=0;this.base=copy(EMPTY_STATE);this.ready=false;
-  this.snapshot={study:this.readStudy(STORAGE_KEY)||copy(EMPTY_STATE),storageKey:STORAGE_KEY,storageError:false,user:null,status:'local',error:'',savedAt:null,conflict:null,guestAvailable:false,enabled};
+  this.snapshot={study:this.readStudy(STORAGE_KEY)||copy(EMPTY_STATE),storageKey:STORAGE_KEY,storageError:false,user:null,status:'local',error:'',savedAt:null,conflict:null,guestAvailable:false,enabled,entitled:false};
  }
  subscribe=fn=>{this.listeners.add(fn);return()=>this.listeners.delete(fn);};
  getSnapshot=()=>this.snapshot;
@@ -31,19 +31,25 @@ export class StudyStore{
   const r=await this.fetcher(path,{method,credentials:'same-origin',cache:'no-store',headers:{...(body?{'content-type':'application/json'}:{}),...(account?{'x-study-account':account}:{})},...(body?{body:JSON.stringify(body)}:{})});
   const data=await r.json().catch(()=>({}));if(!r.ok){const error=new Error(data.message||data.error||'暂时无法连接云端，请稍后重试。');error.status=r.status;error.data=data;throw error;}return data;
  }
- async init(){if(!this.enabled)return;try{const session=await this.request('/api/session');if(session?.user)await this.activate(session.user);}catch{this.emit({status:'local',error:'暂时无法检查登录状态，本机记录仍会保存。'});}}
+ async init(){if(!this.enabled)return;try{const session=await this.request('/api/session');if(session?.user)await this.activate(session.user,session.entitled===true);}catch{this.emit({status:'local',error:'暂时无法检查登录状态，本机记录仍会保存。'});}}
  async authenticate(mode,email,password){
   this.emit({error:'',status:'authenticating'});
   // 胡桃法语统一账号（Supabase）：注册需先完成邮箱验证，登录后与 B2 共用同一会话。
   try{
    const body={email:email.trim().toLowerCase(),password};
    if(mode==='register'){const data=await this.request('/api/register',{method:'POST',body});this.emit({status:'local',error:data.message||'请前往邮箱完成验证，然后返回登录。'});return;}
-   await this.request('/api/login',{method:'POST',body});const session=await this.request('/api/session');await this.activate(session.user);
+   await this.request('/api/login',{method:'POST',body});const session=await this.request('/api/session');await this.activate(session.user,session.entitled===true);
   }
   catch(error){this.emit({status:this.snapshot.user?'error':'local',error:error.status&&error.status<500&&error.message?error.message:(error.status?'登录未完成，请检查邮箱和密码后重试。':'暂时无法连接，请检查网络后重试。')});throw error;}
  }
- async activate(user){
-  if(!user?.id)throw Error('登录未完成，请重试。');const epoch=++this.epoch;this.expired=false;clearTimeout(this.timer);this.ready=false;this.emit({user,status:'loading',error:'',conflict:null});
+ async redeem(code){
+  const user=this.snapshot.user;
+  await this.request('/api/redeem',{method:'POST',body:{code}});
+  const session=await this.request('/api/session');
+  if(this.snapshot.user?.id===user?.id&&session.user?.id===user?.id)this.emit({entitled:session.entitled===true});
+ }
+ async activate(user,entitled=this.snapshot.entitled){
+  if(!user?.id)throw Error('登录未完成，请重试。');const epoch=++this.epoch;this.expired=false;clearTimeout(this.timer);this.ready=false;this.emit({user,entitled,status:'loading',error:'',conflict:null});
   try{
    const remote=await this.request('/api/study?bank=c1',{account:user.id});if(epoch!==this.epoch)return;if(remote.state&&!validImport(remote.state))throw Error('INVALID_BACKUP');
    const key=STORAGE_KEY+':user:'+user.id,cached=this.read(key),guest=this.readStudy(STORAGE_KEY)||copy(EMPTY_STATE);this.key=key;this.base=remote.state||copy(EMPTY_STATE);this.version=remote.version;
@@ -82,7 +88,7 @@ export class StudyStore{
   // Flush outstanding edits before a normal logout; never silently discard them.
   if(!clearDevice&&this.ready&&!this.snapshot.conflict){await this.flush();if(this.snapshot.status==='error'||this.snapshot.status==='pending'||this.inFlight)throw Error('还有记录等待备份，请先完成同步再退出。');}
   await this.request('/api/logout',{method:'POST',body:{}});++this.epoch;clearTimeout(this.timer);this.ready=false;if(clearDevice)this.storage.removeItem(this.key);
-  this.key=STORAGE_KEY;this.emit({study:this.readStudy(STORAGE_KEY)||copy(EMPTY_STATE),storageKey:STORAGE_KEY,user:null,status:'local',savedAt:null,error:'',conflict:null,guestAvailable:false});this.persist();
+  this.key=STORAGE_KEY;this.emit({study:this.readStudy(STORAGE_KEY)||copy(EMPTY_STATE),storageKey:STORAGE_KEY,user:null,entitled:false,status:'local',savedAt:null,error:'',conflict:null,guestAvailable:false});this.persist();
  }
  dispose(){clearTimeout(this.timer);++this.epoch;this.ready=false;}
 }

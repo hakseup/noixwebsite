@@ -1,0 +1,9 @@
+.sidebar {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.sidebar .brand .walnut-logo {
+  width: min(105px, 16dvh);
+  height: min(105px, 16dvh);
+  object-fit: contain;
+}

@@ -1,4 +1,4 @@
-import React,{useEffect,useMemo,useState} from 'react';
+import React,{useEffect,useMemo,useState,useRef,useLayoutEffect} from 'react';
 import {createRoot} from 'react-dom/client';
 import {Search,Volume2,Plus,Layers,FileText,Headphones,Users,ArrowRight,Lock,Menu,X,BookOpen,Repeat,Mic,Clock,PlayCircle,Video,CalendarDays,PenLine,Sparkles} from 'lucide-react';
 import {AccountProvider,useAccount} from './account.jsx';
@@ -53,7 +53,7 @@ function Home(){
  return <>
   <Hero className="home-hero" title={<>{HERO.line1}<br/>{HERO.line2}</>} subtitle={`你好${name?' '+name:''}，今天想从哪里开始？`}
    aside={<><p className="hand hero-date">{frDate()}</p><p>连续学习 {stats.streak} 天 · 本周学习 {stats.thisWeek} 天 · 已练 {stats.practiced} 组题</p></>}/>
-  <main className="grid-bg"><div className="wrap home-grid">
+  <HomeDashboard><div className="wrap home-grid">
    <section className="card bank-card">
     <p className="hand kicker">Banque d’exercices</p><h2>题库练习</h2>
     <p className="muted">DELF / DALF 真题，听力、阅读、写作、口语四项都有。做完看复盘解析和原文定位。</p>
@@ -76,8 +76,32 @@ function Home(){
    <SectionCard to="lire" icon={Headphones} tone="blue" fr="Lire & écouter" zh="阅读精听" desc="新闻精读、逐句听写，点词就能查。" foot={<>今日 <b className="hand orange">{TODAY.news.length}</b> 篇 · 内容待更新</>}/>
    <SectionCard to="professeurs" icon={Users} tone="red" fr="Professeurs" zh="找老师" desc="看视频挑老师，约一节一对一。" foot={<>老师招募中 · <span className="hand orange">bientôt</span></>}/>
   </div>
-  <div className="wrap"><QuickBar stats={stats}/></div></main>
+  <div className="wrap"><QuickBar stats={stats}/></div></HomeDashboard>
  </>;
+}
+
+function HomeDashboard({children}){
+ const frame=useRef(null),content=useRef(null);
+ useLayoutEffect(()=>{
+  const fit=()=>{
+   const page=frame.current,dashboard=content.current;
+   const desktop=window.matchMedia('(min-width: 901px)').matches;
+   const available=document.documentElement.clientHeight-page.getBoundingClientRect().top+window.scrollY;
+   const height=dashboard.offsetHeight;
+   const scale=desktop&&height>0?Math.min(1,available/height):1;
+   // Small or zoomed viewports keep their normal scroll so all controls remain reachable.
+   page.style.setProperty('--dashboard-scale',scale>=.78?scale:1);
+   page.style.setProperty('--dashboard-height',scale>=.78&&scale<1?Math.floor(height*scale)+'px':'auto');
+  };
+  const observer=new ResizeObserver(fit);
+  observer.observe(content.current);
+  observer.observe(frame.current.previousElementSibling);
+  observer.observe(frame.current.parentElement.querySelector('.site-header'));
+  window.addEventListener('resize',fit);
+  fit();
+  return()=>{observer.disconnect();window.removeEventListener('resize',fit);};
+ },[]);
+ return <main className="grid-bg home-dashboard" ref={frame}><div className="home-dashboard-content" ref={content}>{children}</div></main>;
 }
 
 const SectionCard=({to,icon:Icon,tone,fr,zh,desc,foot})=><a className="card section-card" href={'#/'+to}>
@@ -114,7 +138,7 @@ function Exercises(){
       <a className="btn" href={b.href+'?view=mistakes'}>错题回顾</a>
       <a className="btn" href={b.href+'?view=bookmarks'}>我的收藏</a>
       <a className="btn" href={b.href+'?view=notes'}>单词笔记</a>
-      {b.id==='b2'&&<a className="btn" href="/b2/?view=downloads">PDF 下载</a>}
+      <a className="btn" href={b.href+'?view=downloads'}>PDF 下载</a>
       {b.id==='b2'&&!account.entitled&&<button className="btn ghost" onClick={()=>account.open(account.user?'redeem':'login')}><Lock size={14}/> {account.user?'输入兑换码开通':'登录后开通'}</button>}
      </div>
      <p className="small muted">本机已练 {stats.per[b.id].practiced} 组 · 收藏 {stats.per[b.id].bookmarks} 组</p>
@@ -203,7 +227,7 @@ function App(){
  const route=useRoute();
  const Page={'':Home,exercer:Exercises,apprendre:Learn,lire:Read,professeurs:Teachers,recherche:SearchPage}[route]||Home;
  useEffect(()=>{const n=NAV.find(n=>n.id===route);document.title=n&&n.id?`${n.zh} · Maison Noix`:'Maison Noix · 胡桃法语';},[route]);
- return <><Header route={route}/><Page/><Footer/></>;
+ return <><Header route={route}/><Page/>{Page!==Home&&<Footer/>}</>;
 }
 
 createRoot(document.getElementById('root')).render(<AccountProvider><App/></AccountProvider>);

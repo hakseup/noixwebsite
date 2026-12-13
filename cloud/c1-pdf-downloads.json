@@ -1,0 +1,418 @@
+{
+  "resources": [
+    {
+      "title": "C1笔试考频表",
+      "filename": "C1笔试考频表.pdf",
+      "asset": "7f92ade7095c17751019ea6e.pdf",
+      "sizeLabel": "1.2 MB"
+    }
+  ],
+  "sections": [
+    {
+      "id": "short",
+      "title": "短听力",
+      "fr": "Compréhension orale",
+      "files": [
+        {
+          "title": "按量收费如何减少生活垃圾",
+          "filename": "按量收费如何减少生活垃圾.pdf",
+          "asset": "c33bdfbff0d296ec582d9117.pdf",
+          "sizeLabel": "180 KB"
+        },
+        {
+          "title": "把孩子的照片发到社交媒体上",
+          "filename": "把孩子的照片发到社交媒体上.pdf",
+          "asset": "4c1772244c4c5a3f832a2408.pdf",
+          "sizeLabel": "262 KB"
+        },
+        {
+          "title": "如何应对电话推销",
+          "filename": "如何应对电话推销.pdf",
+          "asset": "d3823e393742e694bf3e0d13.pdf",
+          "sizeLabel": "264 KB"
+        },
+        {
+          "title": "协作消费的兴起",
+          "filename": "协作消费的兴起.pdf",
+          "asset": "d96e4ed6a2f789d14304b079.pdf",
+          "sizeLabel": "206 KB"
+        },
+        {
+          "title": "用餐厅厨余制作堆肥",
+          "filename": "用餐厅厨余制作堆肥.pdf",
+          "asset": "2584bd7a0f024a453b883161.pdf",
+          "sizeLabel": "182 KB"
+        },
+        {
+          "title": "用电子游戏促进学习",
+          "filename": "用电子游戏促进学习.pdf",
+          "asset": "a6c805426a8d6afeb55e725f.pdf",
+          "sizeLabel": "185 KB"
+        },
+        {
+          "title": "珍奇陈列室的历史与回归",
+          "filename": "珍奇陈列室的历史与回归.pdf",
+          "asset": "6453432da7615242ef57bb5a.pdf",
+          "sizeLabel": "183 KB"
+        },
+        {
+          "title": "贝尔韦中学的全有机食堂",
+          "filename": "贝尔韦中学的全有机食堂.pdf",
+          "asset": "1600a8707a3a2d9f88cdcb61.pdf",
+          "sizeLabel": "185 KB"
+        },
+        {
+          "title": "几分钟印一本书",
+          "filename": "几分钟印一本书.pdf",
+          "asset": "2fcc8910e959b139ee302761.pdf",
+          "sizeLabel": "231 KB"
+        },
+        {
+          "title": "尼斯的城市种植许可",
+          "filename": "尼斯的城市种植许可.pdf",
+          "asset": "75874aa439e989bdcf82a5cd.pdf",
+          "sizeLabel": "230 KB"
+        },
+        {
+          "title": "手机分离焦虑",
+          "filename": "手机分离焦虑.pdf",
+          "asset": "966afa933369dec065ae8cb5.pdf",
+          "sizeLabel": "183 KB"
+        },
+        {
+          "title": "为更多人打开歌剧院的大门",
+          "filename": "为更多人打开歌剧院的大门.pdf",
+          "asset": "75f3afb26136ae651edf0787.pdf",
+          "sizeLabel": "205 KB"
+        },
+        {
+          "title": "为什么隔壁队伍总是更快",
+          "filename": "为什么隔壁队伍总是更快.pdf",
+          "asset": "0f1149ce22622ef3a90d2968.pdf",
+          "sizeLabel": "182 KB"
+        },
+        {
+          "title": "一声问候透露了什么",
+          "filename": "一声问候透露了什么.pdf",
+          "asset": "d04aad99214eb2a1e0e30eaf.pdf",
+          "sizeLabel": "181 KB"
+        },
+        {
+          "title": "以社区服务换取合租机会",
+          "filename": "以社区服务换取合租机会.pdf",
+          "asset": "6c53cd000c549020e4454970.pdf",
+          "sizeLabel": "182 KB"
+        },
+        {
+          "title": "用 HopHopFood 分享多余的食物",
+          "filename": "用 HopHopFood 分享多余的食物.pdf",
+          "asset": "c6e4d3a2aecb09ba7e84941d.pdf",
+          "sizeLabel": "178 KB"
+        },
+        {
+          "title": "在小皇宫博物馆学法语",
+          "filename": "在小皇宫博物馆学法语.pdf",
+          "asset": "295fcf4eb5596a43d9ab6c8f.pdf",
+          "sizeLabel": "218 KB"
+        },
+        {
+          "title": "怎样真正改善员工福祉",
+          "filename": "怎样真正改善员工福祉.pdf",
+          "asset": "40c8a19a2c2abba9bb300c67.pdf",
+          "sizeLabel": "178 KB"
+        },
+        {
+          "title": "城市农夫：正在兴起的职业",
+          "filename": "城市农夫：正在兴起的职业.pdf",
+          "asset": "b9fbfabd1a2f3490d9835d37.pdf",
+          "sizeLabel": "192 KB"
+        },
+        {
+          "title": "从哲学看另类教育",
+          "filename": "从哲学看另类教育.pdf",
+          "asset": "874da4eb9cf809f1e5d17361.pdf",
+          "sizeLabel": "179 KB"
+        },
+        {
+          "title": "工作中过度联网如何影响幸福感",
+          "filename": "工作中过度联网如何影响幸福感.pdf",
+          "asset": "49732b17a8f34e176acc0411.pdf",
+          "sizeLabel": "193 KB"
+        },
+        {
+          "title": "建筑业为什么缺少新技术人才",
+          "filename": "建筑业为什么缺少新技术人才.pdf",
+          "asset": "829028de3a5f07dbd8cacd03.pdf",
+          "sizeLabel": "212 KB"
+        },
+        {
+          "title": "萨利耶德贝阿恩的盐业遗产",
+          "filename": "萨利耶德贝阿恩的盐业遗产.pdf",
+          "asset": "53dab65c5f6772fbe7fc0960.pdf",
+          "sizeLabel": "217 KB"
+        },
+        {
+          "title": "企业导师帮助青年迈入职场",
+          "filename": "企业导师帮助青年迈入职场.pdf",
+          "asset": "2993044488bef943da4228cd.pdf",
+          "sizeLabel": "186 KB"
+        },
+        {
+          "title": "探寻沉船与水下遗产",
+          "filename": "探寻沉船与水下遗产.pdf",
+          "asset": "5e3088bbe5f0d316eee22860.pdf",
+          "sizeLabel": "236 KB"
+        },
+        {
+          "title": "巴黎的参与式预算",
+          "filename": "巴黎的参与式预算.pdf",
+          "asset": "51efed53bd6c9c9d2e42ef47.pdf",
+          "sizeLabel": "177 KB"
+        },
+        {
+          "title": "巴黎为什么需要本地货币",
+          "filename": "巴黎为什么需要本地货币.pdf",
+          "asset": "ca365266d45a50fd7f4bf3f0.pdf",
+          "sizeLabel": "231 KB"
+        },
+        {
+          "title": "巴黎屋顶的共享农场",
+          "filename": "巴黎屋顶的共享农场.pdf",
+          "asset": "24a2309a99cc16670d9e5e2b.pdf",
+          "sizeLabel": "183 KB"
+        },
+        {
+          "title": "把废弃材料变成艺术",
+          "filename": "把废弃材料变成艺术.pdf",
+          "asset": "c6d99d03c1269902806c491c.pdf",
+          "sizeLabel": "185 KB"
+        },
+        {
+          "title": "孩子的免费自行车计划",
+          "filename": "孩子的免费自行车计划.pdf",
+          "asset": "7a7d64175cfb42aafccd74c8.pdf",
+          "sizeLabel": "195 KB"
+        },
+        {
+          "title": "留尼汪岛的艺术之城",
+          "filename": "留尼汪岛的艺术之城.pdf",
+          "asset": "31a86b3af86d089d83492d2e.pdf",
+          "sizeLabel": "217 KB"
+        },
+        {
+          "title": "企业为什么重新关注低技术",
+          "filename": "企业为什么重新关注低技术.pdf",
+          "asset": "3e49f97c3d2175929e1ae680.pdf",
+          "sizeLabel": "180 KB"
+        },
+        {
+          "title": "托儿所如何走向环保",
+          "filename": "托儿所如何走向环保.pdf",
+          "asset": "d1980dd1bfd56bb69aa29b40.pdf",
+          "sizeLabel": "182 KB"
+        },
+        {
+          "title": "为什么这么多图书被销毁",
+          "filename": "为什么这么多图书被销毁.pdf",
+          "asset": "d32691b1d680e02e13f04560.pdf",
+          "sizeLabel": "183 KB"
+        },
+        {
+          "title": "幸福可以培养吗",
+          "filename": "幸福可以培养吗.pdf",
+          "asset": "e77a6595a91d1cf0ea535ab7.pdf",
+          "sizeLabel": "190 KB"
+        },
+        {
+          "title": "在线家教平台 LiveMentor",
+          "filename": "在线家教平台 LiveMentor.pdf",
+          "asset": "62e01983d840466ac931a9a9.pdf",
+          "sizeLabel": "212 KB"
+        }
+      ]
+    },
+    {
+      "id": "reading",
+      "title": "阅读理解",
+      "fr": "Compréhension écrite",
+      "files": [
+        {
+          "title": "X, Y, Z ： générations mythiques ou mythe des générations ？",
+          "filename": "X, Y, Z ： générations mythiques ou mythe des générations ？.pdf",
+          "asset": "906f1926ad487284a83f97af.pdf",
+          "sizeLabel": "293 KB"
+        },
+        {
+          "title": "Un chien au bureau ： le meilleur des antistress",
+          "filename": "Un chien au bureau ： le meilleur des antistress.pdf",
+          "asset": "faae2edac5dcad359a8b4018.pdf",
+          "sizeLabel": "252 KB"
+        },
+        {
+          "title": "Tous victimes de l’industrie du bonheur ？ - 2",
+          "filename": "Tous victimes de l’industrie du bonheur ？ - 2.pdf",
+          "asset": "ac96dd67a059531fe398fa6b.pdf",
+          "sizeLabel": "263 KB"
+        },
+        {
+          "title": "Tous victimes de l’industrie du bonheur ？ - 1",
+          "filename": "Tous victimes de l’industrie du bonheur ？ - 1.pdf",
+          "asset": "1973aa0273495938743a7aec.pdf",
+          "sizeLabel": "270 KB"
+        },
+        {
+          "title": "Touriste ou voyageur, il faut savoir choisir ! - 1",
+          "filename": "Touriste ou voyageur, il faut savoir choisir ! - 1.pdf",
+          "asset": "6aa61639c1c7b2bb7160382b.pdf",
+          "sizeLabel": "280 KB"
+        },
+        {
+          "title": "Touriste ou voyageur, il faut savoir choisir ! - 2",
+          "filename": "Touriste ou voyageur, il faut savoir choisir ! - 2.pdf",
+          "asset": "911bfd4bfe8a614bb84f5eb6.pdf",
+          "sizeLabel": "255 KB"
+        },
+        {
+          "title": "Quand bien s’informer devient aussi vital que bien manger",
+          "filename": "Quand bien s’informer devient aussi vital que bien manger.pdf",
+          "asset": "e28862e8649547a33bdf5fdb.pdf",
+          "sizeLabel": "260 KB"
+        },
+        {
+          "title": "Pourquoi faut-il végétaliser nos villes et espaces urbains ？",
+          "filename": "Pourquoi faut-il végétaliser nos villes et espaces urbains ？.pdf",
+          "asset": "54341a48c53c6524e3881965.pdf",
+          "sizeLabel": "272 KB"
+        },
+        {
+          "title": "Paris, pour qui fait-on la ville sans voiture ？",
+          "filename": "Paris, pour qui fait-on la ville sans voiture ？.pdf",
+          "asset": "5db3f90654025c0db0bbc964.pdf",
+          "sizeLabel": "266 KB"
+        },
+        {
+          "title": "Le sens de la marche",
+          "filename": "Le sens de la marche.pdf",
+          "asset": "5ff9125b60bb268c756daada.pdf",
+          "sizeLabel": "246 KB"
+        },
+        {
+          "title": "Les fonctions du rêve",
+          "filename": "Les fonctions du rêve.pdf",
+          "asset": "2b903dabcf453c4d0090e9bb.pdf",
+          "sizeLabel": "293 KB"
+        },
+        {
+          "title": "Le droit à la déconnexion ： vers une remise en question de la norme du « salarié idéal » ？",
+          "filename": "Le droit à la déconnexion ： vers une remise en question de la norme du « salarié idéal » ？.pdf",
+          "asset": "765f6fa9076deb11ef775a7b.pdf",
+          "sizeLabel": "276 KB"
+        },
+        {
+          "title": "La propriété des œuvres d’art urbain, tout un paradoxe",
+          "filename": "La propriété des œuvres d’art urbain, tout un paradoxe.pdf",
+          "asset": "1ac2b101903d32960d553a96.pdf",
+          "sizeLabel": "279 KB"
+        },
+        {
+          "title": "La généalogie, une passion française",
+          "filename": "La généalogie, une passion française.pdf",
+          "asset": "806386009acc06af7e8009ed.pdf",
+          "sizeLabel": "320 KB"
+        },
+        {
+          "title": "Le bonheur est-il plus accessible qu’on ne le pense ？",
+          "filename": "Le bonheur est-il plus accessible qu’on ne le pense ？.pdf",
+          "asset": "568537ee15d4617a97a1f41b.pdf",
+          "sizeLabel": "392 KB"
+        },
+        {
+          "title": "L’éducation artistique et culturelle ： une pédagogie de l’ébranlement",
+          "filename": "L’éducation artistique et culturelle ： une pédagogie de l’ébranlement.pdf",
+          "asset": "10e0e6e770e6d36eef189187.pdf",
+          "sizeLabel": "309 KB"
+        },
+        {
+          "title": "Facebook et nos angoisses",
+          "filename": "Facebook et nos angoisses.pdf",
+          "asset": "d2fe45c6ff02d0131d73fea4.pdf",
+          "sizeLabel": "318 KB"
+        },
+        {
+          "title": "Faut-il avoir peur de la science ？",
+          "filename": "Faut-il avoir peur de la science ？.pdf",
+          "asset": "cc014a0448ca538f10ef7bf2.pdf",
+          "sizeLabel": "410 KB"
+        },
+        {
+          "title": "Enseignants ： le droit d’aimer",
+          "filename": "Enseignants ： le droit d’aimer.pdf",
+          "asset": "953065440616c00b30ab1270.pdf",
+          "sizeLabel": "268 KB"
+        },
+        {
+          "title": "Changer de poste, de métier... L’injonction à la reconversion professionnelle",
+          "filename": "Changer de poste, de métier... L’injonction à la reconversion professionnelle.pdf",
+          "asset": "2a8a10144adbd60057dab285.pdf",
+          "sizeLabel": "259 KB"
+        },
+        {
+          "title": "Alimentation ： pourquoi le cru croît",
+          "filename": "Alimentation ： pourquoi le cru croît.pdf",
+          "asset": "924c7eaa6c53634ff7cfb1fa.pdf",
+          "sizeLabel": "265 KB"
+        }
+      ]
+    },
+    {
+      "id": "writing",
+      "title": "写作题汇编",
+      "fr": "Production écrite",
+      "files": [
+        {
+          "title": "C1写作题汇编",
+          "filename": "C1写作题汇编.pdf",
+          "asset": "bc4f130966994db8c9cfc0d8.pdf",
+          "sizeLabel": "2.4 MB"
+        }
+      ]
+    },
+    {
+      "id": "speaking",
+      "title": "口语专题",
+      "fr": "Production orale",
+      "files": [
+        {
+          "title": "教育主题",
+          "filename": "教育主题.pdf",
+          "asset": "2663622bf49ade4dbc351101.pdf",
+          "sizeLabel": "3.5 MB"
+        },
+        {
+          "title": "科技主题",
+          "filename": "科技主题.pdf",
+          "asset": "e4366ce2cf8022d6201f73b1.pdf",
+          "sizeLabel": "5.2 MB"
+        },
+        {
+          "title": "社会生活主题",
+          "filename": "社会生活主题.pdf",
+          "asset": "773352ccf25052d044821bde.pdf",
+          "sizeLabel": "5.3 MB"
+        },
+        {
+          "title": "环境主题",
+          "filename": "环境主题.pdf",
+          "asset": "35dd3c70e7833bd737c2923e.pdf",
+          "sizeLabel": "4.5 MB"
+        },
+        {
+          "title": "工作主题",
+          "filename": "工作主题.pdf",
+          "asset": "f60856fc092292ba7936579d.pdf",
+          "sizeLabel": "3.5 MB"
+        }
+      ]
+    }
+  ]
+}
