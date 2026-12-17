@@ -1,14 +1,30 @@
 import React,{useEffect,useMemo,useState,useRef,useLayoutEffect} from 'react';
 import {createRoot} from 'react-dom/client';
-import {Search,Volume2,Plus,Layers,FileText,Headphones,Users,ArrowRight,Lock,Menu,X,BookOpen,Repeat,Mic,Clock,PlayCircle,Video,CalendarDays,PenLine,Sparkles} from 'lucide-react';
+import {Search,Volume2,Plus,Layers,FileText,Headphones,Users,ArrowRight,Lock,Menu,X,PlayCircle,PenLine,Sparkles} from 'lucide-react';
 import {AccountProvider,useAccount} from './account.jsx';
-import {NAV,HERO,TODAY,BANKS,UPCOMING_BANKS,LEVELS,LEARN,READ,TEACHERS} from './site.js';
+import {NAV,HERO,TODAY,BANKS,UPCOMING_BANKS,READ} from './site.js';
+import {Learn} from './learn.jsx';
+import {Admin} from './admin.jsx';
 import {overview} from './progress.js';
 import './portal.css';
 
-const ICONS={book:BookOpen,layers:Layers,repeat:Repeat,mic:Mic};
-const useRoute=()=>{const get=()=>location.hash.replace(/^#\/?/,'').split(/[/?]/)[0];const [r,setR]=useState(get);useEffect(()=>{const f=()=>{setR(get());window.scrollTo(0,0);};addEventListener('hashchange',f);return()=>removeEventListener('hashchange',f);},[]);return r;};
-const go=id=>{location.hash='#/'+id;};
+const readRoute=()=>location.hash.replace(/^#\/?/,'');
+function useRoute(){
+ const [route,setRoute]=useState(readRoute);
+ useEffect(()=>{
+  let previous=readRoute();
+  const section=path=>path.split('?')[0].split('/').slice(0,2).join('/');
+  const update=()=>{
+   const next=readRoute();
+   setRoute(next);
+   if(section(previous)!==section(next))window.scrollTo({top:0,behavior:'instant'});
+   previous=next;
+  };
+  window.addEventListener('hashchange',update);
+  return()=>window.removeEventListener('hashchange',update);
+ },[]);
+ return route;
+}
 const frDate=()=>new Date().toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'});
 
 // 占位标记：之后替换为正式内容时，把 site.js 里对应条目的 sample 去掉即可。
@@ -53,7 +69,7 @@ function Home(){
  return <>
   <Hero className="home-hero" title={<>{HERO.line1}<br/>{HERO.line2}</>} subtitle={`你好${name?' '+name:''}，今天想从哪里开始？`}
    aside={<><p className="hand hero-date">{frDate()}</p><p>连续学习 {stats.streak} 天 · 本周学习 {stats.thisWeek} 天 · 已练 {stats.practiced} 组题</p></>}/>
-  <HomeDashboard><div className="wrap home-grid">
+  <HomeDashboard><div className="grid-bg home-tiles"><div className="wrap home-grid">
    <section className="card bank-card">
     <p className="hand kicker">Banque d’exercices</p><h2>题库练习</h2>
     <p className="muted">DELF / DALF 真题，听力、阅读、写作、口语四项都有。做完看复盘解析和原文定位。</p>
@@ -65,18 +81,18 @@ function Home(){
       <div className="tabs" role="tablist">{[['word','一词'],['sentence','一句'],['news','新闻']].map(([id,l])=><button key={id} role="tab" aria-selected={tab===id} className={tab===id?'active':''} onClick={()=>setTab(id)}>{l}</button>)}</div></div>
      {tab==='word'&&<div className="today-body"><p className="hand word">{TODAY.word.fr}<Sample on={TODAY.word.sample}/></p><p className="muted small">{TODAY.word.ipa} {TODAY.word.pos} · {TODAY.word.theme}</p><p>{TODAY.word.zh}</p><p className="example">{TODAY.word.example}</p></div>}
      {tab==='sentence'&&<div className="today-body"><p className="quote">{TODAY.sentence.fr}<Sample on={TODAY.sentence.sample}/></p><p>{TODAY.sentence.zh}</p><p className="muted small">{TODAY.sentence.note}</p></div>}
-     {tab==='news'&&<div className="today-body"><p className="muted">每日新闻精读将放在「阅读精听」板块。</p><a className="link" href="#/lire">去阅读精听 <ArrowRight size={14}/></a></div>}
-     <div className="today-actions"><button type="button" disabled title="待接入"><Volume2 size={16}/> 听发音</button><button type="button" disabled title="待接入"><Plus size={16}/> 加入生词本</button><a href="#/apprendre"><Layers size={16}/> 「{TODAY.word.theme}」词汇单元</a></div>
+     {tab==='news'&&<div className="today-body"><p className="muted">每日新闻精读将放在「法国新闻」板块。</p><a className="link" href="#/lire">去法国新闻 <ArrowRight size={14}/></a></div>}
+     <div className="today-actions"><button type="button" disabled title="待接入"><Volume2 size={16}/> 听发音</button><button type="button" disabled title="待接入"><Plus size={16}/> 加入生词本</button><a href="#/apprendre/vocabulaire/ville"><Layers size={16}/> 「{TODAY.word.theme}」词汇单元</a></div>
     </div>
     <aside className="today-news"><p className="hand kicker orange">{TODAY.news.length} articles · <span>今日新闻</span><Sample on={TODAY.news.some(n=>n.sample)}/></p>
      {TODAY.news.map((n,i)=><a key={i} className="news-line" href="#/lire"><span className="serif">{n.title}</span><small>{n.level} · {n.minutes} 分钟{n.audio?' · 附音频':''}</small></a>)}
     </aside>
    </section>
-   <SectionCard to="apprendre" icon={FileText} tone="green" fr="Apprendre" zh="系统学习" desc="分级语法课和主题词汇，学完马上练。" foot={<>即将开课 · <span className="hand orange">A1 → C2</span></>}/>
-   <SectionCard to="lire" icon={Headphones} tone="blue" fr="Lire & écouter" zh="阅读精听" desc="新闻精读、逐句听写，点词就能查。" foot={<>今日 <b className="hand orange">{TODAY.news.length}</b> 篇 · 内容待更新</>}/>
-   <SectionCard to="professeurs" icon={Users} tone="red" fr="Professeurs" zh="找老师" desc="看视频挑老师，约一节一对一。" foot={<>老师招募中 · <span className="hand orange">bientôt</span></>}/>
-  </div>
-  <div className="wrap"><QuickBar stats={stats}/></div></HomeDashboard>
+   <SectionCard to="apprendre" icon={FileText} tone="green" fr="Apprendre" zh="系统学习" desc="按语法、词汇、变位和发音选择学习内容。" foot={<>即将开课 · <span className="hand orange">A1 → C2</span></>}/>
+   <SectionCard to="lire" icon={Headphones} tone="blue" fr="Actualités" zh="法国新闻" desc="按主题和难度浏览法国新闻。" foot={<>今日 <b className="hand orange">{TODAY.news.length}</b> 篇 · 内容待更新</>}/>
+   <SectionCard to="professeurs" icon={Users} tone="red" fr="Professeurs" zh="找老师" desc="了解法语辅导方向与教师招募进展。" foot={<>老师招募中 · <span className="hand orange">bientôt</span></>}/>
+  </div></div>
+  <div className="home-quick-strip"><div className="wrap"><QuickBar stats={stats}/></div></div></HomeDashboard>
  </>;
 }
 
@@ -88,10 +104,9 @@ function HomeDashboard({children}){
    const desktop=window.matchMedia('(min-width: 901px)').matches;
    const available=document.documentElement.clientHeight-page.getBoundingClientRect().top+window.scrollY;
    const height=dashboard.offsetHeight;
-   const scale=desktop&&height>0?Math.min(1,available/height):1;
-   // Small or zoomed viewports keep their normal scroll so all controls remain reachable.
-   page.style.setProperty('--dashboard-scale',scale>=.78?scale:1);
-   page.style.setProperty('--dashboard-height',scale>=.78&&scale<1?Math.floor(height*scale)+'px':'auto');
+   const scale=desktop&&height>0?Math.max(0,Math.min(1,available/height)):1;
+   page.style.setProperty('--dashboard-scale',scale||1);
+   page.style.setProperty('--dashboard-height',desktop?Math.max(0,available)+'px':'auto');
   };
   const observer=new ResizeObserver(fit);
   observer.observe(content.current);
@@ -101,7 +116,7 @@ function HomeDashboard({children}){
   fit();
   return()=>{observer.disconnect();window.removeEventListener('resize',fit);};
  },[]);
- return <main className="grid-bg home-dashboard" ref={frame}><div className="home-dashboard-content" ref={content}>{children}</div></main>;
+ return <main className="home-dashboard" ref={frame}><div className="home-dashboard-content" ref={content}>{children}</div></main>;
 }
 
 const SectionCard=({to,icon:Icon,tone,fr,zh,desc,foot})=><a className="card section-card" href={'#/'+to}>
@@ -149,35 +164,16 @@ function Exercises(){
  </>;
 }
 
-/* ---------- 系统学习（版式） ---------- */
-function Learn(){
- const [level,setLevel]=useState('B1');
- return <>
-  <Hero kicker="Apprendre" title="Pas à pas." subtitle="分级语法课和主题词汇，学完马上练。" aside={<div className="level-pills" role="tablist" aria-label="选择等级">{LEVELS.map(l=><button key={l} role="tab" aria-selected={level===l} className={level===l?'active':''} onClick={()=>setLevel(l)}>{l}</button>)}</div>}/>
-  <main className="grid-bg"><div className="wrap stack">
-   <div className="track-grid">{LEARN.tracks.map(t=>{const I=ICONS[t.icon];return <article key={t.id} className="card track"><span className="icon-bubble green"><I size={20}/></span><p className="hand kicker green">{t.fr}</p><h3>{t.zh}</h3><p className="muted small">{t.desc}</p><span className="small foot">{level} · 课程待上线</span></article>;})}</div>
-   <section className="card">
-    <div className="section-head"><div><p className="hand kicker green">Cours · {level}</p><h2>{level} 语法课程</h2></div><span className="sample-tag">版式占位</span></div>
-    <ol className="lesson-list">{LEARN.lessons.map(l=><li key={l.no}><span className="hand lesson-no">{l.no}</span><div><b>{l.fr}</b><span className="muted">{l.zh}</span></div><small className="muted"><Clock size={13}/> {l.minutes} 分钟</small><span className="pill">待开放</span></li>)}</ol>
-   </section>
-   <section className="card">
-    <div className="section-head"><div><p className="hand kicker orange">Vocabulaire</p><h2>主题词汇单元</h2></div><span className="sample-tag">版式占位</span></div>
-    <div className="unit-grid">{LEARN.units.map(u=><div key={u.name} className="unit"><b>{u.name}</b><small className="muted">词汇待添加</small></div>)}</div>
-   </section>
-  </div></main>
- </>;
-}
-
-/* ---------- 阅读精听（版式） ---------- */
+/* ---------- 法国新闻 ---------- */
 function Read(){
  const [filter,setFilter]=useState('全部');
  return <>
-  <Hero kicker="Lire & écouter" title="Lire, écouter, comprendre." subtitle="新闻精读、逐句听写，点词就能查。" aside={<p>每日更新 · 按 B1 / B2 / C1 分级</p>}/>
+  <Hero kicker="Actualités" title="L’actualité en France." subtitle="按主题浏览法国新闻，逐步积累阅读词汇。" aside={<p>按 B1 / B2 / C1 标注难度</p>}/>
   <main className="grid-bg"><div className="wrap read-layout">
    <section className="card">
-    <div className="section-head"><div><p className="hand kicker blue">Articles</p><h2>新闻精读</h2></div><span className="sample-tag">版式占位</span></div>
+    <div className="section-head"><div><p className="hand kicker blue">Articles</p><h2>新闻精读</h2></div><Sample on={READ.articles.some(a=>a.sample)}/></div>
     <div className="chips">{READ.filters.map(f=><button key={f} className={filter===f?'active':''} onClick={()=>setFilter(f)}>{f}</button>)}</div>
-    <div className="article-list">{READ.articles.map(a=><article key={a.id} className="article"><div className="thumb" aria-hidden="true"/><div><p className="serif">{a.title}</p><p className="muted small">{a.zh}</p><small className="muted">{a.level} · {a.minutes} 分钟 · {a.topic}{a.audio?' · 附音频':''}</small></div></article>)}</div>
+    <div className="article-list">{READ.articles.filter(a=>filter==='全部'||a.topic===filter).map(a=><article key={a.id} className="article"><div className="thumb" aria-hidden="true"/><div><p className="serif">{a.title}</p><p className="muted small">{a.zh}</p><small className="muted">{a.level} · {a.minutes} 分钟 · {a.topic}</small></div></article>)}</div>
    </section>
    <aside className="stack">
     <section className="card"><p className="hand kicker orange">Dictée</p><h2>逐句听写</h2><p className="muted small">一句一句听，写完对照原文。</p>
@@ -189,21 +185,17 @@ function Read(){
  </>;
 }
 
-/* ---------- 找老师（版式） ---------- */
+/* ---------- 找老师 ---------- */
 function Teachers(){
- const [filter,setFilter]=useState('全部');
  return <>
-  <Hero kicker="Professeurs" title="Trouver son prof." subtitle="看视频挑老师，约一节一对一。" aside={<p>老师招募中 · 即将开放预约</p>}/>
-  <main className="grid-bg"><div className="wrap stack">
-   <ol className="steps">{TEACHERS.steps.map(([t,d],i)=><li key={t} className="card"><span className="hand step-no">{i+1}</span><b>{t}</b><small className="muted">{d}</small></li>)}</ol>
-   <section className="card">
-    <div className="section-head"><div><p className="hand kicker red">Nos professeurs</p><h2>老师列表</h2></div><span className="sample-tag">版式占位</span></div>
-    <div className="chips">{TEACHERS.filters.map(f=><button key={f} className={filter===f?'active':''} onClick={()=>setFilter(f)}>{f}</button>)}</div>
-    <div className="teacher-grid">{TEACHERS.list.map(t=><article key={t.id} className="teacher">
-     <div className="video" aria-hidden="true"><Video size={26}/></div>
-     <div className="teacher-body"><b>{t.name}</b><p className="muted small">{t.tagline}</p><div className="tags">{t.tags.map((g,i)=><span key={i}>{g}</span>)}</div><small className="muted">{t.languages}</small></div>
-     <div className="teacher-foot"><span className="muted small">价格待定</span><button className="btn" disabled><CalendarDays size={14}/> 预约</button></div>
-    </article>)}</div>
+  <Hero kicker="Professeurs" title="Trouver son prof." subtitle="为不同学习阶段寻找适合的法语辅导。" aside={<p>教师招募中</p>}/>
+  <main className="grid-bg"><div className="wrap">
+   <section className="card teacher-intro">
+    <span className="icon-bubble red"><Users size={20}/></span>
+    <div><p className="hand kicker red">Nos professeurs</p><h2>法语教师招募中</h2>
+     <p className="muted">教师名单整理完成后，会在这里展示每位老师的教学方向与授课语言。</p>
+     <ul aria-label="辅导方向">{['DELF / DALF 备考','口语表达','写作反馈','零基础入门'].map(topic=><li key={topic} className="pill">{topic}</li>)}</ul>
+    </div>
    </section>
   </div></main>
  </>;
@@ -215,7 +207,7 @@ function SearchPage(){
  return <>
   <Hero kicker="Recherche" title="Chercher." subtitle={q?`“${q}” 的搜索结果`:'搜索语法、词汇、文章'}/>
   <main className="grid-bg"><div className="wrap stack"><section className="card">
-   <p className="muted">全站搜索将在系统学习与阅读精听内容填充后接入。题目搜索目前可在各题库内使用：</p>
+   <p className="muted">全站搜索将在系统学习与法国新闻内容填充后接入。题目搜索目前可在各题库内使用：</p>
    <div className="row-actions">{BANKS.map(b=><a key={b.id} className="btn" href={b.href}>{b.exam} {b.level} 题库内搜索 <ArrowRight size={14}/></a>)}</div>
   </section></div></main>
  </>;
@@ -224,10 +216,11 @@ function SearchPage(){
 function Footer(){return <footer className="site-footer"><div className="wrap"><span className="hand">Maison Noix</span><span>胡桃法语 · 题库与学习记录由账号云端同步</span></div></footer>;}
 
 function App(){
- const route=useRoute();
- const Page={'':Home,exercer:Exercises,apprendre:Learn,lire:Read,professeurs:Teachers,recherche:SearchPage}[route]||Home;
- useEffect(()=>{const n=NAV.find(n=>n.id===route);document.title=n&&n.id?`${n.zh} · Maison Noix`:'Maison Noix · 胡桃法语';},[route]);
- return <><Header route={route}/><Page/>{Page!==Home&&<Footer/>}</>;
+ const segments=useRoute().split('?')[0].split('/');
+ const [route]=segments;
+ const Page={'':Home,exercer:Exercises,apprendre:Learn,lire:Read,professeurs:Teachers,recherche:SearchPage,admin:Admin}[route]||Home;
+ useEffect(()=>{const n=NAV.find(n=>n.id===route);document.title=route==='admin'?'管理后台 · Maison Noix':n&&n.id?`${n.zh} · Maison Noix`:'Maison Noix · 胡桃法语';},[route]);
+ return <><Header route={route}/><Page Hero={Hero} segments={segments}/>{Page!==Home&&<Footer/>}</>;
 }
 
 createRoot(document.getElementById('root')).render(<AccountProvider><App/></AccountProvider>);

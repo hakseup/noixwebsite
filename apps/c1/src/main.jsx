@@ -9,7 +9,7 @@ import './cloud-account.css';
 import {useCloudStudyState,AccountPanel,cloudStatus} from './cloud-account.jsx';
 import {VocabularyTrainer} from './vocabulary.jsx';
 import {AnnotationProvider,AnnotatedText,AnnotatedInput} from './annotations.jsx';
-import {loadBank} from './bank.js';
+import {loadBank,loadCatalog} from './bank.js';
 import {StudyReference} from './study-reference.jsx';
 import {EvidenceReader,ReviewQuestion} from './review.jsx';
 import './practice-refinements.css';
@@ -42,27 +42,42 @@ function usePersistentState(){return useCloudStudyState();}
 function App(){
  const [reviewNow,setReviewNow]=useState(Date.now);useEffect(()=>{const timer=setInterval(()=>setReviewNow(Date.now()),60000);return()=>clearInterval(timer);},[]);
  const [state,setState,storageError,cloud]=usePersistentState();
+ const [catalog,setCatalog]=useState(null),[catalogError,setCatalogError]=useState(false);
  const [loaded,setLoaded]=useState(null);
  const hosted=import.meta.env.BASE_URL==='/c1/'&&location.protocol!=='file:';
  const locked=hosted&&!cloud.entitled;
- const bank=loaded?.preview===locked?loaded.data:null;
- const loadError=loaded?.preview===locked&&loaded.error;
+ const accessKey=cloud.user?.id;
+ const fullBank=!locked&&loaded?.key===accessKey?loaded.data:null;
+ const bank=fullBank||catalog;
+ const bankError=!locked&&loaded?.key===accessKey&&loaded.error;
  const [active,setActive]=useState('all'),[view,setView]=useState(()=>{const v=new URLSearchParams(location.search).get('view');return ['home','library','mistakes','bookmarks','history','notes','downloads'].includes(v)?v:'home';}),[topic,setTopic]=useState('全部主题'),[search,setSearch]=useState(''),[sort,setSort]=useState('default'),[selected,setSelected]=useState(location.hash.slice(1).split('/')[0]),[sidebar,setSidebar]=useState(false),[settings,setSettings]=useState(false),[toast,setToast]=useState(''),[visibleLimit,setVisibleLimit]=useState(12);
  const unlock=()=>setSettings(true);
  useEffect(()=>{
+  if(!hosted)return;
+  let active=true;
+  loadCatalog().then(data=>{if(active)setCatalog(data);}).catch(()=>{if(active)setCatalogError(true);});
+  return()=>{active=false;};
+ },[hosted]);
+ useEffect(()=>{
+  if(locked){
+   setLoaded(null);return;
+  }
+  if(hosted&&!catalog&&!catalogError)return;
   let active=true;
   const loading=!hosted&&window.__NOIX_EMBEDDED_BANK__
    ?Promise.resolve(window.__NOIX_EMBEDDED_BANK__)
-   :loadBank(fetch,{preview:locked});
-  loading.then(data=>{if(active)setLoaded({preview:locked,data});})
-   .catch(()=>{if(active)setLoaded({preview:locked,error:true});});
+   :loadBank();
+  loading.then(data=>{if(active)setLoaded({key:accessKey,data});})
+   .catch(()=>{if(active)setLoaded({key:accessKey,error:true});});
   return()=>{active=false;};
- },[hosted,locked]);
+ },[hosted,locked,accessKey,catalog,catalogError]);
+ const waitingForDetails=!locked&&!fullBank&&!!(selected||view==='notes');
+ const loadError=(locked&&catalogError)||((!bank||waitingForDetails)&&bankError);
  useEffect(()=>{const f=()=>{setSelected(decodeURIComponent(location.hash.slice(1).split('/')[0]));window.scrollTo(0,0);};window.addEventListener('hashchange',f);return ()=>window.removeEventListener('hashchange',f);},[]);
  useEffect(()=>{if(!toast)return;const t=setTimeout(()=>setToast(''),3600);return()=>clearTimeout(t);},[toast]);
  const exercises=bank?.exercises||[],exercise=exercises.find(e=>e.id===selected);
  const update=fn=>setState(s=>typeof fn==='function'?fn(s):({...s,...fn}));
- useEffect(()=>{if(!bank||locked)return;setState(s=>{const annotations=reconcileAnnotations(bank.exercises,s.annotations);return annotations===s.annotations?s:{...s,annotations};});},[bank,locked]);
+ useEffect(()=>{if(!fullBank)return;setState(s=>{const annotations=reconcileAnnotations(fullBank.exercises,s.annotations);return annotations===s.annotations?s:{...s,annotations};});},[fullBank]);
  const markActivity=s=>({...s,activity:[...new Set([...s.activity,dateKey()])]});
  const open=e=>{location.hash=e.id;setSidebar(false);};
  const back=()=>{history.pushState(null,'',location.pathname+location.search);setSelected('');};
@@ -89,7 +104,7 @@ function App(){
   <main className="main-area">
    <header className="topbar">{exercise&&!locked&&<button className="practice-brand" onClick={()=>nav('library')}><Walnut small/><span>胡桃法语</span><small>DALF C1</small></button>}<div className="breadcrumb"><button className="icon-btn mobile-menu" aria-label="打开导航" onClick={()=>setSidebar(true)}><Menu size={20}/></button><a href="/" title="返回胡桃法语首页" style={{color:'inherit',textDecoration:'none'}}>胡桃法语</a><ChevronRight size={13}/><span>{exercise?category(exercise.category).name:view==='home'?'首页':view==='library'?category(active).name:navItems.find(n=>n.id===view)?.name}</span></div><div className="topbar-right"><span className="topbar-greeting">UN PETIT PAS CHAQUE JOUR</span><span className="top-divider"/><>{cloud.enabled&&<button className="account-status" onClick={()=>setSettings(true)} aria-label="邮箱账户与云端备份">{cloud.user?cloudStatus(cloud):'登录'}</button>}</><button className="avatar" aria-label="打开学习设置" onClick={()=>setSettings(true)}>H<span/></button></div></header>
    {storageError&&<div className="storage-error" role="alert">浏览器存储已满，最新进度暂未保存。请立即在设置中导出备份。</div>}
-   {loadError?<div className="error-state"><AlertCircle/><h2>题库暂时没有加载成功</h2><p>请检查连接后重新加载。</p><button className="primary-btn" onClick={()=>location.reload()}>重新加载</button></div>:!bank?<div className="loading-state"><Walnut/><p>正在打开你的法语学习空间…</p></div>:exercise&&locked?<div className="library-page">
+   {loadError?<div className="error-state"><AlertCircle/><h2>题库暂时没有加载成功</h2><p>请检查连接后重新加载。</p><button className="primary-btn" onClick={()=>location.reload()}>重新加载</button></div>:(!bank||waitingForDetails)?<div className="loading-state"><Walnut/><p>正在打开你的法语学习空间…</p></div>:exercise&&locked?<div className="library-page">
     <button className="back-link" onClick={()=>nav('library',exercise.category)}><ArrowLeft size={17}/> 返回{category(exercise.category).name}</button>
     <C1Paywall cloud={cloud} onUnlock={unlock}><ExerciseCard exercise={exercise}/></C1Paywall>
    </div>:exercise?<Exercise key={exercise.id+':'+cloud.storageKey} exercise={exercise} lexicon={bank.lexicon} state={state} update={update} markActivity={markActivity} back={back} bookmark={()=>toggleBookmark(exercise.id)} notify={setToast}/>:selected?<div className="empty-state"><BookOpen/><h2>没有找到这道练习</h2><button className="primary-btn" onClick={back}>返回题库</button></div>:view==='home'?<HomeHero counts={counts} nav={nav} exercises={exercises} state={state}/>:view==='downloads'?<PdfDownloads cloud={cloud} onBack={()=>nav('library')} onUnlock={unlock}/>:view==='notes'?<Notebook exercises={exercises} lexicon={bank.lexicon} state={state} update={update} open={open}/>:<div className="library-page">

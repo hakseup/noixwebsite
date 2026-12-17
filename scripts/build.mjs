@@ -19,7 +19,7 @@ mkdirSync('cloud',{recursive:true});
 for(const f of readdirSync('apps/b2/cloud'))cpSync('apps/b2/cloud/'+f,'cloud/'+f);
 rmSync('apps/b2/cloud',{recursive:true,force:true});
 const b2=json('apps/b2/public/content.json'),c1=json('apps/c1/public/content.json');
-writeFileSync('cloud/catalog.json',JSON.stringify({level:b2.level,exercises:b2.exercises.map(e=>({id:e.id,category:e.category,title:e.title,titleZh:e.titleZh,topic:e.topic,subtopic:e.subtopic,examSessionLabel:e.examSessionLabel,source:e.source,paragraphs:[],questions:[],studyModels:[],audio:null})),lexicon:{bookCounts:Object.fromEntries(Object.entries(b2.lexicon.books||{}).map(([id,words])=>[id,words.length])),books:{}}}));
+writeFileSync('cloud/catalog.json',JSON.stringify({level:b2.level,exercises:b2.exercises.map(e=>({id:e.id,category:e.category,title:e.title,titleZh:e.titleZh,topic:e.topic,subtopic:e.subtopic,examSessionLabel:e.examSessionLabel,source:e.source,paragraphs:[],questions:[],studyModels:[],audio:null,hasAudio:!!e.audio})),lexicon:{bookCounts:Object.fromEntries(Object.entries(b2.lexicon.books||{}).map(([id,words])=>[id,words.length])),books:{}}}));
 rmSync('cloud/c1-bank',{recursive:true,force:true});
 mkdirSync('cloud/c1-bank');
 cpSync('apps/c1/public/content.json','cloud/c1-bank/content.json');
@@ -41,6 +41,10 @@ await build({root:resolve(ROOT,'apps/c1'),base:'/c1/',publicDir:c1Public,build:{
 const b2Public=resolve(TMP,'b2-public');mkdirSync(b2Public);
 for(const f of ['fonts','images','icon-192.png','icon-512.png','manifest.webmanifest'])cpSync('apps/b2/public/'+f,b2Public+'/'+f,{recursive:true});
 await build({root:resolve(ROOT,'apps/b2'),base:'/b2/',publicDir:b2Public,build:{outDir:resolve(OUT,'b2'),emptyOutDir:true}});
+
+// Publish the same filtered catalogues as static assets so a serverless start cannot block entry.
+cpSync('cloud/catalog.json',resolve(OUT,'b2/catalog.json'));
+cpSync('cloud/c1-catalog.json',resolve(OUT,'c1/catalog.json'));
 
 // 4. 版本号与 B2 离线外壳缓存。
 const hash=createHash('sha256');

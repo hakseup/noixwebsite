@@ -59,7 +59,7 @@ function AccountModal({mode,setMode}){
     </ul>
     <div className="modal-actions">
      {!account.entitled&&<button className="btn primary" onClick={()=>setMode('redeem')}>输入兑换码</button>}
-     {u.admin&&<a className="btn" href="/b2/?panel=admin">管理后台</a>}
+     {u.admin&&<a className="btn" href="#/admin" onClick={()=>setMode('')}>管理后台</a>}
      <button className="btn" onClick={()=>setMode('reset')}>修改密码</button>
      <button className="btn ghost" disabled={busy} onClick={logout}>退出登录</button>
     </div>
