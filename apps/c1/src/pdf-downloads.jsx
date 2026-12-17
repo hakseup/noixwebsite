@@ -1,13 +1,14 @@
 import React from 'react';
 import {PdfDownloadPage} from '../../shared/pdf-downloads.jsx';
 import catalogue from '../../../cloud/c1-pdf-downloads.json';
+import './pdf-downloads.css';
 
 function pdfHref(file){
  return '/api/c1-pdfs/'+file.asset;
 }
 
 export function PdfDownloads({cloud,onBack,onUnlock}){
- return <PdfDownloadPage catalogue={catalogue} hrefFor={pdfHref} entitled={cloud.entitled} onBack={onBack}
+ return <PdfDownloadPage className="c1-pdf-theme" catalogue={catalogue} hrefFor={pdfHref} entitled={cloud.entitled} onBack={onBack}
   lock={list=><div className="pdf-locked-panel">
    <div className="pdf-locked-list" inert>{list}</div>
    <div className="pdf-unlock">

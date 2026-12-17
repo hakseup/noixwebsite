@@ -1,0 +1,75 @@
+.c1-pdf-theme {
+  --pdf-ink: #59455f;
+  --pdf-accent: #735b7e;
+  --pdf-active: #5c4367;
+  --pdf-muted: #79677e;
+  --pdf-line: #e8dfee;
+  --pdf-surface: #f7f0f8;
+  --pdf-tint: #efe5f3;
+  color: var(--pdf-ink);
+}
+
+.c1-pdf-theme :is(.pdf-back, .pdf-page-heading p, .pdf-section-heading p, .pdf-download-action, .pdf-file-icon) {
+  color: var(--pdf-accent);
+}
+
+.c1-pdf-theme .pdf-back:hover {
+  color: var(--pdf-active);
+}
+
+.c1-pdf-theme :is(.pdf-page-heading h1, .pdf-section-heading h2, .pdf-unlock) {
+  color: var(--pdf-ink);
+}
+
+.c1-pdf-theme :is(.pdf-page-heading > span, .pdf-section-count, .pdf-file-copy small, .pdf-download-link.is-locked .pdf-download-action) {
+  color: var(--pdf-muted);
+}
+
+.c1-pdf-theme :is(.pdf-heading-icon, .pdf-category-icon) {
+  background: var(--pdf-tint);
+  color: var(--pdf-accent);
+}
+
+.c1-pdf-theme .pdf-section {
+  background: linear-gradient(130deg, #fffafd, var(--pdf-surface));
+  border-color: var(--pdf-line);
+  box-shadow: 0 8px 28px #49334b0a;
+}
+
+.c1-pdf-theme .pdf-download-link {
+  background: #fffafd;
+  border-color: var(--pdf-line);
+}
+
+.c1-pdf-theme .pdf-resources .pdf-download-link {
+  background: var(--pdf-surface);
+  border-color: var(--pdf-line);
+}
+
+.c1-pdf-theme a.pdf-download-link:hover {
+  background: var(--pdf-tint);
+  border-color: #cbbad3;
+}
+
+.c1-pdf-theme .pdf-download-link.is-locked:hover {
+  background: #fffafd;
+  border-color: var(--pdf-line);
+}
+
+.c1-pdf-theme :is(.pdf-back, .pdf-download-link, .pdf-unlock button):focus-visible {
+  outline-color: var(--pdf-accent);
+}
+
+.c1-pdf-theme .pdf-unlock {
+  background: #f2e7f5a6;
+}
+
+.c1-pdf-theme .pdf-unlock .primary-btn {
+  background: var(--pdf-accent);
+  border-color: var(--pdf-accent);
+}
+
+.c1-pdf-theme .pdf-unlock .primary-btn:hover {
+  background: var(--pdf-active);
+  border-color: var(--pdf-active);
+}
