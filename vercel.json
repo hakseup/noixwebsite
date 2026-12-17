@@ -5,6 +5,8 @@
   "functions": {"api/handler.mjs": {"includeFiles": "cloud/**", "maxDuration": 60}},
   "rewrites": [
     {"source": "/api/:path*", "destination": "/api/handler?route=:path*"},
+    {"source": "/c1/content.json", "destination": "/api/handler?route=c1-bank/content.json"},
+    {"source": "/c1/audio/:path*", "destination": "/api/handler?route=c1-bank/audio/:path*"},
     {"source": "/content.json", "destination": "/api/handler?route=content.json"},
     {"source": "/audio/:path*", "destination": "/api/handler?route=audio/:path*"},
     {"source": "/pdfs/:path*", "destination": "/api/handler?route=pdfs/:path*"},

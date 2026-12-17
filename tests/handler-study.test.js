@@ -1,7 +1,9 @@
 // 合并站点后端：C1 学习记录接口（/api/study?bank=c1）。需先 npm run build 生成 cloud/*.json。
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync,readdirSync} from 'node:fs';
+import {createServer} from 'node:http';
+const request=globalThis.fetch;
 process.env.SUPABASE_URL='https://sb.test';process.env.SUPABASE_PUBLISHABLE_KEY='pk';
 const {default:handler}=await import('../api/handler.mjs');
 
@@ -65,4 +67,39 @@ test('C1 PDFs require entitlement and use a signed attachment URL',async()=>{
   assert.equal(url.searchParams.get('token'),'short-lived');
   assert.equal(signs(),previous+1);
  }finally{entitled=false;}
+});
+
+test('C1 practice only exposes the catalogue before redemption and streams authorized audio ranges',async()=>{
+ const catalog=await call({route:'c1-catalog',cookie:''});
+ assert.equal(catalog.status,200);
+ assert.equal(catalog.data.exercises.length,252);
+ assert.ok(catalog.data.exercises.every(exercise=>!exercise.audio&&!exercise.questions.length&&!exercise.paragraphs.length));
+ const route='c1-bank/content.json';
+ assert.equal((await call({route,cookie:''})).status,401);
+ assert.equal((await call({route})).status,403);
+
+ const server=createServer(handler);
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ const base='http://127.0.0.1:'+server.address().port+'/api/';
+ entitled=true;
+ try{
+  const headers={Cookie:'noix-access=tok'};
+  const content=await request(base+route,{headers});
+  assert.equal(content.status,200);
+  assert.equal(content.headers.get('cache-control'),'private, no-store');
+  assert.equal((await content.json()).exercises.length,252);
+
+  const audio=new URL('../cloud/c1-bank/audio/',import.meta.url);
+  const filename=readdirSync(audio)[0],bytes=readFileSync(new URL(filename,audio));
+  const audioUrl=base+'c1-bank/audio/'+filename;
+  const partial=await request(audioUrl,{headers:{...headers,Range:'bytes=0-63'}});
+  assert.equal(partial.status,206);
+  assert.equal(partial.headers.get('content-range'),`bytes 0-63/${bytes.length}`);
+  assert.deepEqual(Buffer.from(await partial.arrayBuffer()),bytes.subarray(0,64));
+  const invalid=await request(audioUrl,{headers:{...headers,Range:'bytes='+bytes.length+'-'}});
+  assert.equal(invalid.status,416);
+ }finally{
+  entitled=false;
+  await new Promise(resolve=>server.close(resolve));
+ }
 });

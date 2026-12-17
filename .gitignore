@@ -8,6 +8,8 @@ dist/
 !.env.example
 cloud/build.json
 cloud/catalog.json
+cloud/c1-catalog.json
+cloud/c1-bank/
 cloud/content-revisions.json
 cloud/revisions-*.json
 apps/b2/cloud/

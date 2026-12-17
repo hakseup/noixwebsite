@@ -1,5 +1,5 @@
 // 胡桃法语合并站点构建：门户（/）+ DALF C1（/c1/）+ DELF B2 外壳（/b2/）。
-// B2 的题库正文、音频与 PDF 不进入公开构建，继续由 api/handler.mjs 从 Supabase 私有存储签名下发。
+// 题库正文、音频与 PDF 不进入公开构建，由 api/handler.mjs 从 Supabase 私有存储签名下发。
 import {readFileSync,writeFileSync,rmSync,mkdirSync,cpSync,readdirSync,existsSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {resolve} from 'node:path';
@@ -20,6 +20,14 @@ for(const f of readdirSync('apps/b2/cloud'))cpSync('apps/b2/cloud/'+f,'cloud/'+f
 rmSync('apps/b2/cloud',{recursive:true,force:true});
 const b2=json('apps/b2/public/content.json'),c1=json('apps/c1/public/content.json');
 writeFileSync('cloud/catalog.json',JSON.stringify({level:b2.level,exercises:b2.exercises.map(e=>({id:e.id,category:e.category,title:e.title,titleZh:e.titleZh,topic:e.topic,subtopic:e.subtopic,examSessionLabel:e.examSessionLabel,source:e.source,paragraphs:[],questions:[],studyModels:[],audio:null})),lexicon:{bookCounts:Object.fromEntries(Object.entries(b2.lexicon.books||{}).map(([id,words])=>[id,words.length])),books:{}}}));
+rmSync('cloud/c1-bank',{recursive:true,force:true});
+mkdirSync('cloud/c1-bank');
+cpSync('apps/c1/public/content.json','cloud/c1-bank/content.json');
+cpSync('apps/c1/public/audio','cloud/c1-bank/audio',{recursive:true});
+writeFileSync('cloud/c1-catalog.json',JSON.stringify({level:c1.level,exercises:c1.exercises.map(e=>({
+ id:e.id,category:e.category,title:e.title,titleZh:e.titleZh,topic:e.topic,searchAliases:e.searchAliases,
+ paragraphs:[],questions:[],questionCount:e.questions.length,hasAudio:!!e.audio,
+})),lexicon:{}}));
 
 // 2. 门户首页使用的题库统计（只含数量，不含题目）。
 const count=bank=>bank.exercises.reduce((m,e)=>(m[e.category]=(m[e.category]||0)+1,m),{});
@@ -27,7 +35,9 @@ writeFileSync('src/bank-stats.json',JSON.stringify({b2:{total:b2.exercises.lengt
 
 // 3. 三个前端分别构建。
 await build({root:ROOT,base:'/',publicDir:'public',build:{outDir:OUT,emptyOutDir:true}});
-await build({root:resolve(ROOT,'apps/c1'),base:'/c1/',publicDir:resolve(ROOT,'apps/c1/public'),build:{outDir:resolve(OUT,'c1'),emptyOutDir:true}});
+const c1Public=resolve(TMP,'c1-public');mkdirSync(c1Public);
+for(const f of ['fonts','images','dictionary'])cpSync('apps/c1/public/'+f,c1Public+'/'+f,{recursive:true});
+await build({root:resolve(ROOT,'apps/c1'),base:'/c1/',publicDir:c1Public,build:{outDir:resolve(OUT,'c1'),emptyOutDir:true}});
 const b2Public=resolve(TMP,'b2-public');mkdirSync(b2Public);
 for(const f of ['fonts','images','icon-192.png','icon-512.png','manifest.webmanifest'])cpSync('apps/b2/public/'+f,b2Public+'/'+f,{recursive:true});
 await build({root:resolve(ROOT,'apps/b2'),base:'/b2/',publicDir:b2Public,build:{outDir:resolve(OUT,'b2'),emptyOutDir:true}});
@@ -42,5 +52,6 @@ writeFileSync('web-dist/b2/sw.js',readFileSync('apps/b2/public/sw.js','utf8').re
 
 // 5. 防止 B2 受保护内容误入公开目录。
 for(const dir of ['web-dist','web-dist/b2'])for(const forbidden of ['content.json','audio','pdfs','dictionary'])if(existsSync(dir+'/'+forbidden))throw Error('Private B2 asset leaked: '+dir+'/'+forbidden);
+for(const forbidden of ['content.json','audio','pdfs'])if(existsSync(resolve(OUT,'c1',forbidden)))throw Error('Private C1 asset leaked: '+forbidden);
 rmSync(TMP,{recursive:true,force:true});
 console.log('胡桃法语站点构建完成：',id);

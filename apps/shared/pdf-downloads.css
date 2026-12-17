@@ -2,9 +2,3 @@
 @media(prefers-reduced-motion:reduce){.pdf-download-link{transition:none}.pdf-download-link:hover{transform:none}}
 
 .pdf-download-link.is-locked:hover{transform:none;background:inherit;border-color:#eee5d9}.pdf-download-link.is-locked .pdf-download-action{color:#aaa7a1;cursor:not-allowed}
-
-.pdf-locked-panel{position:relative;min-height:185px;overflow:hidden;border-radius:17px}
-.pdf-locked-list{filter:blur(7px);opacity:.6;pointer-events:none;user-select:none;max-height:185px}
-.pdf-unlock{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:8px;padding:20px;text-align:center;background:#fff8e448;color:#886439}
-.pdf-unlock strong{font-size:19px}
-.pdf-unlock p{font-size:13px;margin:0}

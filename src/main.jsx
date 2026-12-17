@@ -139,7 +139,7 @@ function Exercises(){
       <a className="btn" href={b.href+'?view=bookmarks'}>我的收藏</a>
       <a className="btn" href={b.href+'?view=notes'}>单词笔记</a>
       <a className="btn" href={b.href+'?view=downloads'}>PDF 下载</a>
-      {b.id==='b2'&&!account.entitled&&<button className="btn ghost" onClick={()=>account.open(account.user?'redeem':'login')}><Lock size={14}/> {account.user?'输入兑换码开通':'登录后开通'}</button>}
+      {!account.entitled&&<button className="btn ghost" onClick={()=>account.open(account.user?'redeem':'login')}><Lock size={14}/> {account.user?'输入兑换码开通':'登录后开通'}</button>}
      </div>
      <p className="small muted">本机已练 {stats.per[b.id].practiced} 组 · 收藏 {stats.per[b.id].bookmarks} 组</p>
     </div>

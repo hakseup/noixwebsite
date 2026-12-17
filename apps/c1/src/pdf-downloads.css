@@ -17,7 +17,7 @@
   color: var(--pdf-active);
 }
 
-.c1-pdf-theme :is(.pdf-page-heading h1, .pdf-section-heading h2, .pdf-unlock) {
+.c1-pdf-theme :is(.pdf-page-heading h1, .pdf-section-heading h2) {
   color: var(--pdf-ink);
 }
 
@@ -56,20 +56,6 @@
   border-color: var(--pdf-line);
 }
 
-.c1-pdf-theme :is(.pdf-back, .pdf-download-link, .pdf-unlock button):focus-visible {
+.c1-pdf-theme :is(.pdf-back, .pdf-download-link):focus-visible {
   outline-color: var(--pdf-accent);
-}
-
-.c1-pdf-theme .pdf-unlock {
-  background: #f2e7f5a6;
-}
-
-.c1-pdf-theme .pdf-unlock .primary-btn {
-  background: var(--pdf-accent);
-  border-color: var(--pdf-accent);
-}
-
-.c1-pdf-theme .pdf-unlock .primary-btn:hover {
-  background: var(--pdf-active);
-  border-color: var(--pdf-active);
 }

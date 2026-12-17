@@ -18,6 +18,7 @@ import {currentAttemptResults} from './attempt-results.js';
 
 import '../../shared/bank-sidebar.css';
 import {PdfDownloads} from './pdf-downloads.jsx';
+import {C1Paywall} from './access.jsx';
 
 const ICONS={headphones:Headphones,audio:AudioLines,book:BookOpen,pen:PenLine,mic:Mic};
 const category=id=>CATEGORIES.find(c=>c.id===id)||CATEGORIES[0];
@@ -40,14 +41,28 @@ function usePersistentState(){return useCloudStudyState();}
 
 function App(){
  const [reviewNow,setReviewNow]=useState(Date.now);useEffect(()=>{const timer=setInterval(()=>setReviewNow(Date.now()),60000);return()=>clearInterval(timer);},[]);
- const [bank,setBank]=useState(null),[loadError,setLoadError]=useState(false),[state,setState,storageError,cloud]=usePersistentState();
+ const [state,setState,storageError,cloud]=usePersistentState();
+ const [loaded,setLoaded]=useState(null);
+ const hosted=import.meta.env.BASE_URL==='/c1/'&&location.protocol!=='file:';
+ const locked=hosted&&!cloud.entitled;
+ const bank=loaded?.preview===locked?loaded.data:null;
+ const loadError=loaded?.preview===locked&&loaded.error;
  const [active,setActive]=useState('all'),[view,setView]=useState(()=>{const v=new URLSearchParams(location.search).get('view');return ['home','library','mistakes','bookmarks','history','notes','downloads'].includes(v)?v:'home';}),[topic,setTopic]=useState('全部主题'),[search,setSearch]=useState(''),[sort,setSort]=useState('default'),[selected,setSelected]=useState(location.hash.slice(1).split('/')[0]),[sidebar,setSidebar]=useState(false),[settings,setSettings]=useState(false),[toast,setToast]=useState(''),[visibleLimit,setVisibleLimit]=useState(12);
- useEffect(()=>{if(window.__NOIX_EMBEDDED_BANK__){setBank(window.__NOIX_EMBEDDED_BANK__);return;}loadBank().then(setBank).catch(()=>setLoadError(true));},[]);
+ const unlock=()=>setSettings(true);
+ useEffect(()=>{
+  let active=true;
+  const loading=!hosted&&window.__NOIX_EMBEDDED_BANK__
+   ?Promise.resolve(window.__NOIX_EMBEDDED_BANK__)
+   :loadBank(fetch,{preview:locked});
+  loading.then(data=>{if(active)setLoaded({preview:locked,data});})
+   .catch(()=>{if(active)setLoaded({preview:locked,error:true});});
+  return()=>{active=false;};
+ },[hosted,locked]);
  useEffect(()=>{const f=()=>{setSelected(decodeURIComponent(location.hash.slice(1).split('/')[0]));window.scrollTo(0,0);};window.addEventListener('hashchange',f);return ()=>window.removeEventListener('hashchange',f);},[]);
  useEffect(()=>{if(!toast)return;const t=setTimeout(()=>setToast(''),3600);return()=>clearTimeout(t);},[toast]);
  const exercises=bank?.exercises||[],exercise=exercises.find(e=>e.id===selected);
  const update=fn=>setState(s=>typeof fn==='function'?fn(s):({...s,...fn}));
- useEffect(()=>{if(!bank)return;setState(s=>{const annotations=reconcileAnnotations(bank.exercises,s.annotations);return annotations===s.annotations?s:{...s,annotations};});},[bank]);
+ useEffect(()=>{if(!bank||locked)return;setState(s=>{const annotations=reconcileAnnotations(bank.exercises,s.annotations);return annotations===s.annotations?s:{...s,annotations};});},[bank,locked]);
  const markActivity=s=>({...s,activity:[...new Set([...s.activity,dateKey()])]});
  const open=e=>{location.hash=e.id;setSidebar(false);};
  const back=()=>{history.pushState(null,'',location.pathname+location.search);setSelected('');};
@@ -58,8 +73,9 @@ function App(){
  const wrongIds=new Set(Object.entries(state.attempts).filter(([_,a])=>Object.values(a.results||{}).some(r=>r.status==='incorrect')).map(([id])=>id));
  const practiced=Object.keys(state.attempts).length;
  const filtered=exercises.filter(e=>(active==='all'||e.category===active)&&(topic==='全部主题'||e.topic===topic)&&(view!=='bookmarks'||state.bookmarks.includes(e.id))&&(view!=='mistakes'||wrongIds.has(e.id))&&(view!=='history'||state.attempts[e.id])&&(`${e.title} ${e.titleZh} ${e.topic} ${(e.searchAliases||[]).join(' ')}`.toLowerCase().includes(search.toLowerCase()))).sort((a,b)=>sort==='title'?a.title.localeCompare(b.title,'fr'):sort==='progress'?Number(!!state.attempts[b.id])-Number(!!state.attempts[a.id]):0);
+ const exerciseGrid=<div className="exercise-grid">{filtered.map(e=><ExerciseCard key={e.id} exercise={e} saved={state.bookmarks.includes(e.id)} attempt={state.attempts[e.id]} open={()=>open(e)} bookmark={()=>toggleBookmark(e.id)}/>)}</div>;
  const navItems=[{id:'library',name:'题库练习',icon:Library},{id:'bookmarks',name:'我的收藏',icon:Bookmark,count:state.bookmarks.length},{id:'mistakes',name:'错题回顾',icon:RotateCcw,count:wrongIds.size},{id:'notes',name:'单词与笔记',icon:NotebookPen,count:Object.values(state.vocabProgress||{}).filter(p=>p.due<=reviewNow).length},{id:'history',name:'练习记录',icon:Clock3},{id:'downloads',name:'下载题目PDF版本',icon:Download}];
- return <div className={'app-shell '+(exercise?'is-practicing':view==='home'?'is-home':'')}>
+ return <div className={'app-shell '+(exercise&&!locked?'is-practicing':view==='home'&&!exercise?'is-home':'')}>
   {sidebar&&<div className="sidebar-shade" onClick={()=>setSidebar(false)}/>}
   <aside className={'sidebar '+(sidebar?'is-open':'')}>
    <a className="brand" href="#" onClick={e=>{e.preventDefault();nav('library');}}><Walnut/><span><strong>胡桃法语</strong></span></a>
@@ -71,14 +87,17 @@ function App(){
 
   </aside>
   <main className="main-area">
-   <header className="topbar">{exercise&&<button className="practice-brand" onClick={()=>nav('library')}><Walnut small/><span>胡桃法语</span><small>DALF C1</small></button>}<div className="breadcrumb"><button className="icon-btn mobile-menu" aria-label="打开导航" onClick={()=>setSidebar(true)}><Menu size={20}/></button><a href="/" title="返回胡桃法语首页" style={{color:'inherit',textDecoration:'none'}}>胡桃法语</a><ChevronRight size={13}/><span>{exercise?category(exercise.category).name:view==='home'?'首页':view==='library'?category(active).name:navItems.find(n=>n.id===view)?.name}</span></div><div className="topbar-right"><span className="topbar-greeting">UN PETIT PAS CHAQUE JOUR</span><span className="top-divider"/><>{cloud.enabled&&<button className="account-status" onClick={()=>setSettings(true)} aria-label="邮箱账户与云端备份">{cloud.user?cloudStatus(cloud):'登录'}</button>}</><button className="avatar" aria-label="打开学习设置" onClick={()=>setSettings(true)}>H<span/></button></div></header>
+   <header className="topbar">{exercise&&!locked&&<button className="practice-brand" onClick={()=>nav('library')}><Walnut small/><span>胡桃法语</span><small>DALF C1</small></button>}<div className="breadcrumb"><button className="icon-btn mobile-menu" aria-label="打开导航" onClick={()=>setSidebar(true)}><Menu size={20}/></button><a href="/" title="返回胡桃法语首页" style={{color:'inherit',textDecoration:'none'}}>胡桃法语</a><ChevronRight size={13}/><span>{exercise?category(exercise.category).name:view==='home'?'首页':view==='library'?category(active).name:navItems.find(n=>n.id===view)?.name}</span></div><div className="topbar-right"><span className="topbar-greeting">UN PETIT PAS CHAQUE JOUR</span><span className="top-divider"/><>{cloud.enabled&&<button className="account-status" onClick={()=>setSettings(true)} aria-label="邮箱账户与云端备份">{cloud.user?cloudStatus(cloud):'登录'}</button>}</><button className="avatar" aria-label="打开学习设置" onClick={()=>setSettings(true)}>H<span/></button></div></header>
    {storageError&&<div className="storage-error" role="alert">浏览器存储已满，最新进度暂未保存。请立即在设置中导出备份。</div>}
-   {loadError?<div className="error-state"><AlertCircle/><h2>题库暂时没有加载成功</h2><p>请检查连接后重新加载。</p><button className="primary-btn" onClick={()=>location.reload()}>重新加载</button></div>:!bank?<div className="loading-state"><Walnut/><p>正在打开你的法语学习空间…</p></div>:exercise?<Exercise key={exercise.id+':'+cloud.storageKey} exercise={exercise} lexicon={bank.lexicon} state={state} update={update} markActivity={markActivity} back={back} bookmark={()=>toggleBookmark(exercise.id)} notify={setToast}/>:selected?<div className="empty-state"><BookOpen/><h2>没有找到这道练习</h2><button className="primary-btn" onClick={back}>返回题库</button></div>:view==='home'?<HomeHero counts={counts} nav={nav} exercises={exercises} state={state}/>:view==='downloads'?<PdfDownloads cloud={cloud} onBack={()=>nav('library')} onUnlock={()=>setSettings(true)}/>:view==='notes'?<Notebook exercises={exercises} lexicon={bank.lexicon} state={state} update={update} open={open}/>:<div className="library-page">
+   {loadError?<div className="error-state"><AlertCircle/><h2>题库暂时没有加载成功</h2><p>请检查连接后重新加载。</p><button className="primary-btn" onClick={()=>location.reload()}>重新加载</button></div>:!bank?<div className="loading-state"><Walnut/><p>正在打开你的法语学习空间…</p></div>:exercise&&locked?<div className="library-page">
+    <button className="back-link" onClick={()=>nav('library',exercise.category)}><ArrowLeft size={17}/> 返回{category(exercise.category).name}</button>
+    <C1Paywall cloud={cloud} onUnlock={unlock}><ExerciseCard exercise={exercise}/></C1Paywall>
+   </div>:exercise?<Exercise key={exercise.id+':'+cloud.storageKey} exercise={exercise} lexicon={bank.lexicon} state={state} update={update} markActivity={markActivity} back={back} bookmark={()=>toggleBookmark(exercise.id)} notify={setToast}/>:selected?<div className="empty-state"><BookOpen/><h2>没有找到这道练习</h2><button className="primary-btn" onClick={back}>返回题库</button></div>:view==='home'?<HomeHero counts={counts} nav={nav} exercises={exercises} state={state}/>:view==='downloads'?<PdfDownloads cloud={cloud} onBack={()=>nav('library')} onUnlock={unlock}/>:view==='notes'?<Notebook exercises={exercises} lexicon={bank.lexicon} state={state} update={update} open={open}/>:<div className="library-page">
     <section className="library-section" id="exercise-library"><div className="section-heading"><div><div className="eyebrow subdued">{view==='library'?category(active).fr:view==='bookmarks'?'MES FAVORIS':view==='history'?'MON PARCOURS':'ON RÉESSAIE'}</div><h2>{view==='library'?category(active).name:view==='bookmarks'?'把喜欢的，留在这里。':view==='history'?'每一步，都算数。':'再练一次，就会更熟悉。'}<span>{view==='library'?'选择一个小目标，开始专注的时光。':view==='bookmarks'?'你的收藏，随时回来继续。':view==='history'?'回看完成过的练习与作答。':'自动核对的错题与自评需再练的题目。'}</span></h2></div><div className="section-count">{filtered.length} <span>组练习</span></div></div>
      <div className="category-tabs" role="tablist" aria-label="题型分类">{CATEGORIES.slice(1).map(c=>{const Icon=ICONS[c.icon];return <button role="tab" aria-selected={active===c.id} key={c.id} className={'category-tab '+(active===c.id?'active':'')} onClick={()=>{setActive(c.id);setTopic('全部主题');}}>{Icon&&<Icon size={17}/>}<span>{c.name}</span><small>{counts[c.id]}</small></button>;})}</div>
      <div className="library-toolbar"><div className="search-box"><Search size={17}/><input aria-label="搜索文章标题或中文关键词" placeholder="搜索法语标题、中文关键词…" value={search} onChange={e=>setSearch(e.target.value)}/>{search&&<button aria-label="清除搜索" onClick={()=>setSearch('')}><X size={14}/></button>}</div><div className="filters"><div className="select-wrap"><SlidersHorizontal size={15}/><select aria-label="按文章主题筛选" value={topic} onChange={e=>setTopic(e.target.value)}>{TOPICS.map(t=><option key={t}>{t}</option>)}</select><ChevronDown size={13}/></div><div className="select-wrap sort-select"><select aria-label="练习排序" value={sort} onChange={e=>setSort(e.target.value)}><option value="default">默认排序</option><option value="title">法语标题 A–Z</option><option value="progress">已练习优先</option></select><ChevronDown size={13}/></div></div></div>
      {active==='speaking'&&<div className="topic-row">{TOPICS.map(t=><button key={t} className={topic===t?'active':''} onClick={()=>setTopic(t)}>{t}</button>)}</div>}
-     {filtered.length?<div className="exercise-grid">{filtered.map(e=><ExerciseCard key={e.id} exercise={e} saved={state.bookmarks.includes(e.id)} attempt={state.attempts[e.id]} open={()=>open(e)} bookmark={()=>toggleBookmark(e.id)}/>)}</div>:<div className="empty-state"><Leaf size={38}/><h3>{search?'暂时没有找到匹配的练习':view==='bookmarks'?'收藏夹还是空的':view==='mistakes'?'这里还没有错题':'还没有练习记录'}</h3><p>{search?'换一个关键词，或试试其他主题。':'去题库挑选一篇，开始今天的练习吧。'}</p><button className="secondary-btn" onClick={()=>{nav('library');}}>浏览全部题库 <ArrowRight size={15}/></button></div>}
+     {locked&&(view==='library'||filtered.length>0)?<C1Paywall cloud={cloud} onUnlock={unlock}>{exerciseGrid}</C1Paywall>:filtered.length?exerciseGrid:<div className="empty-state"><Leaf size={38}/><h3>{search?'暂时没有找到匹配的练习':view==='bookmarks'?'收藏夹还是空的':view==='mistakes'?'这里还没有错题':'还没有练习记录'}</h3><p>{search?'换一个关键词，或试试其他主题。':'去题库挑选一篇，开始今天的练习吧。'}</p><button className="secondary-btn" onClick={()=>{nav('library');}}>浏览全部题库 <ArrowRight size={15}/></button></div>}
      <div className="library-footnote"><span className="dot"/> 题目按题型与文章主题整理 · 来源场次仅在详情页展示 <span>À votre rythme.</span></div>
     </section>
    </div>}
@@ -89,7 +108,7 @@ function App(){
  </div>;
 }
 function Stat({icon:Icon,value,label,color,suffix}){return <div className="stat"><span className={'stat-icon '+color}><Icon size={20}/></span><div><strong>{value}<small>{suffix}</small></strong><span>{label}</span></div></div>;}
-function ExerciseCard({exercise:e,saved,attempt,open,bookmark}){const c=category(e.category),Icon=ICONS[c.icon];return <article className={'exercise-card '+c.color}><div className="card-top"><span className={'card-type '+c.color}><Icon size={15}/>{c.name}</span><button className={'bookmark-btn '+(saved?'saved':'')} aria-label={saved?'取消收藏 '+e.titleZh:'收藏 '+e.titleZh} aria-pressed={saved} onClick={bookmark}><Bookmark size={18} fill={saved?'currentColor':'none'}/></button></div><button className="card-main" onClick={open}><span className="card-topic">{e.topic}</span><AnnotatedText as="h3" lang="fr" pid="speaking-title" text={e.title}/><p>{e.titleZh}</p></button><div className="card-bottom"><span>{e.category==='speaking'?<><Mic size={13}/> 主题表达 · 2 篇材料</>:e.category==='writing'?<><PenLine size={13}/> 综合写作 · 自由练笔</>:<><FileText size={13}/> {e.questions.length} 道题{e.audio?' · 附音频':''}</>}</span><button className="card-arrow" onClick={open} aria-label={'开始练习 '+e.titleZh}><ArrowUpRight size={19}/></button></div>{attempt&&<span className="practiced-tag"><Check size={11}/> 已练习</span>}</article>;}
+function ExerciseCard({exercise:e,saved,attempt,open,bookmark}){const c=category(e.category),Icon=ICONS[c.icon];return <article className={'exercise-card '+c.color}><div className="card-top"><span className={'card-type '+c.color}><Icon size={15}/>{c.name}</span><button className={'bookmark-btn '+(saved?'saved':'')} aria-label={saved?'取消收藏 '+e.titleZh:'收藏 '+e.titleZh} aria-pressed={saved} onClick={bookmark}><Bookmark size={18} fill={saved?'currentColor':'none'}/></button></div><button className="card-main" onClick={open}><span className="card-topic">{e.topic}</span><AnnotatedText as="h3" lang="fr" pid="speaking-title" text={e.title}/><p>{e.titleZh}</p></button><div className="card-bottom"><span>{e.category==='speaking'?<><Mic size={13}/> 主题表达 · 2 篇材料</>:e.category==='writing'?<><PenLine size={13}/> 综合写作 · 自由练笔</>:<><FileText size={13}/> {e.questionCount??e.questions.length} 道题{e.audio||e.hasAudio?' · 附音频':''}</>}</span><button className="card-arrow" onClick={open} aria-label={'开始练习 '+e.titleZh}><ArrowUpRight size={19}/></button></div>{attempt&&<span className="practiced-tag"><Check size={11}/> 已练习</span>}</article>;}
 
 function AudioPlayer({src}){
  const ref=useRef(null),[playing,setPlaying]=useState(false),[time,setTime]=useState(0),[duration,setDuration]=useState(0),[rate,setRate]=useState(1),[error,setError]=useState('');

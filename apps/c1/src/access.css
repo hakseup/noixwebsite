@@ -1,0 +1,79 @@
+.c1-access {
+  position: relative;
+  min-height: 330px;
+  overflow: hidden;
+  border: 1px solid #e8dfee;
+  border-radius: 17px;
+  background: #f7f0f8;
+}
+
+.c1-access-preview {
+  min-height: inherit;
+  max-height: 430px;
+  overflow: hidden;
+  filter: blur(7px);
+  opacity: .58;
+  pointer-events: none;
+  user-select: none;
+}
+
+.c1-access-cover {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 10px;
+  padding: clamp(32px, 8vh, 68px) 20px 20px;
+  background: #f2e7f5a6;
+  color: #59455f;
+  text-align: center;
+}
+
+.c1-access-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background: #efe5f3;
+  color: #735b7e;
+}
+
+.c1-access-cover strong {
+  font-size: 19px;
+}
+
+.c1-access-cover p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.c1-access-cover .primary-btn {
+  background: #735b7e;
+  border-color: #735b7e;
+}
+
+.c1-access-cover .primary-btn:hover {
+  background: #5c4367;
+  border-color: #5c4367;
+}
+
+.c1-access-cover .primary-btn:focus-visible {
+  outline-color: #735b7e;
+}
+
+.c1-access-compact {
+  min-height: 185px;
+  border: 0;
+}
+
+.c1-access-compact .c1-access-preview {
+  max-height: 185px;
+}
+
+.c1-access-compact .c1-access-cover {
+  align-content: center;
+  gap: 8px;
+  padding: 20px;
+}

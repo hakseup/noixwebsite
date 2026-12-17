@@ -5,7 +5,7 @@ import http from 'node:http';
 import {readFileSync,existsSync,statSync,createReadStream} from 'node:fs';
 import {resolve,extname,normalize} from 'node:path';
 
-const ROOT=process.cwd(),DIST=resolve(ROOT,'web-dist'),B2=resolve(ROOT,'apps/b2/public');
+const ROOT=process.cwd(),DIST=resolve(ROOT,'web-dist'),B2=resolve(ROOT,'apps/b2/public'),C1=resolve(ROOT,'apps/c1/public');
 const PORT=Number(process.env.PORT||4173);
 if(!existsSync(DIST))throw Error('请先运行 npm run build');
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.json':'application/json; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.ttf':'font/ttf','.woff2':'font/woff2','.m4a':'audio/mp4','.mp3':'audio/mpeg','.mp4':'video/mp4','.pdf':'application/pdf','.webmanifest':'application/manifest+json','.txt':'text/plain; charset=utf-8'};
@@ -26,6 +26,7 @@ async function api(req,res,route,url){
  let body={};if(!['GET','HEAD'].includes(req.method)){let raw='';for await(const chunk of req)raw+=chunk;try{body=JSON.parse(raw||'{}');}catch{return send({error:'请求格式错误。'},400);}}
  const user=sessions.get(cookie(req));
  if(route==='catalog')return send(read(resolve(ROOT,'cloud/catalog.json')));
+ if(route==='c1-catalog')return send(read(resolve(ROOT,'cloud/c1-catalog.json')));
  if(route==='news')return send({notices:[],release:{version:'本地预览',notes:'',build:'local'}});
  if(route==='session')return send(user?{user,entitled:true,expires:253402300799000}:{user:null,entitled:false});
  if(route==='login'){if(!/^\S+@\S+\.\S+$/.test(body.email||'')||String(body.password||'').length<10)return send({error:'本地预览：请输入邮箱和至少 10 位密码。'},400);const id='local-'+Buffer.from(body.email).toString('hex').slice(0,16),sid=crypto.randomUUID();sessions.set(sid,{id,email:body.email.toLowerCase(),verified:true,admin:false});return send({ok:true},200,{'Set-Cookie':`noix-local=${sid}; Path=/; HttpOnly; SameSite=Lax`});}
@@ -41,9 +42,12 @@ http.createServer(async(req,res)=>{
  try{
   const url=new URL(req.url,'http://localhost'),path=decodeURIComponent(url.pathname);
   if(path.startsWith('/api/'))return await api(req,res,path.slice(5),url);
-  if(path==='/content.json'||/^\/(audio|pdfs|dictionary)\//.test(path)){
+  const c1Practice=path==='/c1/content.json'||path.startsWith('/c1/audio/');
+  if(c1Practice||path==='/content.json'||/^\/(audio|pdfs|dictionary)\//.test(path)){
    if(!sessions.get(cookie(req))){res.writeHead(401,{'Content-Type':'application/json'});return res.end('{"error":"请先登录"}');}
-   const target=normalize(resolve(B2,'.'+path));if(target.startsWith(B2)&&file(res,target,req))return;
+   const assets=c1Practice?C1:B2;
+   const target=resolve(assets,'.'+(c1Practice?path.slice(3):path));
+   if(target.startsWith(assets+'/')&&file(res,target,req))return;
    res.writeHead(404);return res.end();
   }
   const target=normalize(resolve(DIST,'.'+path));if(!target.startsWith(DIST)){res.writeHead(403);return res.end();}
