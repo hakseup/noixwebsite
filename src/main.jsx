@@ -6,7 +6,7 @@ import {THEMES,NIGHT_MODES,useTheme} from './theme.js';
 import {NAV,HERO,TODAY,BANKS,UPCOMING_BANKS,NEWS} from './site.js';
 import {Learn} from './learn.jsx';
 import {Admin} from './admin.jsx';
-import {About,Contribute,Sources,Contact,Wordbook,SearchPage,FOOTER_LINKS,PAGE_TITLES} from './pages.jsx';
+import {About,Contribute,Sources,Contact,Favorites,SearchPage,FOOTER_LINKS,PAGE_TITLES} from './pages.jsx';
 import {useWordbook,canSpeak,speak} from './wordbook.js';
 import {overview} from './progress.js';
 import {ARTICLES,articleById,frShortDate} from './articles.js';
@@ -77,10 +77,12 @@ function AvatarMenu({initial,route}){
     :<div className="menu-user"><span className="menu-initial hand">N</span><div><b>还没有登录</b><small>登录后学习记录自动云端同步</small></div></div>}
    {u?<>
     <button role="menuitem" onClick={()=>go('account')}><UserRound size={16}/> 我的学习账号</button>
+    <a role="menuitem" href="#/favoris"><Bookmark size={16}/> 我的收藏</a>
     {u.admin&&<a role="menuitem" href="#/admin"><Shield size={16}/> 管理后台</a>}
    </>:<>
     <button role="menuitem" onClick={()=>go('login')}><UserRound size={16}/> 登录</button>
     <button role="menuitem" onClick={()=>go('register')}><Plus size={16}/> 注册账号</button>
+    <a role="menuitem" href="#/favoris"><Bookmark size={16}/> 我的收藏</a>
    </>}
    <div className="menu-theme">
     <p className="menu-head"><span className="hand">Apparence</span><span>外观 · 主题色</span></p>
@@ -112,7 +114,7 @@ const SoonTile=({b})=><div className="bank-tile soon" aria-disabled="true"><span
 function Home(){
  const account=useAccount(),[tab,setTab]=useState('word'),book=useWordbook(account.user?.id);
  const stats=useMemo(()=>overview(BANKS,account.user?.id),[account.user?.id]);
- const word=TODAY.word,sentence=TODAY.sentence,live=useActualites(),headline=ARTICLES.find(a=>a.feature)||ARTICLES[0];
+ const word=TODAY.word,sentence=TODAY.sentence,live=useActualites(),saved=useSaved(),headline=ARTICLES.find(a=>a.feature)||ARTICLES[0];
  const name=account.user?.email?.split('@')[0];
  return <>
   <Hero className="home-hero" title={<>{HERO.line1}<br/>{HERO.line2}</>} subtitle={`你好${name?' '+name:''}，今天想从哪里开始？`}
@@ -127,10 +129,10 @@ function Home(){
     <div className="today-main">
      <div className="today-head"><p className="hand kicker green">Aujourd’hui · <span>今日推送</span></p>
       <div className="tabs" role="tablist">{[['word','一词'],['sentence','一句'],['news','新闻']].map(([id,l])=><button key={id} role="tab" aria-selected={tab===id} className={tab===id?'active':''} onClick={()=>setTab(id)}>{l}</button>)}</div></div>
-     {tab==='word'&&<div className="today-body"><p className="hand word">{word.fr}</p><p className="muted small">{word.ipa} {word.pos} · {word.theme}</p><p>{word.zh}</p><p className="example">{word.example}</p><p className="muted small">{word.exampleZh}</p></div>}
+     {tab==='word'&&<div className="today-body"><p className="hand word">{word.fr}</p><p className="muted small">{word.ipa} {word.pos} · {word.theme}</p><p>{word.zh}</p><p className="example" title={word.exampleZh}>{word.example}</p></div>}
      {tab==='sentence'&&<div className="today-body"><p className="quote">{sentence.fr}</p><p>{sentence.zh} <span className="muted small">—— {sentence.source}</span></p><p className="muted small">{sentence.note}</p></div>}
      {tab==='news'&&<div className="today-body"><p className="serif today-headline">{headline.title}</p><p>{headline.zh} · {headline.level} · {headline.minutes} 分钟</p><p className="muted small">{headline.lead||headline.summary}</p><a className="link" href={'#/lire/'+headline.id}>中法对照读全文 <ArrowRight size={14}/></a></div>}
-     <div className="today-actions"><button type="button" disabled={!canSpeak()} title={canSpeak()?'朗读'+(tab==='sentence'?'今日一句':'今日一词'):'当前浏览器不支持朗读'} onClick={()=>speak(tab==='sentence'?TODAY.sentence.fr:TODAY.word.fr)}><Volume2 size={16}/> 听发音</button>{book.has(TODAY.word.fr)?<a href="#/carnet"><Check size={16}/> 已在生词本</a>:<button type="button" onClick={()=>book.add(TODAY.word)}><Plus size={16}/> 加入生词本</button>}<a href={'#/apprendre/vocabulaire/'+word.unit[0]}><Layers size={16}/> 「{word.unit[1]}」词汇单元</a></div>
+     <div className="today-actions"><button type="button" disabled={!canSpeak()} title={canSpeak()?'朗读'+(tab==='sentence'?'今日一句':'今日一词'):'当前浏览器不支持朗读'} onClick={()=>speak(tab==='sentence'?TODAY.sentence.fr:TODAY.word.fr)}><Volume2 size={16}/> 听发音</button>{book.has(TODAY.word.fr)?<a href="#/favoris"><Check size={16}/> 已在生词本</a>:<button type="button" onClick={()=>book.add(TODAY.word)}><Plus size={16}/> 加入生词本</button>}<a href={'#/apprendre/vocabulaire/'+word.unit[0]}><Layers size={16}/> 「{word.unit[1]}」词汇单元</a></div>
     </div>
     <aside className="today-news"><p className="hand kicker orange">{live.breves.length?'En direct':'À lire'} · <span>今日新闻</span></p>
      {live.breves.length?live.breves.slice(0,3).map(n=><a key={n.link} className="news-line" href={n.link} target="_blank" rel="noopener noreferrer"><span className="serif">{n.title}</span><small>{n.source} · {shortDate(n.date)}</small></a>)
@@ -141,7 +143,7 @@ function Home(){
    <SectionCard to="lire" icon={Headphones} tone="blue" fr="Actualités" zh="法国新闻" desc="按主题和难度浏览法国新闻。" foot={live.breves.length?<>今日 <b className="hand orange">{live.breves.length}</b> 条短讯 · 实时更新</>:<><b className="hand orange">{ARTICLES.length}</b> 篇中法对照读物</>}/>
    <SectionCard to="professeurs" icon={Users} tone="red" fr="Professeurs" zh="找老师" desc="了解法语辅导方向与教师招募进展。" foot={<>老师招募中 · <span className="hand orange">bientôt</span></>}/>
   </div></div>
-  <div className="home-quick-strip"><div className="wrap"><QuickBar stats={stats} words={book.words.length}/></div></div></HomeDashboard>
+  <div className="home-quick-strip"><div className="wrap"><QuickBar saved={book.words.length+saved.length}/></div></div></HomeDashboard>
  </>;
 }
 
@@ -172,14 +174,11 @@ const SectionCard=({to,icon:Icon,tone,fr,zh,desc,foot})=><a className="card sect
  <span className={'icon-bubble '+tone}><Icon size={20}/></span><p className={'hand kicker '+tone}>{fr}</p><h2>{zh}</h2><p className="muted">{desc}</p><p className="small foot">{foot}</p>
 </a>;
 
-function QuickBar({stats,words}){
- // 错题和收藏在各题库里：打开练得最多 / 收藏最多的那个题库。
- const most=field=>BANKS.reduce((best,b)=>stats.per[b.id][field]>stats.per[best.id][field]?b:best,BANKS[0]);
+function QuickBar({saved}){
+ // 题库只从「题库」入口进入；错题和题目收藏留在各题库里。「我的收藏」是题库以外的全站内容。
  const items=[
   ...BANKS.map(b=>({href:b.href,label:`${b.exam} ${b.level} 题库`,n:b.total})),
-  {href:most('practiced').href+'?view=mistakes',label:'错题回顾'},
-  {href:'#/carnet',label:'生词本',n:(words+stats.words)||null},
-  {href:most('bookmarks').href+'?view=bookmarks',label:'我的收藏',n:stats.bookmarks||null},
+  {href:'#/favoris',label:'我的收藏',n:saved||null},
   {href:'#/professeurs',label:'我的课程'},
  ];
  return <nav className="quick-bar" aria-label="快速入口"><span className="hand">Accès rapide</span><div>{items.map(i=><a key={i.label} href={i.href}>{i.label}{i.n!=null&&<b className="hand">{i.n}</b>}</a>)}</div></nav>;
@@ -394,14 +393,14 @@ function Settings(){
 
 const FooterLinks=({route})=><nav className="footer-links" aria-label="网站信息"><ul>{FOOTER_LINKS.map(l=><li key={l.id}><a href={'#/'+l.id} aria-current={route===l.id?'page':undefined}>{l.zh}</a></li>)}</ul></nav>;
 function Footer({route}){
- if(route==='lire')return <footer className="site-footer news-footer"><div className="wrap"><span className="hand">Maison Noix</span><FooterLinks route={route}/><span className="news-footer-note">{NEWS.footerNote}</span></div></footer>;
- return <footer className="site-footer"><div className="wrap"><span className="hand">Maison Noix</span><FooterLinks route={route}/><span>胡桃法语 · 题库与学习记录由账号云端同步</span></div></footer>;
+ const note=route==='lire'?NEWS.footerNote:'胡桃法语 · 学习记录由账号云端同步';
+ return <footer className="site-footer news-footer"><div className="wrap"><span className="hand">Maison Noix</span><FooterLinks route={route}/><span className="news-footer-note">{note}</span></div></footer>;
 }
 
 function App(){
  const segments=useRoute().split('?')[0].split('/');
  const [route]=segments;
- const Page={'':Home,exercer:Exercises,apprendre:Learn,lire:Read,professeurs:Teachers,recherche:SearchPage,admin:Admin,reglages:Settings,'a-propos':About,contribuer:Contribute,sources:Sources,contact:Contact,carnet:Wordbook}[route]||Home;
+ const Page={'':Home,exercer:Exercises,apprendre:Learn,lire:Read,professeurs:Teachers,recherche:SearchPage,admin:Admin,reglages:Settings,'a-propos':About,contribuer:Contribute,sources:Sources,contact:Contact,favoris:Favorites,carnet:Favorites}[route]||Home;
  useEffect(()=>{const n=NAV.find(n=>n.id===route);document.title=route==='admin'?'管理后台 · Maison Noix':route==='reglages'?'外观设置 · Maison Noix':PAGE_TITLES[route]?`${PAGE_TITLES[route]} · Maison Noix`:n&&n.id?`${n.zh} · Maison Noix`:'Maison Noix · 胡桃法语';},[route]);
  return <><Header route={route}/><Page Hero={Hero} segments={segments}/>{Page!==Home&&<Footer route={route}/>}</>;
 }
