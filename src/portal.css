@@ -4,7 +4,7 @@
  --peach:#f3c6a8;--peach-deep:#eab595;--mint:#dcede5;--mint-line:#c9e2d6;--paper:#fffdf8;--ink:#262a3d;--ink-soft:#4a4e60;--muted:#7a7d8a;
  --green:#2f7a4e;--orange:#d9552c;--blue:#3c6797;--red:#c4543f;--line:#262a3d;
  --green-soft:#d8ece1;--blue-soft:#dbe6f2;--red-soft:#f6dcd6;
- --hand:Journal,'Comic Sans MS',cursive;--sans:'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',system-ui,sans-serif;--serif:Georgia,'Times New Roman','Songti SC',serif;
+ --hand:Journal,'WenKai UI','Kaiti SC',KaiTi,STKaiti,'Comic Sans MS',cursive;--sans:'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',system-ui,sans-serif;--serif:Georgia,'Times New Roman','Songti SC',serif;
  --ui-han:'WenKai UI','Kaiti SC',KaiTi,STKaiti,var(--sans);
  --radius:26px;--wrap:1320px;--gutter:clamp(16px,3vw,32px);--layout-gap:clamp(16px,2.2vw,28px);
 }
@@ -12,12 +12,12 @@
 html{scroll-behavior:smooth}
 body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--mint);-webkit-font-smoothing:antialiased;line-height:1.6}
 a{color:inherit;text-decoration:none}
-button,input{font:inherit;color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 button:disabled{cursor:not-allowed;opacity:.55}
 :focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:8px}
 h1,h2,h3,p{margin:0}
-.hand{font-family:var(--hand);font-weight:700;letter-spacing:.02em}
+.hand{font-family:var(--hand);font-weight:700;letter-spacing:.02em;font-synthesis:none}
 .serif{font-family:var(--serif)}
 .brand b,.main-nav a,.hero-sub,.hero-aside,.card h2,.card h3,.kicker span:not(.sample-tag){font-family:var(--ui-han);font-weight:400}
 .brand b,.main-nav a,.card h2,.card h3{letter-spacing:.025em}
@@ -395,5 +395,5 @@ h1,h2,h3,p{margin:0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 .admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:var(--layout-gap);align-items:start}
-.admin-grid .form textarea{width:100%;min-height:90px;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:inherit;font:inherit}
+.admin-grid .form textarea{width:100%;min-height:90px;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:inherit;font:inherit;font-weight:400}
 .admin-grid details,.admin-grid p{overflow-wrap:anywhere}
