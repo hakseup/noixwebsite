@@ -111,7 +111,7 @@ h1,h2,h3,p{margin:0}
 .today-news .kicker{font-size:16px}
 .today-news .kicker span{font-size:15px}
 .news-line{display:grid;gap:3px}
-.news-line span{font-size:19px;line-height:1.4}
+.news-line span{font-size:19px;line-height:1.4;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
 .news-line small{color:var(--muted);font-size:13px}
 .news-line:hover span{color:var(--orange)}
 .link{display:inline-flex;align-items:center;gap:4px;color:var(--orange);font-weight:600}
