@@ -215,6 +215,23 @@ const SectionTitle=({fr,zh,note,tone='orange',onAll,all='全部'})=><div classNa
 </div>;
 const NewsPhoto=({src,className=''})=><div className={'news-photo '+className}><img src={src} alt="" loading="lazy"/></div>;
 
+// 桌面端让「长文 + 短讯」这一排刚好落在首屏内：按窗口高度算出这一排的高度。
+function useNewsFit(){
+ const ref=useRef(null);
+ useLayoutEffect(()=>{
+  const fit=()=>{
+   const el=ref.current;if(!el)return;
+   const top=el.getBoundingClientRect().top+window.scrollY;
+   el.style.setProperty('--news-fit',Math.max(360,Math.min(520,document.documentElement.clientHeight-top-20))+'px');
+  };
+  fit();
+  window.addEventListener('resize',fit);
+  const o=new ResizeObserver(fit);o.observe(document.querySelector('.site-header'));
+  return()=>{window.removeEventListener('resize',fit);o.disconnect();};
+ });
+ return ref;
+}
+
 function Read(){
  const [filter,setFilter]=useState('all'),[q,setQ]=useState('');
  const term=q.trim().toLowerCase();
@@ -228,12 +245,10 @@ function Read(){
  const audios=NEWS.audios.filter(a=>match(term,a.title,a.zh));
  const top=(show('recits')&&feature)||(show('breves')&&breves.length);
  const any=top||(show('histoires')&&histoires.length)||(show('recits')&&recits.length)||(show('ecouter')&&audios.length);
- const h=NEWS.hero;
+ const h=NEWS.hero,topRef=useNewsFit();
  return <>
-  <section className="hero news-hero"><div className="wrap">
-   <p className="hand hero-kicker">{h.kicker} · <span>{h.kickerZh}</span></p>
-   <h1 className="hand">{h.title}</h1>
-   <p className="hero-sub">{h.subtitle}</p>
+  <Hero kicker={<>{h.kicker} · <span>{h.kickerZh}</span></>} title={h.title} subtitle={h.subtitle} className="news-hero"/>
+  <main className="grid-bg news-page"><div className="wrap news-stack">
    <div className="news-toolbar">
     <div className="news-filters" role="group" aria-label="按栏目筛选">{NEWS.filters.map(x=><button key={x.id} type="button" aria-pressed={filter===x.id} className={filter===x.id?'active':''} onClick={()=>setFilter(x.id)}>{x.zh}{x.fr&&<small className="hand">{x.fr}</small>}</button>)}</div>
     <div className="news-tools">
@@ -241,9 +256,7 @@ function Read(){
      <button type="button" className="news-saved" disabled title="收藏功能待接入"><Bookmark size={16}/> 收藏</button>
     </div>
    </div>
-  </div></section>
-  <main className="grid-bg news-page"><div className="wrap news-stack">
-   {top?<div className={'news-top'+(feature&&show('recits')&&breves.length&&show('breves')?'':' single')}>
+   {top?<div ref={topRef} className={'news-top'+(feature&&show('recits')&&breves.length&&show('breves')?'':' single')}>
     {show('recits')&&feature&&<article className="card news-feature">
      <NewsPhoto src={feature.image} className="framed"/>
      <div className="news-feature-body">
@@ -261,7 +274,7 @@ function Read(){
     </article>}
     {show('breves')&&breves.length>0&&<aside className="news-card news-breves">
      <div className="news-section-head"><h2 className="hand blue">Brèves · <span>短讯</span></h2><p className="muted">一两分钟读完</p></div>
-     <ul>{breves.map(b=><li key={b.title}><span className="hand orange">{b.date}</span><div><p className="serif">{b.title}</p><p className="muted small">{b.zh}</p></div></li>)}</ul>
+     <ul>{(filter==='all'?breves.slice(0,4):breves).map(b=><li key={b.title}><span className="hand orange">{b.date}</span><div><p className="serif">{b.title}</p><p className="muted small">{b.zh}</p></div></li>)}</ul>
      {filter==='all'&&<button type="button" className="news-all" onClick={()=>pick('breves')}>全部短讯 ›</button>}
     </aside>}
    </div>:null}
