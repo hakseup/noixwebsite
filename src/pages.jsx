@@ -2,7 +2,8 @@ import React,{useMemo,useState} from 'react';
 import {ArrowRight,Copy,Mail,Search,Trash2,Volume2} from 'lucide-react';
 import {useAccount} from './account.jsx';
 import {NAV,TODAY,BANKS} from './site.js';
-import {ARTICLES} from './articles.js';
+import {ARTICLES,articleById} from './articles.js';
+import {useSaved} from './news-live.js';
 import {TRACKS} from './learn-data.js';
 import {useWordbook,canSpeak,speak} from './wordbook.js';
 import './pages.css';
@@ -17,7 +18,7 @@ export const FOOTER_LINKS=[
  {id:'sources',zh:'新闻来源说明'},
  {id:'contact',zh:'联系我们'},
 ];
-export const PAGE_TITLES={'a-propos':'关于我们','contribuer':'投稿与纠错','sources':'新闻来源说明','contact':'联系我们','carnet':'生词本','recherche':'搜索'};
+export const PAGE_TITLES={'a-propos':'关于我们','contribuer':'投稿与纠错','sources':'新闻来源说明','contact':'联系我们','favoris':'我的收藏','recherche':'搜索'};
 
 const query=()=>new URLSearchParams(location.hash.split('?')[1]||'');
 
@@ -150,26 +151,28 @@ export function Contact({Hero}){
  </>;
 }
 
-/* ---------- 生词本 ---------- */
-export function Wordbook({Hero}){
- const {user}=useAccount(),book=useWordbook(user?.id);
- const speakable=canSpeak();
+/* ---------- 我的收藏：全站内容（文章 + 生词本），不含题库 ---------- */
+// 题库是独立的一块，题库里的收藏、错题和单词笔记都留在各自题库里，这里不链接过去。
+export function Favorites({Hero}){
+ const {user}=useAccount(),book=useWordbook(user?.id),saved=useSaved();
+ const articles=saved.map(articleById).filter(Boolean),speakable=canSpeak();
  return <>
-  <Hero kicker="Carnet · 生词本" title="Mes mots." subtitle="首页「今日一词」里加入的单词都在这里，随时回来复习。" aside={<p>共 {book.words.length} 个词 · 保存在这台设备的浏览器里</p>}/>
-  <main className="grid-bg"><div className="wrap stack">
-   <section className="card">
-    <div className="section-head"><div><p className="hand kicker">Mes mots · <span>我加入的单词</span></p><h2>生词本</h2></div></div>
+  <Hero kicker="Mes favoris · 我的收藏" title="Mes favoris." subtitle="收藏的文章和加入生词本的单词都在这里。" aside={<p>{articles.length} 篇文章 · {book.words.length} 个单词 · 保存在这台设备的浏览器里</p>}/>
+  <main className="grid-bg"><div className="wrap favorites">
+   <section className="card" id="articles">
+    <div className="section-head"><div><p className="hand kicker blue">Articles · <span>收藏的文章</span></p><h2>文章</h2></div><small className="muted">{articles.length} 篇</small></div>
+    {articles.length?<ul className="search-results">{articles.map(a=><li key={a.id}><a href={'#/lire/'+a.id}><span><b className="serif">{a.title}</b><small className="muted">{a.zh} · {a.kind==='recit'?'长文':'生活小事'} · {a.minutes} 分钟</small></span><ArrowRight size={16}/></a></li>)}</ul>
+     :<p className="muted">还没有收藏的文章。在「法国新闻」里打开任意一篇文章，点「收藏」就会出现在这里。</p>}
+    <div className="row-actions"><a className="btn" href="#/lire">去法国新闻 <ArrowRight size={14}/></a></div>
+   </section>
+   <section className="card" id="mots">
+    <div className="section-head"><div><p className="hand kicker">Carnet · <span>生词本</span></p><h2>单词</h2></div><small className="muted">{book.words.length} 个</small></div>
     {book.words.length?<ul className="wordbook">{book.words.map(w=><li key={w.fr}>
      <div><b className="serif" lang="fr">{w.fr}</b> <small className="muted">{[w.ipa,w.pos].filter(Boolean).join(' ')}</small><p>{w.zh}</p>{w.example&&<p className="serif muted small" lang="fr">{w.example}</p>}</div>
      {speakable&&<button type="button" className="word-btn" aria-label={'朗读 '+w.fr} onClick={()=>speak(w.fr)}><Volume2 size={16}/></button>}
      <button type="button" className="word-btn" aria-label={'从生词本删除 '+w.fr} onClick={()=>book.remove(w.fr)}><Trash2 size={16}/></button>
     </li>)}</ul>:<p className="muted">还没有加入单词。在首页「今日推送 · 一词」点「加入生词本」，单词就会出现在这里。</p>}
     <div className="row-actions"><a className="btn" href="#/">回首页看今日一词</a><a className="btn" href="#/apprendre/vocabulaire">按场景学主题词汇</a></div>
-   </section>
-   <section className="card">
-    <p className="hand kicker">Dans les banques · <span>题库里的单词与笔记</span></p>
-    <p className="muted">做题时在原文里划出的单词，会进入各题库自己的「单词与笔记」，带间隔复习。</p>
-    <div className="row-actions">{BANKS.map(b=><a key={b.id} className="btn" href={b.href+'?view=notes'}>{b.exam} {b.level} 单词与笔记 <ArrowRight size={14}/></a>)}</div>
    </section>
   </div></main>
  </>;
@@ -182,10 +185,10 @@ function buildIndex(){
  const push=(group,title,sub,href,extra='')=>out.push({group,title,sub,href,text:fold([title,sub,extra].join(' '))});
  NAV.filter(n=>n.id).forEach(n=>push('栏目',n.zh,n.fr,'#/'+n.id));
  FOOTER_LINKS.forEach(l=>push('栏目',l.zh,'',`#/${l.id}`));
- push('栏目','生词本','Carnet','#/carnet');push('栏目','外观设置','Réglages','#/reglages');
+ push('栏目','我的收藏','Mes favoris','#/favoris','生词本 收藏 文章 单词');push('栏目','外观设置','Réglages','#/reglages');
  if(TODAY.word)push('今日推送',TODAY.word.fr,'今日一词 · '+TODAY.word.zh,'#/',TODAY.word.example);
  if(TODAY.sentence)push('今日推送',TODAY.sentence.fr,'今日一句 · '+TODAY.sentence.zh,'#/',TODAY.sentence.note);
- BANKS.forEach(b=>push('题库',`${b.exam} ${b.level} 题库`,`${b.total} 组 · `+b.parts.map(p=>p[1]).join('、'),b.href));
+ BANKS.forEach(b=>push('题库',`${b.exam} ${b.level} 题库`,`${b.total} 组 · `+b.parts.map(p=>p[1]).join('、'),'#/exercer'));
  TRACKS.forEach(t=>t.groups.forEach(g=>{
   if(t.id==='vocabulaire'){
    push('系统学习',`${g.fr}`,`主题词汇 · ${g.zh}`,`#/apprendre/${t.id}/${g.id}`);
@@ -213,13 +216,12 @@ export function SearchPage({Hero}){
   <main className="grid-bg"><div className="wrap stack">
    {terms.length===0?<section className="card"><p className="muted">输入法语或中文关键词，可以同时搜索系统学习、法国新闻、今日推送和题库。法语不用输入重音符号也能搜到。</p>
     <div className="row-actions">{['subjonctif','虚拟式','passé composé','咖啡','environnement'].map(w=><a key={w} className="btn" href={'#/recherche?q='+encodeURIComponent(w)}>{w}</a>)}</div></section>
-   :results.length===0?<section className="card"><p>没有找到和「{q.trim()}」相关的内容。换个关键词试试，或者到题库里搜索题目：</p>
-    <div className="row-actions">{BANKS.map(b=><a key={b.id} className="btn" href={b.href}>{b.exam} {b.level} 题库内搜索 <ArrowRight size={14}/></a>)}</div></section>
+   :results.length===0?<section className="card"><p>没有找到和「{q.trim()}」相关的内容。换个关键词试试。</p></section>
    :groups.map(g=><section key={g} className="card">
     <div className="section-head"><div><h2>{g}</h2></div><small className="muted">{results.filter(r=>r.group===g).length} 条</small></div>
     <ul className="search-results">{results.filter(r=>r.group===g).slice(0,30).map((r,i)=><li key={r.href+i}><a href={r.href}><span><b className="serif">{r.title}</b>{r.sub&&<small className="muted">{r.sub}</small>}</span><ArrowRight size={16}/></a></li>)}</ul>
    </section>)}
-   {results.length>0&&<p className="muted small">题目内容请在各题库里搜索：{BANKS.map((b,i)=><React.Fragment key={b.id}>{i>0&&'、'}<a className="link" href={b.href}>{b.exam} {b.level}</a></React.Fragment>)}</p>}
+   {results.length>0&&<p className="muted small">全站搜索不包含题目内容，题目请进入「题库练习」后在题库里搜索。</p>}
   </div></main>
  </>;
 }

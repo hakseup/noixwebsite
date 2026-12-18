@@ -30,6 +30,8 @@
 .word-btn{display:inline-grid;place-items:center;width:36px;height:36px;border:2px solid var(--line);border-radius:12px;background:var(--paper);color:inherit;cursor:pointer}
 .word-btn:hover{color:var(--orange)}
 
+.favorites{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--layout-gap);align-items:start}
+.favorites .row-actions{margin-top:14px}
 .page-search{max-width:420px;margin-left:auto}
 .search-results{list-style:none;margin:0;padding:0}
 .search-results a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1.5px dashed #ddd8cd;color:inherit;text-decoration:none}
@@ -39,8 +41,10 @@
 .search-results svg{flex:none}
 
 @media (max-width:900px){
- .info-grid,.info-columns{grid-template-columns:1fr}
- .page-search{margin-left:0;max-width:none}
+ .info-grid,.info-columns,.favorites{grid-template-columns:1fr}
+ .favorites{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--layout-gap);align-items:start}
+.favorites .row-actions{margin-top:14px}
+.page-search{margin-left:0;max-width:none}
 }
 .message-form .radio-pills{display:flex;flex-wrap:wrap;gap:8px}
 .message-form .radio-pills label{display:inline-flex;grid-auto-flow:column;white-space:nowrap;font-weight:500;padding:5px 14px}
