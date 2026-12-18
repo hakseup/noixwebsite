@@ -135,7 +135,7 @@ function Home(){
      <div className="today-actions"><button type="button" disabled={!canSpeak()} title={canSpeak()?'朗读'+(tab==='sentence'?'今日一句':'今日一词'):'当前浏览器不支持朗读'} onClick={()=>speak(tab==='sentence'?TODAY.sentence.fr:TODAY.word.fr)}><Volume2 size={16}/> 听发音</button>{book.has(TODAY.word.fr)?<a href="#/favoris"><Check size={16}/> 已在生词本</a>:<button type="button" onClick={()=>book.add(TODAY.word)}><Plus size={16}/> 加入生词本</button>}<a href={'#/apprendre/vocabulaire/'+word.unit[0]}><Layers size={16}/> 「{word.unit[1]}」词汇单元</a></div>
     </div>
     <aside className="today-news"><p className="hand kicker orange">{live.breves.length?'En direct':'À lire'} · <span>今日新闻</span></p>
-     {live.breves.length?live.breves.slice(0,3).map(n=><a key={n.link} className="news-line" href={n.link} target="_blank" rel="noopener noreferrer"><span className="serif">{n.title}</span><small>{n.source} · {shortDate(n.date)}</small></a>)
+     {live.breves.length?live.breves.slice(0,3).map(n=><a key={n.link} className="news-line" href={n.link} target="_blank" rel="noopener noreferrer" title={n.title}><span className="serif">{n.title}</span><small>{n.source} · {shortDate(n.date)}</small></a>)
       :ARTICLES.slice(0,3).map(n=><a key={n.id} className="news-line" href={'#/lire/'+n.id}><span className="serif">{n.title}</span><small>{n.level} · {n.minutes} 分钟 · 中法对照</small></a>)}
     </aside>
    </section>
