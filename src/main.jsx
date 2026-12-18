@@ -1,12 +1,14 @@
 import React,{useEffect,useMemo,useState,useRef,useLayoutEffect} from 'react';
 import {createRoot} from 'react-dom/client';
-import {Search,Volume2,Plus,Layers,FileText,Headphones,Users,ArrowRight,Lock,Menu,X,PlayCircle,PenLine,Sparkles} from 'lucide-react';
-import {AccountProvider,useAccount} from './account.jsx';
+import {Search,Volume2,Plus,Layers,FileText,Headphones,Users,ArrowRight,Lock,Menu,X,PlayCircle,PenLine,Sparkles,Check,LogOut,UserRound,Shield} from 'lucide-react';
+import {AccountProvider,useAccount,api} from './account.jsx';
+import {THEMES,NIGHT_MODES,useTheme} from './theme.js';
 import {NAV,HERO,TODAY,BANKS,UPCOMING_BANKS,READ} from './site.js';
 import {Learn} from './learn.jsx';
 import {Admin} from './admin.jsx';
 import {overview} from './progress.js';
 import './portal.css';
+import './theme.css';
 
 const readRoute=()=>location.hash.replace(/^#\/?/,'');
 function useRoute(){
@@ -43,8 +45,49 @@ function Header({route}){
   <form className="search" role="search" onSubmit={e=>{e.preventDefault();location.hash='#/recherche?q='+encodeURIComponent(q.trim());}}>
    <Search size={16} aria-hidden="true"/><input aria-label="搜索" placeholder="搜索语法、词汇、文章" value={q} onChange={e=>setQ(e.target.value)}/>
   </form>
-  <button className="avatar" aria-label={account.user?'我的账号':'登录'} onClick={()=>account.open(account.user?'account':'login')}>{account.user?initial:<span className="hand">N</span>}</button>
+  <AvatarMenu initial={initial} route={route}/>
  </header>;
+}
+
+/* ---------- 头像菜单：账号 + 快速换主题色 ---------- */
+const Swatch=({t,size})=><span className="swatch" style={{width:size,height:size,background:`linear-gradient(135deg,${t.swatch[0]} 0 50%,${t.swatch[1]} 50% 100%)`}} aria-hidden="true"/>;
+
+function AvatarMenu({initial,route}){
+ const account=useAccount(),[pref,setPref,active]=useTheme(),[open,setOpen]=useState(false),[busy,setBusy]=useState(false),box=useRef(null);
+ useEffect(()=>setOpen(false),[route]);
+ useEffect(()=>{
+  if(!open)return;
+  const away=e=>{if(box.current&&!box.current.contains(e.target))setOpen(false);};
+  const key=e=>{if(e.key==='Escape')setOpen(false);};
+  document.addEventListener('mousedown',away);document.addEventListener('keydown',key);
+  return()=>{document.removeEventListener('mousedown',away);document.removeEventListener('keydown',key);};
+ },[open]);
+ const go=mode=>{setOpen(false);account.open(mode);};
+ const logout=async()=>{setBusy(true);try{await api('logout',{});await account.refresh();setOpen(false);}catch{go('account');}finally{setBusy(false);}};
+ const current=THEMES.find(t=>t.id===pref.theme);
+ const u=account.user;
+ return <div className="avatar-wrap" ref={box}>
+  <button className={'avatar'+(open?' open':'')} aria-label={u?'我的账号与外观':'登录与外观'} aria-haspopup="true" aria-expanded={open} onClick={()=>setOpen(v=>!v)}>{u?initial:<span className="hand">N</span>}</button>
+  {open&&<div className="avatar-menu card" role="menu">
+   {u?<div className="menu-user"><span className="menu-initial hand">{initial}</span><div><b>{u.email}</b><small>{account.entitled?'DELF B2 已开通':'DALF C1 开放使用'}</small></div></div>
+    :<div className="menu-user"><span className="menu-initial hand">N</span><div><b>还没有登录</b><small>登录后学习记录自动云端同步</small></div></div>}
+   {u?<>
+    <button role="menuitem" onClick={()=>go('account')}><UserRound size={16}/> 我的学习账号</button>
+    {u.admin&&<a role="menuitem" href="#/admin"><Shield size={16}/> 管理后台</a>}
+   </>:<>
+    <button role="menuitem" onClick={()=>go('login')}><UserRound size={16}/> 登录</button>
+    <button role="menuitem" onClick={()=>go('register')}><Plus size={16}/> 注册账号</button>
+   </>}
+   <div className="menu-theme">
+    <p className="menu-head"><span className="hand">Apparence</span><span>外观 · 主题色</span></p>
+    <div className="swatches" role="radiogroup" aria-label="主题色">{THEMES.map(t=><button key={t.id} role="radio" aria-checked={pref.theme===t.id} aria-label={`${t.fr} · ${t.zh}`} title={`${t.fr} · ${t.zh}`} className={pref.theme===t.id?'on':''} onClick={()=>setPref({theme:t.id})}><Swatch t={t} size={28}/></button>)}</div>
+    <p className="menu-current">当前：<b>{current.fr} · {current.zh}</b>{active!==pref.theme&&<span>（夜间显示 Nuit）</span>}</p>
+    <label className="menu-toggle"><span>晚上自动切换到 Nuit 夜间主题</span><input type="checkbox" checked={pref.night!=='off'} onChange={e=>setPref({night:e.target.checked?'night':'off'})}/><i aria-hidden="true"/></label>
+    <a className="menu-more" href="#/reglages">更多外观设置 ›</a>
+   </div>
+   {u&&<button role="menuitem" className="menu-quiet" disabled={busy} onClick={logout}><LogOut size={16}/> 退出登录</button>}
+  </div>}
+ </div>;
 }
 
 function Hero({title,subtitle,kicker,aside,className=''}){
@@ -213,13 +256,37 @@ function SearchPage(){
  </>;
 }
 
+/* ---------- 设置 · 外观 ---------- */
+function Settings(){
+ const [pref,setPref,active]=useTheme();
+ return <>
+  <Hero kicker="Réglages · 设置" title="À votre goût." subtitle="换一套你喜欢的颜色，整个网站立刻跟着变。" aside={<p>主题保存在这台设备的浏览器里</p>}/>
+  <main className="grid-bg"><div className="wrap stack">
+   <section className="card">
+    <div className="section-head"><div><p className="hand kicker">Apparence · <span>外观</span></p><h2>主题色</h2><p className="muted small">灵感来自巴黎地铁站里的文化海报。选中后立即生效。</p></div><span className="muted small">共 {THEMES.length} 套</span></div>
+    <div className="theme-cards" role="radiogroup" aria-label="主题色">{THEMES.map(t=><button key={t.id} role="radio" aria-checked={pref.theme===t.id} className={'theme-card'+(pref.theme===t.id?' on':'')} onClick={()=>setPref({theme:t.id})}>
+     <span className="theme-preview" aria-hidden="true">
+      <span className="tp-band" style={{background:t.swatch[0]}}><i style={{background:t.swatch[1],width:'46%'}}/><i style={{background:t.swatch[5],width:'28%',height:4,opacity:.55}}/></span>
+      <span className="tp-wall" style={{background:t.swatch[2]}}><i className="tp-c" style={{background:t.swatch[3]}}><b style={{background:t.swatch[4]}}/></i><i className="tp-c" style={{background:t.swatch[3]}}><b style={{background:t.swatch[1]}}/></i><i className="tp-q" style={{background:t.swatch[5]}}/></span>
+     </span>
+     <span className="theme-name"><b className="hand">{t.fr}</b><span>{t.zh}</span></span><small className="muted">{t.desc}</small>
+     {pref.theme===t.id&&<span className="theme-check"><Check size={14}/></span>}
+    </button>)}</div>
+    <div className="setting-row"><div><b>夜间模式</b><p className="muted small">晚上读文章时不刺眼{active!==pref.theme?'，现在显示的是 Nuit':''}</p></div>
+     <div className="radio-pills" role="radiogroup" aria-label="夜间模式">{NIGHT_MODES.map(m=><label key={m.id} className={pref.night===m.id?'on':''}><input type="radio" name="night" checked={pref.night===m.id} onChange={()=>setPref({night:m.id})}/>{m.label}</label>)}</div></div>
+    <p className="muted small">DELF B2 与 DALF C1 题库保持各自原来的配色，不随主题改变。</p>
+   </section>
+  </div></main>
+ </>;
+}
+
 function Footer(){return <footer className="site-footer"><div className="wrap"><span className="hand">Maison Noix</span><span>胡桃法语 · 题库与学习记录由账号云端同步</span></div></footer>;}
 
 function App(){
  const segments=useRoute().split('?')[0].split('/');
  const [route]=segments;
- const Page={'':Home,exercer:Exercises,apprendre:Learn,lire:Read,professeurs:Teachers,recherche:SearchPage,admin:Admin}[route]||Home;
- useEffect(()=>{const n=NAV.find(n=>n.id===route);document.title=route==='admin'?'管理后台 · Maison Noix':n&&n.id?`${n.zh} · Maison Noix`:'Maison Noix · 胡桃法语';},[route]);
+ const Page={'':Home,exercer:Exercises,apprendre:Learn,lire:Read,professeurs:Teachers,recherche:SearchPage,admin:Admin,reglages:Settings}[route]||Home;
+ useEffect(()=>{const n=NAV.find(n=>n.id===route);document.title=route==='admin'?'管理后台 · Maison Noix':route==='reglages'?'外观设置 · Maison Noix':n&&n.id?`${n.zh} · Maison Noix`:'Maison Noix · 胡桃法语';},[route]);
  return <><Header route={route}/><Page Hero={Hero} segments={segments}/>{Page!==Home&&<Footer/>}</>;
 }
 
