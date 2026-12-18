@@ -248,11 +248,11 @@ function Read(){
  const h=NEWS.hero,topRef=useNewsFit();
  return <>
   <Hero kicker={<>{h.kicker} · <span>{h.kickerZh}</span></>} title={h.title} subtitle={h.subtitle} className="news-hero" aside={<div className="news-toolbar">
-    <div className="news-filters" role="group" aria-label="按栏目筛选">{NEWS.filters.map(x=><button key={x.id} type="button" aria-pressed={filter===x.id} className={filter===x.id?'active':''} onClick={()=>setFilter(x.id)}>{x.zh}{x.fr&&<small className="hand">{x.fr}</small>}</button>)}</div>
     <div className="news-tools">
      <label className="search news-search"><Search size={16} aria-hidden="true"/><input aria-label="搜索新闻" placeholder="搜索文章、地名、词语" value={q} onChange={e=>setQ(e.target.value)}/></label>
      <button type="button" className="news-saved" disabled title="收藏功能待接入"><Bookmark size={16}/> 收藏</button>
     </div>
+    <div className="news-filters" role="group" aria-label="按栏目筛选">{NEWS.filters.map(x=><button key={x.id} type="button" aria-pressed={filter===x.id} className={filter===x.id?'active':''} onClick={()=>setFilter(x.id)}>{x.zh}{x.fr&&<small className="hand">{x.fr}</small>}</button>)}</div>
    </div>}/>
   <main className="grid-bg news-page"><div className="wrap news-stack">
    {top?<div ref={topRef} className={'news-top'+(feature&&show('recits')&&breves.length&&show('breves')?'':' single')}>
