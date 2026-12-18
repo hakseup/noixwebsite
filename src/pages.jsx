@@ -1,7 +1,8 @@
 import React,{useMemo,useState} from 'react';
 import {ArrowRight,Copy,Mail,Search,Trash2,Volume2} from 'lucide-react';
 import {useAccount} from './account.jsx';
-import {NAV,TODAY,BANKS,NEWS} from './site.js';
+import {NAV,TODAY,BANKS} from './site.js';
+import {ARTICLES} from './articles.js';
 import {TRACKS} from './learn-data.js';
 import {useWordbook,canSpeak,speak} from './wordbook.js';
 import './pages.css';
@@ -103,8 +104,9 @@ export function Contribute({Hero}){
 /* ---------- 新闻来源说明 ---------- */
 export function Sources({Hero}){
  const blocks=[
-  ['Nos articles','文章怎么来',['「法国新闻」里的长文、短讯和生活小事，由编辑根据法国媒体和机构公开发布的信息整理改写成学习读物，不是原文转载。','每篇文章会注明参考的原始报道或资料来源，方便你去读法语原文。','中文对照为帮助理解的参考翻译，以法语原文为准。']],
-  ['Écouter','音频',['音频为配合文章朗读的学习材料，语速和用词会根据难度调整，不代表原始广播或节目内容。']],
+  ['Nos articles','文章怎么来',['「法国新闻」里的长文和生活小事，由编辑根据法国媒体和机构公开发布的信息撰写成中法对照学习读物，不是原文转载。','每篇长文末尾注明参考的资料来源，方便你去读法语原文。','中文对照为帮助理解的参考翻译，以法语原文为准。']],
+  ['Brèves','短讯',['短讯是实时新闻标题，自动获取自 franceinfo 等法国媒体公开的 RSS 新闻源，每半小时左右更新一次。','点开短讯会跳转到媒体原网站阅读全文，内容与版权归原媒体所有。']],
+  ['Écouter','音频',['「听一听」播放 RFI（法国国际广播电台）《Journal en français facile》简易法语新闻节目的最新几期，音频直接来自 RFI 公开播客，版权归 RFI 所有。','文章页的「朗读全文」使用你设备上的法语语音合成朗读，不同设备音色会有差异。']],
   ['Images','图片与版权',['文章配图与原始内容的版权归原作者或原机构所有，仅用于学习交流。','如果你是权利人并认为某些内容不应在此展示，请通过「联系我们」告诉我们，我们会尽快处理。']],
   ['Banque d’exercices','题库材料',['DELF / DALF 题库的法语原文整理自历年考试材料。','题库中的中文译文是机器生成的参考译文，未经逐段人工审校，只帮助理解，不用于评分。']],
  ];
@@ -190,8 +192,7 @@ function buildIndex(){
    g.items.forEach(i=>push('系统学习',i.fr,`主题词汇 · ${g.zh} · ${i.zh} · ${i.level}`,`#/apprendre/${t.id}/${g.id}/${i.id}`));
   }else g.items.forEach(i=>push('系统学习',i.fr,`${t.zh} · ${i.zh} · ${i.level}`,`#/apprendre/${t.id}/${g.id}/${i.id}`,[i.detail,i.example].join(' ')));
  }));
- const news=[NEWS.feature,...(NEWS.breves||[]),...(NEWS.histoires||[]),...(NEWS.recits||[]),...(NEWS.audios||[])].filter(Boolean);
- news.forEach(n=>push('法国新闻',n.title,n.zh,n.id?`#/lire/${n.id}`:'#/lire',[n.lead,n.leadZh,n.summary].join(' ')));
+ ARTICLES.forEach(n=>push('法国新闻',n.title,`${n.zh} · ${n.kind==='recit'?'长文':'生活小事'} · ${n.level}`,`#/lire/${n.id}`,[n.lead,n.leadZh,n.summary,...n.body.flat()].join(' ')));
  return out;
 }
 

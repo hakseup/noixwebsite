@@ -1,6 +1,6 @@
 import React,{useEffect,useMemo,useState,useRef,useLayoutEffect} from 'react';
 import {createRoot} from 'react-dom/client';
-import {Search,Volume2,Plus,Layers,FileText,Headphones,Users,ArrowRight,Lock,Menu,X,Check,LogOut,UserRound,Shield,Bookmark,Play} from 'lucide-react';
+import {Search,Volume2,Plus,Layers,FileText,Headphones,Users,ArrowRight,Lock,Menu,X,Check,LogOut,UserRound,Shield,Bookmark,Play,Pause,Square} from 'lucide-react';
 import {AccountProvider,useAccount,api} from './account.jsx';
 import {THEMES,NIGHT_MODES,useTheme} from './theme.js';
 import {NAV,HERO,TODAY,BANKS,UPCOMING_BANKS,NEWS} from './site.js';
@@ -9,6 +9,10 @@ import {Admin} from './admin.jsx';
 import {About,Contribute,Sources,Contact,Wordbook,SearchPage,FOOTER_LINKS,PAGE_TITLES} from './pages.jsx';
 import {useWordbook,canSpeak,speak} from './wordbook.js';
 import {overview} from './progress.js';
+import {ARTICLES,articleById,frShortDate} from './articles.js';
+import {ArticlePage,articleTexts} from './article.jsx';
+import {useActualites,useSaved,shortDate} from './news-live.js';
+import {speak as readAloud,stopSpeaking,useSpeaking} from './speech.js';
 import './portal.css';
 import './theme.css';
 
@@ -31,8 +35,6 @@ function useRoute(){
 }
 const frDate=()=>new Date().toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'});
 
-// 占位标记：之后替换为正式内容时，把 site.js 里对应条目的 sample 去掉即可。
-const Sample=({on,children='示例'})=>on?<span className="sample-tag" title="版式占位，内容待填充">{children}</span>:null;
 
 function Header({route}){
  const account=useAccount(),[open,setOpen]=useState(false),[q,setQ]=useState('');
@@ -110,6 +112,7 @@ const SoonTile=({b})=><div className="bank-tile soon" aria-disabled="true"><span
 function Home(){
  const account=useAccount(),[tab,setTab]=useState('word'),book=useWordbook(account.user?.id);
  const stats=useMemo(()=>overview(BANKS,account.user?.id),[account.user?.id]);
+ const word=TODAY.word,sentence=TODAY.sentence,live=useActualites(),headline=ARTICLES.find(a=>a.feature)||ARTICLES[0];
  const name=account.user?.email?.split('@')[0];
  return <>
   <Hero className="home-hero" title={<>{HERO.line1}<br/>{HERO.line2}</>} subtitle={`你好${name?' '+name:''}，今天想从哪里开始？`}
@@ -124,17 +127,18 @@ function Home(){
     <div className="today-main">
      <div className="today-head"><p className="hand kicker green">Aujourd’hui · <span>今日推送</span></p>
       <div className="tabs" role="tablist">{[['word','一词'],['sentence','一句'],['news','新闻']].map(([id,l])=><button key={id} role="tab" aria-selected={tab===id} className={tab===id?'active':''} onClick={()=>setTab(id)}>{l}</button>)}</div></div>
-     {tab==='word'&&<div className="today-body"><p className="hand word">{TODAY.word.fr}<Sample on={TODAY.word.sample}/></p><p className="muted small">{TODAY.word.ipa} {TODAY.word.pos} · {TODAY.word.theme}</p><p>{TODAY.word.zh}</p><p className="example">{TODAY.word.example}</p></div>}
-     {tab==='sentence'&&<div className="today-body"><p className="quote">{TODAY.sentence.fr}<Sample on={TODAY.sentence.sample}/></p><p>{TODAY.sentence.zh}</p><p className="muted small">{TODAY.sentence.note}</p></div>}
-     {tab==='news'&&<div className="today-body"><p className="muted">每日新闻精读将放在「法国新闻」板块。</p><a className="link" href="#/lire">去法国新闻 <ArrowRight size={14}/></a></div>}
-     <div className="today-actions"><button type="button" disabled={!canSpeak()} title={canSpeak()?'朗读'+(tab==='sentence'?'今日一句':'今日一词'):'当前浏览器不支持朗读'} onClick={()=>speak(tab==='sentence'?TODAY.sentence.fr:TODAY.word.fr)}><Volume2 size={16}/> 听发音</button>{book.has(TODAY.word.fr)?<a href="#/carnet"><Check size={16}/> 已在生词本</a>:<button type="button" onClick={()=>book.add(TODAY.word)}><Plus size={16}/> 加入生词本</button>}<a href="#/apprendre/vocabulaire/ville"><Layers size={16}/> 「{TODAY.word.theme}」词汇单元</a></div>
+     {tab==='word'&&<div className="today-body"><p className="hand word">{word.fr}</p><p className="muted small">{word.ipa} {word.pos} · {word.theme}</p><p>{word.zh}</p><p className="example">{word.example}</p><p className="muted small">{word.exampleZh}</p></div>}
+     {tab==='sentence'&&<div className="today-body"><p className="quote">{sentence.fr}</p><p>{sentence.zh} <span className="muted small">—— {sentence.source}</span></p><p className="muted small">{sentence.note}</p></div>}
+     {tab==='news'&&<div className="today-body"><p className="serif today-headline">{headline.title}</p><p>{headline.zh} · {headline.level} · {headline.minutes} 分钟</p><p className="muted small">{headline.lead||headline.summary}</p><a className="link" href={'#/lire/'+headline.id}>中法对照读全文 <ArrowRight size={14}/></a></div>}
+     <div className="today-actions"><button type="button" disabled={!canSpeak()} title={canSpeak()?'朗读'+(tab==='sentence'?'今日一句':'今日一词'):'当前浏览器不支持朗读'} onClick={()=>speak(tab==='sentence'?TODAY.sentence.fr:TODAY.word.fr)}><Volume2 size={16}/> 听发音</button>{book.has(TODAY.word.fr)?<a href="#/carnet"><Check size={16}/> 已在生词本</a>:<button type="button" onClick={()=>book.add(TODAY.word)}><Plus size={16}/> 加入生词本</button>}<a href={'#/apprendre/vocabulaire/'+word.unit[0]}><Layers size={16}/> 「{word.unit[1]}」词汇单元</a></div>
     </div>
-    <aside className="today-news"><p className="hand kicker orange">{TODAY.news.length} articles · <span>今日新闻</span><Sample on={TODAY.news.some(n=>n.sample)}/></p>
-     {TODAY.news.map((n,i)=><a key={i} className="news-line" href="#/lire"><span className="serif">{n.title}</span><small>{n.level} · {n.minutes} 分钟{n.audio?' · 附音频':''}</small></a>)}
+    <aside className="today-news"><p className="hand kicker orange">{live.breves.length?'En direct':'À lire'} · <span>今日新闻</span></p>
+     {live.breves.length?live.breves.slice(0,3).map(n=><a key={n.link} className="news-line" href={n.link} target="_blank" rel="noopener noreferrer"><span className="serif">{n.title}</span><small>{n.source} · {shortDate(n.date)}</small></a>)
+      :ARTICLES.slice(0,3).map(n=><a key={n.id} className="news-line" href={'#/lire/'+n.id}><span className="serif">{n.title}</span><small>{n.level} · {n.minutes} 分钟 · 中法对照</small></a>)}
     </aside>
    </section>
    <SectionCard to="apprendre" icon={FileText} tone="green" fr="Apprendre" zh="系统学习" desc="按语法、词汇、变位和发音选择学习内容。" foot={<>即将开课 · <span className="hand orange">A1 → C2</span></>}/>
-   <SectionCard to="lire" icon={Headphones} tone="blue" fr="Actualités" zh="法国新闻" desc="按主题和难度浏览法国新闻。" foot={<>今日 <b className="hand orange">{TODAY.news.length}</b> 篇 · 内容待更新</>}/>
+   <SectionCard to="lire" icon={Headphones} tone="blue" fr="Actualités" zh="法国新闻" desc="按主题和难度浏览法国新闻。" foot={live.breves.length?<>今日 <b className="hand orange">{live.breves.length}</b> 条短讯 · 实时更新</>:<><b className="hand orange">{ARTICLES.length}</b> 篇中法对照读物</>}/>
    <SectionCard to="professeurs" icon={Users} tone="red" fr="Professeurs" zh="找老师" desc="了解法语辅导方向与教师招募进展。" foot={<>老师招募中 · <span className="hand orange">bientôt</span></>}/>
   </div></div>
   <div className="home-quick-strip"><div className="wrap"><QuickBar stats={stats} words={book.words.length}/></div></div></HomeDashboard>
@@ -236,72 +240,108 @@ function useNewsFit(){
  return ref;
 }
 
-function Read(){
+// 音频列表：优先播放 RFI《简易法语新闻》最新几期；新闻源暂时不可用时，改为用浏览器朗读站内文章。
+function AudioList({audios,fallback}){
+ const [playing,setPlaying]=useState(null),player=useRef(null),speaking=useSpeaking();
+ useEffect(()=>()=>player.current?.pause(),[]);
+ const toggle=a=>{
+  const el=player.current;if(!el)return;
+  if(playing===a.audio){el.pause();setPlaying(null);return;}
+  el.src=a.audio;el.play().then(()=>setPlaying(a.audio)).catch(()=>setPlaying(null));
+ };
+ if(audios.length)return <ul className="news-card news-audios">
+  <audio ref={player} preload="none" onEnded={()=>setPlaying(null)} onPause={()=>setPlaying(p=>player.current?.ended||player.current?.paused?null:p)}/>
+  {audios.map(a=><li key={a.audio}>
+   <button type="button" className={'news-play'+(playing===a.audio?' on':'')} aria-label={(playing===a.audio?'暂停 ':'播放 ')+a.title} onClick={()=>toggle(a)}>{playing===a.audio?<Pause size={16} fill="currentColor"/>:<Play size={16} fill="currentColor"/>}</button>
+   <div><a href={a.link} target="_blank" rel="noopener noreferrer"><p className="serif">{a.title}</p></a><p className="news-zh">RFI 简易法语新闻 · {shortDate(a.date)}</p></div><small className="muted">{a.minutes?a.minutes+' 分钟':''}</small>
+  </li>)}
+ </ul>;
+ return <ul className="news-card news-audios">{fallback.map(a=><li key={a.id}>
+  <button type="button" className={'news-play'+(speaking===a.id?' on':'')} disabled={!canSpeak()} aria-label={(speaking===a.id?'停止朗读 ':'朗读 ')+a.title} onClick={()=>speaking===a.id?stopSpeaking():readAloud(a.id,articleTexts(a))}>{speaking===a.id?<Square size={13} fill="currentColor"/>:<Play size={16} fill="currentColor"/>}</button>
+  <div><a href={'#/lire/'+a.id}><p className="serif">{a.title}</p></a><p className="news-zh">{a.zh} · 朗读</p></div><small className="muted">{a.minutes} 分钟</small>
+ </li>)}</ul>;
+}
+
+function Read({segments=[],Hero}){
+ if(segments[1])return <ArticlePage id={segments[1]} Hero={Hero}/>;
+ return <NewsHome/>;
+}
+function NewsHome(){
  const [filter,setFilter]=useState('all'),[q,setQ]=useState('');
+ const live=useActualites(),saved=useSaved(),speaking=useSpeaking();
  const term=q.trim().toLowerCase();
  const show=id=>filter==='all'||filter===id;
  const pick=id=>{setFilter(id);window.scrollTo({top:0,behavior:'smooth'});};
- const f=NEWS.feature;
- const feature=match(term,f.title,f.zh,f.lead,f.leadZh)?f:null;
- const breves=NEWS.breves.filter(b=>match(term,b.title,b.zh));
- const histoires=NEWS.histoires.filter(h=>match(term,h.title,h.zh));
- const recits=NEWS.recits.filter(r=>match(term,r.title,r.zh,r.summary));
- const audios=NEWS.audios.filter(a=>match(term,a.title,a.zh));
- const top=(show('recits')&&feature)||(show('breves')&&breves.length);
- const any=top||(show('histoires')&&histoires.length)||(show('recits')&&recits.length)||(show('ecouter')&&audios.length);
+ const f=ARTICLES.find(a=>a.feature);
+ const feature=f&&match(term,f.title,f.zh,f.lead,f.leadZh)?f:null;
+ const breves=live.breves.filter(b=>match(term,b.title,b.summary));
+ const histoires=ARTICLES.filter(a=>a.kind==='histoire'&&match(term,a.title,a.zh,...a.body.flat()));
+ const recits=ARTICLES.filter(a=>a.kind==='recit'&&!a.feature&&match(term,a.title,a.zh,a.summary,...a.body.flat()));
+ const audios=live.audios.filter(a=>match(term,a.title,a.summary));
+ const spoken=ARTICLES.filter(a=>a.kind==='histoire'&&match(term,a.title,a.zh)).slice(0,4);
+ const savedList=saved.map(articleById).filter(Boolean);
+ const brevesBox=show('breves')&&(breves.length>0||!term);
+ const audioBox=show('ecouter')&&(audios.length>0||(live.status!=='loading'&&spoken.length>0));
+ const top=(show('recits')&&feature)||brevesBox;
+ const any=filter==='saved'||top||(show('histoires')&&histoires.length)||(show('recits')&&recits.length)||audioBox;
  const h=NEWS.hero,topRef=useNewsFit();
  return <>
   <Hero kicker={<>{h.kicker} · <span>{h.kickerZh}</span></>} title={h.title} subtitle={h.subtitle} className="news-hero" aside={<div className="news-toolbar">
     <div className="news-tools">
      <label className="search news-search"><Search size={16} aria-hidden="true"/><input aria-label="搜索新闻" placeholder="搜索文章、地名、词语" value={q} onChange={e=>setQ(e.target.value)}/></label>
-     <button type="button" className="news-saved" disabled title="收藏功能待接入"><Bookmark size={16}/> 收藏</button>
+     <button type="button" className="news-saved" aria-pressed={filter==='saved'} onClick={()=>setFilter(filter==='saved'?'all':'saved')}><Bookmark size={16} fill={filter==='saved'?'currentColor':'none'}/> 收藏{saved.length>0&&' '+saved.length}</button>
     </div>
     <div className="news-filters" role="group" aria-label="按栏目筛选">{NEWS.filters.map(x=><button key={x.id} type="button" aria-pressed={filter===x.id} className={filter===x.id?'active':''} onClick={()=>setFilter(x.id)}>{x.zh}{x.fr&&<small className="hand">{x.fr}</small>}</button>)}</div>
    </div>}/>
   <main className="grid-bg news-page"><div className="wrap news-stack">
-   {top?<div ref={topRef} className={'news-top'+(feature&&show('recits')&&breves.length&&show('breves')?'':' single')}>
+   {filter==='saved'&&<section>
+    <SectionTitle fr="Mes favoris" zh="我的收藏" note="收藏保存在这台设备的浏览器里" onAll={()=>setFilter('all')} all="返回全部"/>
+    {savedList.length?<div className="news-histoires">{savedList.map(x=><a key={x.id} href={'#/lire/'+x.id} className="news-card"><p className="serif">{x.title}</p><p className="news-zh">{x.zh}</p><small className="muted">{x.kind==='recit'?'长文':'生活小事'} · {x.minutes} 分钟</small></a>)}</div>
+     :<p className="news-card muted">还没有收藏的文章。打开任意一篇文章，点「收藏」就会出现在这里。</p>}
+   </section>}
+
+   {filter!=='saved'&&top?<div ref={topRef} className={'news-top'+(feature&&show('recits')&&brevesBox?'':' single')}>
     {show('recits')&&feature&&<article className="card news-feature">
      <NewsPhoto src={feature.image} className="framed"/>
      <div className="news-feature-body">
-      <p className="news-meta orange"><span>{feature.kind} · <i className="hand">{feature.fr}</i> · {feature.minutes} 分钟</span><Sample on={feature.sample}>示例内容</Sample></p>
-      <h2 className="serif">{feature.title}</h2>
+      <p className="news-meta orange"><span>长文 · <i className="hand">Récit</i> · {feature.level} · {feature.minutes} 分钟</span><span className="muted small">{frShortDate(feature.date)}</span></p>
+      <h2 className="serif"><a href={'#/lire/'+feature.id}>{feature.title}</a></h2>
       <p className="news-zh-title">{feature.zh}</p>
       <p className="serif news-lead">{feature.lead}</p>
       <p className="muted news-lead-zh">{feature.leadZh}</p>
       <div className="news-feature-actions">
-       <button type="button" className="news-btn dark" disabled title="文章整理中">开始阅读 <ArrowRight size={14}/></button>
-       <button type="button" className="news-btn" disabled title="音频整理中"><Play size={13} fill="currentColor"/> 先听一遍</button>
+       <a className="news-btn dark" href={'#/lire/'+feature.id}>开始阅读 <ArrowRight size={14}/></a>
+       {canSpeak()&&<button type="button" className="news-btn" onClick={()=>speaking===feature.id?stopSpeaking():readAloud(feature.id,articleTexts(feature))}>{speaking===feature.id?<><Square size={12} fill="currentColor"/> 停止</>:<><Play size={13} fill="currentColor"/> 先听一遍</>}</button>}
        <span className="muted small">可切换中法对照</span>
       </div>
      </div>
     </article>}
-    {show('breves')&&breves.length>0&&<aside className="news-card news-breves">
-     <div className="news-section-head"><h2 className="hand blue">Brèves · <span>短讯</span></h2><p className="muted">一两分钟读完</p></div>
-     <ul>{(filter==='all'?breves.slice(0,4):breves).map(b=><li key={b.title}><span className="hand orange">{b.date}</span><div><p className="serif">{b.title}</p><p className="muted small">{b.zh}</p></div></li>)}</ul>
-     {filter==='all'&&<button type="button" className="news-all" onClick={()=>pick('breves')}>全部短讯 ›</button>}
+    {brevesBox&&<aside className="news-card news-breves">
+     <div className="news-section-head"><h2 className="hand blue">Brèves · <span>短讯</span></h2><p className="muted">实时更新 · 点开读法语原文</p></div>
+     {live.status==='loading'&&<p className="news-status">正在获取最新短讯…</p>}
+     {live.status==='error'||(live.status==='ready'&&!live.breves.length)?<p className="news-status">暂时连不上新闻源，稍后刷新再试，或直接去 <a href="https://www.francetvinfo.fr/" target="_blank" rel="noopener noreferrer">franceinfo</a> 看最新新闻。</p>:null}
+     <ul>{(filter==='all'?breves.slice(0,4):breves).map(b=><li key={b.link}><span className="hand orange">{shortDate(b.date)}</span><a href={b.link} target="_blank" rel="noopener noreferrer"><p className="serif">{b.title}</p><p className="news-source">{b.source}</p></a></li>)}</ul>
+     {filter==='all'&&breves.length>4&&<button type="button" className="news-all" onClick={()=>pick('breves')}>全部短讯 ›</button>}
     </aside>}
    </div>:null}
 
-   {show('histoires')&&histoires.length>0&&<section>
+   {filter!=='saved'&&show('histoires')&&histoires.length>0&&<section>
     <SectionTitle fr="Petites histoires" zh="生活小事" note="在法国生活的小事和小习惯" onAll={filter==='all'&&(()=>pick('histoires'))}/>
-    <div className="news-histoires">{histoires.map(x=><article key={x.title} className="news-card"><p className="serif">{x.title}</p><p className="news-zh">{x.zh}</p><small className="muted">{x.minutes} 分钟</small></article>)}</div>
+    <div className="news-histoires">{histoires.map(x=><a key={x.id} href={'#/lire/'+x.id} className="news-card"><p className="serif">{x.title}</p><p className="news-zh">{x.zh}</p><small className="muted">{x.level} · {x.minutes} 分钟</small></a>)}</div>
    </section>}
 
-   {((show('recits')&&recits.length>0)||(show('ecouter')&&audios.length>0))&&<div className={'news-bottom'+(filter==='all'&&recits.length&&audios.length?'':' single')}>
+   {filter!=='saved'&&((show('recits')&&recits.length>0)||audioBox)&&<div className={'news-bottom'+(filter==='all'&&recits.length&&audioBox?'':' single')}>
     {show('recits')&&recits.length>0&&<section>
      <SectionTitle fr="Récits" zh="长文" note="慢慢读的故事和报道" onAll={filter==='all'&&(()=>pick('recits'))} all="全部长文"/>
-     <div className="news-recits">{recits.map(r=><article key={r.title} className="news-card news-recit">
+     <div className="news-recits">{recits.map(r=><a key={r.id} href={'#/lire/'+r.id} className="news-card news-recit">
       <NewsPhoto src={r.image} className="framed"/>
-      <p className="news-meta orange">长文 · {r.minutes} 分钟</p>
+      <p className="news-meta orange">长文 · {r.level} · {r.minutes} 分钟</p>
       <p className="serif news-recit-title">{r.title}</p><p className="news-zh">{r.zh}</p><p className="muted small">{r.summary}</p>
-     </article>)}</div>
+     </a>)}</div>
     </section>}
-    {show('ecouter')&&audios.length>0&&<section>
-     <SectionTitle fr="À écouter" zh="听一听" note="带中法对照文稿" tone="plum" onAll={filter==='all'&&(()=>pick('ecouter'))}/>
-     <ul className="news-card news-audios">{audios.map(a=><li key={a.title}>
-      <button type="button" className="news-play" disabled aria-label={'播放 '+a.title} title="音频整理中"><Play size={16} fill="currentColor"/></button>
-      <div><p className="serif">{a.title}</p><p className="news-zh">{a.zh}</p></div><small className="muted">{a.minutes} 分钟</small>
-     </li>)}</ul>
+    {audioBox&&<section>
+     <SectionTitle fr="À écouter" zh="听一听" note={audios.length?'RFI 简易法语新闻 · 每天更新':'浏览器朗读 · 配全文'} tone="plum" onAll={filter==='all'&&(()=>pick('ecouter'))}/>
+     <AudioList audios={filter==='all'?audios.slice(0,3):audios} fallback={spoken}/>
     </section>}
    </div>}
 
