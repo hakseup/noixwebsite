@@ -1,9 +1,9 @@
 import React,{useEffect,useMemo,useState,useRef,useLayoutEffect} from 'react';
 import {createRoot} from 'react-dom/client';
-import {Search,Volume2,Plus,Layers,FileText,Headphones,Users,ArrowRight,Lock,Menu,X,PlayCircle,PenLine,Sparkles,Check,LogOut,UserRound,Shield} from 'lucide-react';
+import {Search,Volume2,Plus,Layers,FileText,Headphones,Users,ArrowRight,Lock,Menu,X,Check,LogOut,UserRound,Shield,Bookmark,Play} from 'lucide-react';
 import {AccountProvider,useAccount,api} from './account.jsx';
 import {THEMES,NIGHT_MODES,useTheme} from './theme.js';
-import {NAV,HERO,TODAY,BANKS,UPCOMING_BANKS,READ} from './site.js';
+import {NAV,HERO,TODAY,BANKS,UPCOMING_BANKS,NEWS} from './site.js';
 import {Learn} from './learn.jsx';
 import {Admin} from './admin.jsx';
 import {overview} from './progress.js';
@@ -208,22 +208,88 @@ function Exercises(){
 }
 
 /* ---------- 法国新闻 ---------- */
+const match=(q,...fields)=>!q||fields.some(f=>String(f||'').toLowerCase().includes(q));
+const SectionTitle=({fr,zh,note,tone='orange',onAll,all='全部'})=><div className="news-section-head">
+ <h2 className={'hand '+tone}>{fr} · <span>{zh}</span></h2>{note&&<p className="muted">{note}</p>}
+ {onAll&&<button type="button" className="news-all" onClick={onAll}>{all} ›</button>}
+</div>;
+const NewsPhoto=({src,className=''})=><div className={'news-photo '+className}><img src={src} alt="" loading="lazy"/></div>;
+
 function Read(){
- const [filter,setFilter]=useState('全部');
+ const [filter,setFilter]=useState('all'),[q,setQ]=useState('');
+ const term=q.trim().toLowerCase();
+ const show=id=>filter==='all'||filter===id;
+ const pick=id=>{setFilter(id);window.scrollTo({top:0,behavior:'smooth'});};
+ const f=NEWS.feature;
+ const feature=match(term,f.title,f.zh,f.lead,f.leadZh)?f:null;
+ const breves=NEWS.breves.filter(b=>match(term,b.title,b.zh));
+ const histoires=NEWS.histoires.filter(h=>match(term,h.title,h.zh));
+ const recits=NEWS.recits.filter(r=>match(term,r.title,r.zh,r.summary));
+ const audios=NEWS.audios.filter(a=>match(term,a.title,a.zh));
+ const top=(show('recits')&&feature)||(show('breves')&&breves.length);
+ const any=top||(show('histoires')&&histoires.length)||(show('recits')&&recits.length)||(show('ecouter')&&audios.length);
+ const h=NEWS.hero;
  return <>
-  <Hero kicker="Actualités" title="L’actualité en France." subtitle="按主题浏览法国新闻，逐步积累阅读词汇。" aside={<p>按 B1 / B2 / C1 标注难度</p>}/>
-  <main className="grid-bg"><div className="wrap read-layout">
-   <section className="card">
-    <div className="section-head"><div><p className="hand kicker blue">Articles</p><h2>新闻精读</h2></div><Sample on={READ.articles.some(a=>a.sample)}/></div>
-    <div className="chips">{READ.filters.map(f=><button key={f} className={filter===f?'active':''} onClick={()=>setFilter(f)}>{f}</button>)}</div>
-    <div className="article-list">{READ.articles.filter(a=>filter==='全部'||a.topic===filter).map(a=><article key={a.id} className="article"><div className="thumb" aria-hidden="true"/><div><p className="serif">{a.title}</p><p className="muted small">{a.zh}</p><small className="muted">{a.level} · {a.minutes} 分钟 · {a.topic}</small></div></article>)}</div>
-   </section>
-   <aside className="stack">
-    <section className="card"><p className="hand kicker orange">Dictée</p><h2>逐句听写</h2><p className="muted small">一句一句听，写完对照原文。</p>
-     <ul className="dictation-list">{READ.dictations.map(d=><li key={d.id}><PlayCircle size={18}/><span>{d.title}</span><small className="muted">待添加音频</small></li>)}</ul></section>
-    <section className="card"><p className="hand kicker green">Outils</p><h2>阅读工具</h2>
-     <ul className="tool-list"><li><Sparkles size={16}/> 点词查义</li><li><Headphones size={16}/> 逐句跟读</li><li><PenLine size={16}/> 标注与笔记</li></ul><p className="muted small">功能设计中，内容填充后开放。</p></section>
-   </aside>
+  <section className="hero news-hero"><div className="wrap">
+   <p className="hand hero-kicker">{h.kicker} · <span>{h.kickerZh}</span></p>
+   <h1 className="hand">{h.title}</h1>
+   <p className="hero-sub">{h.subtitle}</p>
+   <div className="news-toolbar">
+    <div className="news-filters" role="group" aria-label="按栏目筛选">{NEWS.filters.map(x=><button key={x.id} type="button" aria-pressed={filter===x.id} className={filter===x.id?'active':''} onClick={()=>setFilter(x.id)}>{x.zh}{x.fr&&<small className="hand">{x.fr}</small>}</button>)}</div>
+    <div className="news-tools">
+     <label className="search news-search"><Search size={16} aria-hidden="true"/><input aria-label="搜索新闻" placeholder="搜索文章、地名、词语" value={q} onChange={e=>setQ(e.target.value)}/></label>
+     <button type="button" className="news-saved" disabled title="收藏功能待接入"><Bookmark size={16}/> 收藏</button>
+    </div>
+   </div>
+  </div></section>
+  <main className="grid-bg news-page"><div className="wrap news-stack">
+   {top?<div className={'news-top'+(feature&&show('recits')&&breves.length&&show('breves')?'':' single')}>
+    {show('recits')&&feature&&<article className="card news-feature">
+     <NewsPhoto src={feature.image} className="framed"/>
+     <div className="news-feature-body">
+      <p className="news-meta orange"><span>{feature.kind} · <i className="hand">{feature.fr}</i> · {feature.minutes} 分钟</span><Sample on={feature.sample}>示例内容</Sample></p>
+      <h2 className="serif">{feature.title}</h2>
+      <p className="news-zh-title">{feature.zh}</p>
+      <p className="serif news-lead">{feature.lead}</p>
+      <p className="muted news-lead-zh">{feature.leadZh}</p>
+      <div className="news-feature-actions">
+       <button type="button" className="news-btn dark" disabled title="文章整理中">开始阅读 <ArrowRight size={14}/></button>
+       <button type="button" className="news-btn" disabled title="音频整理中"><Play size={13} fill="currentColor"/> 先听一遍</button>
+       <span className="muted small">可切换中法对照</span>
+      </div>
+     </div>
+    </article>}
+    {show('breves')&&breves.length>0&&<aside className="news-card news-breves">
+     <div className="news-section-head"><h2 className="hand blue">Brèves · <span>短讯</span></h2><p className="muted">一两分钟读完</p></div>
+     <ul>{breves.map(b=><li key={b.title}><span className="hand orange">{b.date}</span><div><p className="serif">{b.title}</p><p className="muted small">{b.zh}</p></div></li>)}</ul>
+     {filter==='all'&&<button type="button" className="news-all" onClick={()=>pick('breves')}>全部短讯 ›</button>}
+    </aside>}
+   </div>:null}
+
+   {show('histoires')&&histoires.length>0&&<section>
+    <SectionTitle fr="Petites histoires" zh="生活小事" note="在法国生活的小事和小习惯" onAll={filter==='all'&&(()=>pick('histoires'))}/>
+    <div className="news-histoires">{histoires.map(x=><article key={x.title} className="news-card"><p className="serif">{x.title}</p><p className="news-zh">{x.zh}</p><small className="muted">{x.minutes} 分钟</small></article>)}</div>
+   </section>}
+
+   {((show('recits')&&recits.length>0)||(show('ecouter')&&audios.length>0))&&<div className={'news-bottom'+(filter==='all'&&recits.length&&audios.length?'':' single')}>
+    {show('recits')&&recits.length>0&&<section>
+     <SectionTitle fr="Récits" zh="长文" note="慢慢读的故事和报道" onAll={filter==='all'&&(()=>pick('recits'))} all="全部长文"/>
+     <div className="news-recits">{recits.map(r=><article key={r.title} className="news-card news-recit">
+      <NewsPhoto src={r.image} className="framed"/>
+      <p className="news-meta orange">长文 · {r.minutes} 分钟</p>
+      <p className="serif news-recit-title">{r.title}</p><p className="news-zh">{r.zh}</p><p className="muted small">{r.summary}</p>
+     </article>)}</div>
+    </section>}
+    {show('ecouter')&&audios.length>0&&<section>
+     <SectionTitle fr="À écouter" zh="听一听" note="带中法对照文稿" tone="plum" onAll={filter==='all'&&(()=>pick('ecouter'))}/>
+     <ul className="news-card news-audios">{audios.map(a=><li key={a.title}>
+      <button type="button" className="news-play" disabled aria-label={'播放 '+a.title} title="音频整理中"><Play size={16} fill="currentColor"/></button>
+      <div><p className="serif">{a.title}</p><p className="news-zh">{a.zh}</p></div><small className="muted">{a.minutes} 分钟</small>
+     </li>)}</ul>
+    </section>}
+   </div>}
+
+   {!any&&<section className="news-card news-empty"><p>没有找到和「{q.trim()}」相关的内容。</p><button type="button" className="news-all" onClick={()=>{setQ('');setFilter('all');}}>清除搜索 ›</button></section>}
   </div></main>
  </>;
 }
@@ -280,14 +346,17 @@ function Settings(){
  </>;
 }
 
-function Footer(){return <footer className="site-footer"><div className="wrap"><span className="hand">Maison Noix</span><span>胡桃法语 · 题库与学习记录由账号云端同步</span></div></footer>;}
+function Footer({route}){
+ if(route==='lire')return <footer className="site-footer news-footer"><div className="wrap"><span className="hand">Maison Noix</span><ul>{NEWS.footer.map(l=><li key={l}>{l}</li>)}</ul><span className="news-footer-note">{NEWS.footerNote}</span></div></footer>;
+ return <footer className="site-footer"><div className="wrap"><span className="hand">Maison Noix</span><span>胡桃法语 · 题库与学习记录由账号云端同步</span></div></footer>;
+}
 
 function App(){
  const segments=useRoute().split('?')[0].split('/');
  const [route]=segments;
  const Page={'':Home,exercer:Exercises,apprendre:Learn,lire:Read,professeurs:Teachers,recherche:SearchPage,admin:Admin,reglages:Settings}[route]||Home;
  useEffect(()=>{const n=NAV.find(n=>n.id===route);document.title=route==='admin'?'管理后台 · Maison Noix':route==='reglages'?'外观设置 · Maison Noix':n&&n.id?`${n.zh} · Maison Noix`:'Maison Noix · 胡桃法语';},[route]);
- return <><Header route={route}/><Page Hero={Hero} segments={segments}/>{Page!==Home&&<Footer/>}</>;
+ return <><Header route={route}/><Page Hero={Hero} segments={segments}/>{Page!==Home&&<Footer route={route}/>}</>;
 }
 
 createRoot(document.getElementById('root')).render(<AccountProvider><App/></AccountProvider>);
