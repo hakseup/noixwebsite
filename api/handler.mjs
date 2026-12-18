@@ -1,5 +1,6 @@
 import {readFileSync} from 'node:fs';
 import {serveC1PracticeAsset} from '../cloud/c1-assets.mjs';
+import {actualites} from '../cloud/actualites.mjs';
 import {gateway,fail,identity,setSession,sameOrigin,privatePath} from '../cloud/supabase.mjs';
 const catalog=JSON.parse(readFileSync(new URL('../cloud/catalog.json',import.meta.url)));
 const c1Catalog=JSON.parse(readFileSync(new URL('../cloud/c1-catalog.json',import.meta.url)));
@@ -19,6 +20,8 @@ export default async function handler(req,res){
   let body=req.body||{};if(typeof body==='string'){if(Buffer.byteLength(body)>4100000)fail('内容过大。',413);body=JSON.parse(body);}
   if(path==='catalog'&&method==='GET')return send(catalog);
   if(path==='c1-catalog'&&method==='GET')return send(c1Catalog);
+  // 法国新闻实时标题与音频（公开内容，CDN 缓存 30 分钟）。
+  if(path==='actualites'&&method==='GET'){const data=await actualites();res.setHeader('Cache-Control',data.breves.length||data.audios.length?'public, max-age=300, s-maxage=1800, stale-while-revalidate=86400':'public, max-age=60, s-maxage=120');return send(data);}
   const sb=gateway();const rpc=(name,args={},token)=>sb('/rest/v1/rpc/'+name,{method:'POST',body:args,token});
   const news=async token=>{const [notices,settings]=await Promise.all([sb('/rest/v1/noix_notices?select=*&order=published_at.desc&limit=50',{token}),sb('/rest/v1/noix_settings?select=value&key=eq.release',{token})]);return {notices:notices.map(n=>({...n,published:Date.parse(n.published_at)})),release:{...defaultRelease,...settings[0]?.value,build:build.id}};};
   if(path==='news'&&method==='GET')return send(await news());

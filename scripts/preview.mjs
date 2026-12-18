@@ -4,6 +4,7 @@
 import http from 'node:http';
 import {readFileSync,existsSync,statSync,createReadStream} from 'node:fs';
 import {resolve,extname,normalize} from 'node:path';
+import {actualites} from '../cloud/actualites.mjs';
 
 const ROOT=process.cwd(),DIST=resolve(ROOT,'web-dist'),B2=resolve(ROOT,'apps/b2/public'),C1=resolve(ROOT,'apps/c1/public');
 const PORT=Number(process.env.PORT||4173);
@@ -27,6 +28,7 @@ async function api(req,res,route,url){
  const user=sessions.get(cookie(req));
  if(route==='catalog')return send(read(resolve(ROOT,'cloud/catalog.json')));
  if(route==='c1-catalog')return send(read(resolve(ROOT,'cloud/c1-catalog.json')));
+ if(route==='actualites')return send(await actualites());
  if(route==='news')return send({notices:[],release:{version:'本地预览',notes:'',build:'local'}});
  if(route==='session')return send(user?{user,entitled:true,expires:253402300799000}:{user:null,entitled:false});
  if(route==='login'){if(!/^\S+@\S+\.\S+$/.test(body.email||'')||String(body.password||'').length<10)return send({error:'本地预览：请输入邮箱和至少 10 位密码。'},400);const id='local-'+Buffer.from(body.email).toString('hex').slice(0,16),sid=crypto.randomUUID();sessions.set(sid,{id,email:body.email.toLowerCase(),verified:true,admin:false});return send({ok:true},200,{'Set-Cookie':`noix-local=${sid}; Path=/; HttpOnly; SameSite=Lax`});}
