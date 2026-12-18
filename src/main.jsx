@@ -6,6 +6,8 @@ import {THEMES,NIGHT_MODES,useTheme} from './theme.js';
 import {NAV,HERO,TODAY,BANKS,UPCOMING_BANKS,NEWS} from './site.js';
 import {Learn} from './learn.jsx';
 import {Admin} from './admin.jsx';
+import {About,Contribute,Sources,Contact,Wordbook,SearchPage,FOOTER_LINKS,PAGE_TITLES} from './pages.jsx';
+import {useWordbook,canSpeak,speak} from './wordbook.js';
 import {overview} from './progress.js';
 import './portal.css';
 import './theme.css';
@@ -106,7 +108,7 @@ function BankTile({bank,practiced}){
 const SoonTile=({b})=><div className="bank-tile soon" aria-disabled="true"><span className="hand bank-name">{b.level}</span><small>即将上线</small><span className="bank-meta">{b.exam} {b.level} · 题库整理中</span></div>;
 
 function Home(){
- const account=useAccount(),[tab,setTab]=useState('word');
+ const account=useAccount(),[tab,setTab]=useState('word'),book=useWordbook(account.user?.id);
  const stats=useMemo(()=>overview(BANKS,account.user?.id),[account.user?.id]);
  const name=account.user?.email?.split('@')[0];
  return <>
@@ -125,7 +127,7 @@ function Home(){
      {tab==='word'&&<div className="today-body"><p className="hand word">{TODAY.word.fr}<Sample on={TODAY.word.sample}/></p><p className="muted small">{TODAY.word.ipa} {TODAY.word.pos} · {TODAY.word.theme}</p><p>{TODAY.word.zh}</p><p className="example">{TODAY.word.example}</p></div>}
      {tab==='sentence'&&<div className="today-body"><p className="quote">{TODAY.sentence.fr}<Sample on={TODAY.sentence.sample}/></p><p>{TODAY.sentence.zh}</p><p className="muted small">{TODAY.sentence.note}</p></div>}
      {tab==='news'&&<div className="today-body"><p className="muted">每日新闻精读将放在「法国新闻」板块。</p><a className="link" href="#/lire">去法国新闻 <ArrowRight size={14}/></a></div>}
-     <div className="today-actions"><button type="button" disabled title="待接入"><Volume2 size={16}/> 听发音</button><button type="button" disabled title="待接入"><Plus size={16}/> 加入生词本</button><a href="#/apprendre/vocabulaire/ville"><Layers size={16}/> 「{TODAY.word.theme}」词汇单元</a></div>
+     <div className="today-actions"><button type="button" disabled={!canSpeak()} title={canSpeak()?'朗读'+(tab==='sentence'?'今日一句':'今日一词'):'当前浏览器不支持朗读'} onClick={()=>speak(tab==='sentence'?TODAY.sentence.fr:TODAY.word.fr)}><Volume2 size={16}/> 听发音</button>{book.has(TODAY.word.fr)?<a href="#/carnet"><Check size={16}/> 已在生词本</a>:<button type="button" onClick={()=>book.add(TODAY.word)}><Plus size={16}/> 加入生词本</button>}<a href="#/apprendre/vocabulaire/ville"><Layers size={16}/> 「{TODAY.word.theme}」词汇单元</a></div>
     </div>
     <aside className="today-news"><p className="hand kicker orange">{TODAY.news.length} articles · <span>今日新闻</span><Sample on={TODAY.news.some(n=>n.sample)}/></p>
      {TODAY.news.map((n,i)=><a key={i} className="news-line" href="#/lire"><span className="serif">{n.title}</span><small>{n.level} · {n.minutes} 分钟{n.audio?' · 附音频':''}</small></a>)}
@@ -135,7 +137,7 @@ function Home(){
    <SectionCard to="lire" icon={Headphones} tone="blue" fr="Actualités" zh="法国新闻" desc="按主题和难度浏览法国新闻。" foot={<>今日 <b className="hand orange">{TODAY.news.length}</b> 篇 · 内容待更新</>}/>
    <SectionCard to="professeurs" icon={Users} tone="red" fr="Professeurs" zh="找老师" desc="了解法语辅导方向与教师招募进展。" foot={<>老师招募中 · <span className="hand orange">bientôt</span></>}/>
   </div></div>
-  <div className="home-quick-strip"><div className="wrap"><QuickBar stats={stats}/></div></div></HomeDashboard>
+  <div className="home-quick-strip"><div className="wrap"><QuickBar stats={stats} words={book.words.length}/></div></div></HomeDashboard>
  </>;
 }
 
@@ -166,12 +168,14 @@ const SectionCard=({to,icon:Icon,tone,fr,zh,desc,foot})=><a className="card sect
  <span className={'icon-bubble '+tone}><Icon size={20}/></span><p className={'hand kicker '+tone}>{fr}</p><h2>{zh}</h2><p className="muted">{desc}</p><p className="small foot">{foot}</p>
 </a>;
 
-function QuickBar({stats}){
+function QuickBar({stats,words}){
+ // 错题和收藏在各题库里：打开练得最多 / 收藏最多的那个题库。
+ const most=field=>BANKS.reduce((best,b)=>stats.per[b.id][field]>stats.per[best.id][field]?b:best,BANKS[0]);
  const items=[
   ...BANKS.map(b=>({href:b.href,label:`${b.exam} ${b.level} 题库`,n:b.total})),
-  {href:'#/exercer',label:'错题回顾'},
-  {href:'#/exercer',label:'生词本',n:stats.words||null},
-  {href:'#/exercer',label:'我的收藏',n:stats.bookmarks||null},
+  {href:most('practiced').href+'?view=mistakes',label:'错题回顾'},
+  {href:'#/carnet',label:'生词本',n:(words+stats.words)||null},
+  {href:most('bookmarks').href+'?view=bookmarks',label:'我的收藏',n:stats.bookmarks||null},
   {href:'#/professeurs',label:'我的课程'},
  ];
  return <nav className="quick-bar" aria-label="快速入口"><span className="hand">Accès rapide</span><div>{items.map(i=><a key={i.label} href={i.href}>{i.label}{i.n!=null&&<b className="hand">{i.n}</b>}</a>)}</div></nav>;
@@ -316,21 +320,11 @@ function Teachers(){
     <div><p className="hand kicker red">Nos professeurs</p><h2>法语教师招募中</h2>
      <p className="muted">教师名单整理完成后，会在这里展示每位老师的教学方向与授课语言。</p>
      <ul aria-label="辅导方向">{['DELF / DALF 备考','口语表达','写作反馈','零基础入门'].map(topic=><li key={topic} className="pill">{topic}</li>)}</ul>
+     <div className="row-actions"><a className="btn primary" href={'#/contact?type='+encodeURIComponent('课程咨询')}>我想找老师 <ArrowRight size={14}/></a><a className="btn" href={'#/contact?type='+encodeURIComponent('老师申请')}>我是法语老师，申请加入</a></div>
+     <p className="muted small">留下你的水平和学习目标，老师名单整理好后我们会优先联系你。</p>
     </div>
    </section>
   </div></main>
- </>;
-}
-
-/* ---------- 搜索（版式） ---------- */
-function SearchPage(){
- const q=decodeURIComponent((location.hash.split('?q=')[1]||''));
- return <>
-  <Hero kicker="Recherche" title="Chercher." subtitle={q?`“${q}” 的搜索结果`:'搜索语法、词汇、文章'}/>
-  <main className="grid-bg"><div className="wrap stack"><section className="card">
-   <p className="muted">全站搜索将在系统学习与法国新闻内容填充后接入。题目搜索目前可在各题库内使用：</p>
-   <div className="row-actions">{BANKS.map(b=><a key={b.id} className="btn" href={b.href}>{b.exam} {b.level} 题库内搜索 <ArrowRight size={14}/></a>)}</div>
-  </section></div></main>
  </>;
 }
 
@@ -358,16 +352,17 @@ function Settings(){
  </>;
 }
 
+const FooterLinks=({route})=><nav className="footer-links" aria-label="网站信息"><ul>{FOOTER_LINKS.map(l=><li key={l.id}><a href={'#/'+l.id} aria-current={route===l.id?'page':undefined}>{l.zh}</a></li>)}</ul></nav>;
 function Footer({route}){
- if(route==='lire')return <footer className="site-footer news-footer"><div className="wrap"><span className="hand">Maison Noix</span><ul>{NEWS.footer.map(l=><li key={l}>{l}</li>)}</ul><span className="news-footer-note">{NEWS.footerNote}</span></div></footer>;
- return <footer className="site-footer"><div className="wrap"><span className="hand">Maison Noix</span><span>胡桃法语 · 题库与学习记录由账号云端同步</span></div></footer>;
+ if(route==='lire')return <footer className="site-footer news-footer"><div className="wrap"><span className="hand">Maison Noix</span><FooterLinks route={route}/><span className="news-footer-note">{NEWS.footerNote}</span></div></footer>;
+ return <footer className="site-footer"><div className="wrap"><span className="hand">Maison Noix</span><FooterLinks route={route}/><span>胡桃法语 · 题库与学习记录由账号云端同步</span></div></footer>;
 }
 
 function App(){
  const segments=useRoute().split('?')[0].split('/');
  const [route]=segments;
- const Page={'':Home,exercer:Exercises,apprendre:Learn,lire:Read,professeurs:Teachers,recherche:SearchPage,admin:Admin,reglages:Settings}[route]||Home;
- useEffect(()=>{const n=NAV.find(n=>n.id===route);document.title=route==='admin'?'管理后台 · Maison Noix':route==='reglages'?'外观设置 · Maison Noix':n&&n.id?`${n.zh} · Maison Noix`:'Maison Noix · 胡桃法语';},[route]);
+ const Page={'':Home,exercer:Exercises,apprendre:Learn,lire:Read,professeurs:Teachers,recherche:SearchPage,admin:Admin,reglages:Settings,'a-propos':About,contribuer:Contribute,sources:Sources,contact:Contact,carnet:Wordbook}[route]||Home;
+ useEffect(()=>{const n=NAV.find(n=>n.id===route);document.title=route==='admin'?'管理后台 · Maison Noix':route==='reglages'?'外观设置 · Maison Noix':PAGE_TITLES[route]?`${PAGE_TITLES[route]} · Maison Noix`:n&&n.id?`${n.zh} · Maison Noix`:'Maison Noix · 胡桃法语';},[route]);
  return <><Header route={route}/><Page Hero={Hero} segments={segments}/>{Page!==Home&&<Footer route={route}/>}</>;
 }
 
