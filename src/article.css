@@ -8,7 +8,7 @@
 .article-tools{display:flex;flex-wrap:wrap;gap:8px}
 .news-btn.saved{border-color:var(--orange);color:var(--orange)}
 .article-photo{aspect-ratio:16/6}
-.article-lead .serif{font-size:clamp(17px,1.3vw,20px);line-height:1.7;font-style:italic;color:var(--ink-soft)}
+.article-lead .serif{font-size:clamp(17px,1.3vw,20px);line-height:1.7;color:var(--ink-soft)}
 .article-body{display:grid;gap:6px}
 .article-para{padding:8px 12px;margin:0 -12px;border-radius:10px;transition:background .2s}
 .article-para.reading{background:color-mix(in srgb,var(--mint) 80%,transparent)}

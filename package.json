@@ -15,8 +15,10 @@
     "test:c1": "cd apps/c1 && node --test tests/*.test.js"
   },
   "dependencies": {
+    "@fontsource/nunito": "^5.3.1",
     "dompurify": "^3.4.17",
     "lucide-react": "^0.468.0",
+    "lxgw-wenkai-webfont": "^1.7.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },

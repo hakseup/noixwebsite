@@ -1,5 +1,9 @@
 import React,{useEffect,useMemo,useState,useRef,useLayoutEffect} from 'react';
 import {createRoot} from 'react-dom/client';
+import '@fontsource/nunito/400.css';
+import '@fontsource/nunito/500.css';
+import '@fontsource/nunito/700.css';
+import 'lxgw-wenkai-webfont/lxgwwenkai-regular.css';
 import {Search,Volume2,Plus,Layers,FileText,Headphones,Users,ArrowRight,Lock,Menu,X,Check,LogOut,UserRound,Shield,Bookmark,Play,Pause,Square} from 'lucide-react';
 import {AccountProvider,useAccount,api} from './account.jsx';
 import {THEMES,NIGHT_MODES,useTheme} from './theme.js';
