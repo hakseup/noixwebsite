@@ -23,7 +23,7 @@ export const TODAY={
 export const BANKS=[
  {id:'b2',exam:'DELF',level:'B2',href:'/b2/',image:'/images/card-b2.webp',total:stats.b2.total,categories:stats.b2.categories,storageKey:'noix-delf-b2-v1',note:'兑换码开通 · 账号云端同步',
   parts:[['long','长听力'],['short','短听力'],['reading1','阅读 1'],['reading2','阅读 2'],['writing','写作'],['speaking','口语']]},
- {id:'c1',exam:'DALF',level:'C1',href:'/c1/',image:'/images/card-c1.webp',total:stats.c1.total,categories:stats.c1.categories,storageKey:'noix-dalf-c1-v1',note:'兑换码开通 · 账号云端同步',
+ {id:'c1',exam:'DALF',level:'C1',href:'/c1/',image:'/images/card-c1.webp',imagePos:'84% center',total:stats.c1.total,categories:stats.c1.categories,storageKey:'noix-dalf-c1-v1',note:'兑换码开通 · 账号云端同步',
   parts:[['long','长听力'],['short','短听力'],['reading','阅读'],['writing','写作'],['speaking','口语']]},
 ];
 export const UPCOMING_BANKS=[{exam:'DELF',level:'A2'},{exam:'DELF',level:'B1'}];

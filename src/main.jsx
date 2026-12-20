@@ -104,7 +104,7 @@ function Hero({title,subtitle,kicker,aside,className=''}){
 }
 
 function BankTile({bank,practiced}){
- return <a className="bank-tile" href={bank.href} style={{'--img':`url(${bank.image})`}}>
+ return <a className="bank-tile" href={bank.href} style={{'--img':`url(${bank.image})`,'--img-pos':bank.imagePos}}>
   <span className="hand bank-name">{bank.exam} {bank.level}</span>
   <span className="bank-meta"><b className="hand">{bank.total}</b> 组 · 已练 {practiced}</span>
  </a>;
@@ -129,9 +129,9 @@ function Home(){
     <div className="today-main">
      <div className="today-head"><p className="hand kicker green">Aujourd’hui · <span>今日推送</span></p>
       <div className="tabs" role="tablist">{[['word','一词'],['sentence','一句'],['news','新闻']].map(([id,l])=><button key={id} role="tab" aria-selected={tab===id} className={tab===id?'active':''} onClick={()=>setTab(id)}>{l}</button>)}</div></div>
-     {tab==='word'&&<div className="today-body"><p className="hand word">{word.fr}</p><p className="muted small">{word.ipa} {word.pos} · {word.theme}</p><p>{word.zh}</p><p className="example" title={word.exampleZh}>{word.example}</p></div>}
-     {tab==='sentence'&&<div className="today-body"><p className="quote">{sentence.fr}</p><p>{sentence.zh} <span className="muted small">—— {sentence.source}</span></p><p className="muted small">{sentence.note}</p></div>}
-     {tab==='news'&&<div className="today-body"><p className="serif today-headline">{headline.title}</p><p>{headline.zh} · {headline.level} · {headline.minutes} 分钟</p><p className="muted small">{headline.lead||headline.summary}</p><a className="link" href={'#/lire/'+headline.id}>中法对照读全文 <ArrowRight size={14}/></a></div>}
+     <div className="today-stack"><div className={'today-body'+(tab==='word'?'':' off')} inert={tab!=='word'} aria-hidden={tab!=='word'}><p className="hand word">{word.fr}</p><p className="muted small">{word.ipa} {word.pos} · {word.theme}</p><p>{word.zh}</p><p className="example" title={word.exampleZh}>{word.example}</p></div>
+     <div className={'today-body'+(tab==='sentence'?'':' off')} inert={tab!=='sentence'} aria-hidden={tab!=='sentence'}><p className="quote">{sentence.fr}</p><p>{sentence.zh} <span className="muted small">—— {sentence.source}</span></p><p className="muted small">{sentence.note}</p></div>
+     <div className={'today-body'+(tab==='news'?'':' off')} inert={tab!=='news'} aria-hidden={tab!=='news'}><p className="serif today-headline">{headline.title}</p><p>{headline.zh} · {headline.level} · {headline.minutes} 分钟</p><p className="muted small">{headline.lead||headline.summary}</p><a className="link" href={'#/lire/'+headline.id}>中法对照读全文 <ArrowRight size={14}/></a></div></div>
      <div className="today-actions"><button type="button" disabled={!canSpeak()} title={canSpeak()?'朗读'+(tab==='sentence'?'今日一句':'今日一词'):'当前浏览器不支持朗读'} onClick={()=>speak(tab==='sentence'?TODAY.sentence.fr:TODAY.word.fr)}><Volume2 size={16}/> 听发音</button>{book.has(TODAY.word.fr)?<a href="#/favoris"><Check size={16}/> 已在生词本</a>:<button type="button" onClick={()=>book.add(TODAY.word)}><Plus size={16}/> 加入生词本</button>}<a href={'#/apprendre/vocabulaire/'+word.unit[0]}><Layers size={16}/> 「{word.unit[1]}」词汇单元</a></div>
     </div>
     <aside className="today-news"><p className="hand kicker orange">{live.breves.length?'En direct':'À lire'} · <span>今日新闻</span></p>
@@ -192,7 +192,7 @@ function Exercises(){
    aside={<p>共 {BANKS.reduce((n,b)=>n+b.total,0)} 组练习 · 已练 {stats.practiced} 组</p>}/>
   <main className="grid-bg"><div className="wrap stack">
    {BANKS.map(b=><section key={b.id} className="card bank-row">
-    <a className="bank-cover" href={b.href} style={{'--img':`url(${b.image})`}}><span className="hand">{b.exam} {b.level}</span></a>
+    <a className="bank-cover" href={b.href} style={{'--img':`url(${b.image})`,'--img-pos':b.imagePos}}><span className="hand">{b.exam} {b.level}</span></a>
     <div className="bank-info">
      <p className="hand kicker orange">{b.exam} {b.level} · Banque complète</p>
      <h2>{b.exam} {b.level} 题库 <small className="muted">{b.total} 组</small></h2>
