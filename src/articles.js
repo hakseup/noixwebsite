@@ -1,14 +1,28 @@
 // 法国新闻板块的中法对照文章（编辑部原创撰写，事实部分在 sources 里注明出处）。
 // 每篇文章：body 为 [法语段落, 中文段落]；vocab 为 [法语, 中文]。
-// 新增文章：在 ARTICLES 里加一项，kind 选 recit（长文）或 histoire（生活小事）；feature: true 的那篇放在新闻页头条。
+// 新增文章：在 ARTICLES 里加一项，kind 选 recit（长文）或 histoire（生活小事）；最新的一篇长文自动成为新闻页头条。短讯在 breves.js，听一听在 ecoutes-texts.js。
 // 图文长文（小标题、时间线、实拍、视频、可点的词）写法见 src/articles/vie-chere.js。
 
 import {VIE_CHERE} from './articles/vie-chere.js';
+import {RESEAUX} from './articles/reseaux-sociaux.js';
+import {CLIMAT} from './articles/climat-2026.js';
+import {ETUDIANTS} from './articles/etudiants-etrangers.js';
+import {LOYERS} from './articles/loyers.js';
+import {SHEIN} from './articles/ultra-fast-fashion.js';
+import {BUCHE} from './articles/buche.js';
+import {NATALITE} from './articles/natalite.js';
+import {LOUVRE} from './articles/louvre.js';
+import {SIGNATURES} from './articles/500-signatures.js';
+import {NOEL_SEUL} from './articles/noel-seul.js';
+import {BREVES_LIST} from './breves.js';
+import {ECOUTES_LIST} from './ecoutes.js';
 
 // 估算阅读时间：只数正文段落；长文里有图表、时间线的，可以在文章里直接写 minutes。
 const minutes=body=>Math.max(1,Math.round(body.filter(Array.isArray).reduce((n,[fr])=>n+fr.split(/\s+/).length,0)/130));
 
+// 长文按发布时间从新到旧排；最上面那篇就是新闻页的头条。
 const LIST=[
+ RESEAUX,CLIMAT,ETUDIANTS,LOYERS,SHEIN,NATALITE,LOUVRE,BUCHE,SIGNATURES,NOEL_SEUL,
  VIE_CHERE,
  {
   id:'strasbourg-noel-2026',kind:'recit',level:'B1',date:'2026-12-18',image:'/images/news-feature.webp',imageNote:'配图为冬日巴黎街景，仅作氛围示意',
@@ -156,6 +170,8 @@ const LIST=[
   ],
   vocab:[['une arnaque','（口语）骗局、宰客'],['afficher','张贴、公示'],['être pressé','赶时间']],
  },
+ ...BREVES_LIST,
+ ...ECOUTES_LIST,
 ];
 
 export const ARTICLES=LIST.map(a=>({...a,minutes:a.minutes||minutes(a.body)}));

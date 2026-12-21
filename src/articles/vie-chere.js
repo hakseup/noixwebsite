@@ -5,7 +5,7 @@
 const COMMONS='https://commons.wikimedia.org/wiki/File:';
 
 export const VIE_CHERE={
- id:'vie-chere-trois-mois',kind:'recit',feature:true,level:'B2',date:'2026-12-21',minutes:12,
+ id:'vie-chere-trois-mois',kind:'recit',level:'B2',date:'2026-12-21',minutes:12,
  topic:'社会',title:'Vie chère : trois mois de colère',zh:'“生活太贵了”：法国街头的三个月',
  heroArt:'manifHero',heroNote:'插画：编辑部绘制，标语为游行中常见的口号，仅作示意',
  image:'/images/news/manif-brest-17-oct-foule.webp',imageNote:'摄影：Bretagne Debout · CC BY 4.0 · Wikimedia Commons',

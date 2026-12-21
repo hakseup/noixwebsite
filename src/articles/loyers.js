@@ -1,0 +1,58 @@
+// 长文：巴黎限租令延长到 2028。招牌块：房租计算器。
+import {PHOTOS} from './photos.js';
+export const LOYERS={
+ id:'loyers-paris-prolongation',kind:'recit',level:'B1-B2',date:'2026-12-21',minutes:8,topic:'租房',
+ title:'Votre loyer est peut-être illégal',zh:'你的房租，可能是违法的',
+ hero:{art:'immeuble',photo:'immeuble-paris',style:'split'},photos:PHOTOS,
+ lead:'À Paris, près d’une annonce sur deux dépasse le maximum autorisé. L’encadrement des loyers devait disparaître le 24 novembre ; il a été sauvé cinq jours avant. Voici comment savoir, en trois minutes, si vous payez trop.',
+ leadZh:'在巴黎，将近一半的招租广告超过法定上限。限租令原本 11 月 24 日到期，提前五天被救了回来。下面教你花三分钟，看看自己是不是多付了钱。',
+ summary:'限租令延到 2028 年。附房租自查小工具。',
+ body:[
+  ['Une chambre au sixième étage sans ascenseur, une plaque électrique, une fenêtre sur les toits. « Charmant », dit l’annonce. Le mot coûte cher. Mais depuis 2019, à Paris, le [[propriétaire|proprietaire]] n’est plus tout à fait libre de décider combien : chaque logement a un prix maximum, fixé par la préfecture.',
+   '七楼（法国的六层），没有电梯，一个电磁炉，一扇望向屋顶的窗。广告上写着“温馨迷人”。这个词可不便宜。但从 2019 年起，巴黎的房东已经不能完全自己说了算：每套房子都有一个由省政府规定的最高价。'],
+  {t:'h',fr:'Sauvé cinq jours avant la fin',zh:'到期前五天，救回来了'},
+  ['Le dispositif n’était qu’une [[expérimentation|experimentation]], et elle s’arrêtait le 24 novembre 2026 à minuit. Le 19 novembre, le Parlement a finalement voté sa prolongation, par 148 voix contre 95. Rien ne change donc jusqu’en novembre 2028. Rien, sauf un détail important pour les locataires, que nous gardons pour la fin.',
+   '这项制度原本只是试行，2026 年 11 月 24 日午夜结束。11 月 19 日，议会终于以 148 票对 95 票通过延长。所以到 2028 年 11 月之前一切照旧。除了一个对租客很重要的细节，我们留到最后说。'],
+  {t:'big',n:'46 %',fr:'des annonces parisiennes dépassaient le plafond en septembre 2026. Un an plus tôt, c’était 31 %.',zh:'2026 年 9 月，巴黎 46% 的招租广告超过上限；一年前是 31%。平均每月多收 171 欧。'},
+  {t:'photo',key:'immeuble-paris'},
+  {t:'h',fr:'Comment lire le prix',zh:'三个数字，看懂房租'},
+  {t:'steps',items:[
+   ['Loyer de référence','Le prix médian du quartier, pour un logement semblable.','参考租金：同一区域、同类房子的中间价'],
+   ['Loyer majoré','La référence + 20 %. C’est le plafond.','上限租金：参考价加 20%，这就是封顶价'],
+   ['Complément','Un supplément pour une qualité exceptionnelle : une vraie terrasse, une vue rare…','附加租金：只有特别突出的优点才能加，比如真正的大露台、罕见的景观'],
+  ]},
+  ['C’est la troisième ligne qu’il faut surveiller. Le [[complément de loyer|complement]] devait rester une exception ; en 2024, il apparaissait pourtant dans un dossier sur trois. Une cuisine équipée n’est pas une qualité exceptionnelle. Une fenêtre non plus.',
+   '要盯紧的是第三行。附加租金本该是例外，2024 年却出现在三分之一的案例里。带厨具的厨房不算“特别突出”，有窗户也不算。'],
+  {t:'rent',m2:55,rent:1700,caps:[['第 13 区块',27.2],['第 1 区块',36]],note:'示例上限：2026 年 6 月 12 日省令中“1946 年前建、三居室、不带家具”两个区块的数字。小户型和带家具的上限通常更高，请到巴黎市政府或省政府网站查询自己地址的准确数字。'},
+  {t:'h',fr:'Que faire si c’est trop ?',zh:'如果真的超了，怎么办？'},
+  {t:'chat',title:'Un message simple, poli, efficace',note:'示范写法。先友好沟通，不行再找调解委员会。',items:[
+   ['r','Vous','Bonjour, d’après la carte officielle, le loyer dépasse le plafond de 120 €. Pouvons-nous le corriger ?','您好，根据官方地图，房租超出上限 120 欧。我们可以更正一下吗？'],
+   ['l','Le propriétaire','C’est le prix du marché…','这是市场价……'],
+   ['r','Vous','Je comprends, mais le plafond est légal. Je préfère trouver un accord avec vous avant de saisir la commission.','我理解，但上限是法律规定的。我更希望先跟您谈妥，再考虑找调解委员会。'],
+  ]},
+  ['À Paris, on peut signaler le problème à la Ville. Entre janvier 2023 et juin 2026, elle a reçu environ 4 980 signalements ; le [[remboursement|remboursement]] moyen atteint 3 775 euros. Le propriétaire, lui, risque une amende qui peut monter à 5 000 euros, et à 15 000 euros pour une société.',
+   '在巴黎，可以向市政府举报。2023 年 1 月到 2026 年 6 月，市政府收到约 4980 份举报，平均退款 3775 欧。房东则可能被罚款，个人最高 5000 欧，公司最高 15000 欧。'],
+  {t:'h',fr:'Le détail caché',zh:'那个藏起来的细节'},
+  ['Voici la mauvaise nouvelle. Le délai pour demander une baisse de loyer passe de trois ans à un an. En revanche, pour contester un complément de loyer, on a désormais un an après la signature, au lieu de trois mois. Moralité : le meilleur moment pour vérifier, c’est maintenant.',
+   '坏消息在这里：要求降低房租的时效，从三年缩短到一年。不过，对附加租金提出异议的期限从签约后三个月延长到一年。所以：最该核实的时候，就是现在。'],
+  ['Les propriétaires répondent que le plafond décourage la location et vide le marché. Les locataires répondent que, sans lui, c’est leur frigo qui se vide. Entre les deux, une ville où tout le monde veut habiter et où personne n’ajoute d’étages. La loi ne crée pas un seul mètre carré de plus. Elle décide seulement qui supporte la [[pénurie|penurie]].',
+   '房东说，上限让人不愿出租，市场会空掉。租客说，没有上限，空掉的是他们的冰箱。夹在中间的，是一座人人想住、却没人加盖楼层的城市。法律变不出一平米房子，它只决定短缺由谁来承担。'],
+ ],
+ glossary:{
+  proprietaire:{kind:'Mot',fr:'un propriétaire',zh:'房东、业主（租客是 un locataire）',ex:'« Le propriétaire habite au premier étage. »'},
+  experimentation:{kind:'Mot',fr:'une expérimentation',zh:'试行、试验（注意：不是 expérience“经验”）',ex:'« L’expérimentation dure deux ans. »'},
+  complement:{kind:'Mot',fr:'un complément de loyer',zh:'附加租金',ex:'« Le complément n’est pas justifié. »'},
+  remboursement:{kind:'Mot',fr:'un remboursement',zh:'退款、偿还',ex:'« J’ai obtenu un remboursement. »'},
+  penurie:{kind:'Mot',fr:'une pénurie',zh:'短缺、匮乏',ex:'« La pénurie de logements continue. »'},
+ },
+ tips:{
+  etage:{title:'法国的“六楼”是七楼',zh:'法国底层叫 rez-de-chaussée，往上一层才是 premier étage。所以 sixième étage 相当于中国的七楼。'},
+  charges:{title:'房租里的 CC 和 HC',zh:'CC = charges comprises（含杂费），HC = hors charges（不含杂费）。和上限比较时看不含杂费的价格。'},
+ },
+ question:{fr:'Écrivez à votre propriétaire pour lui signaler un problème dans le logement.',zh:'给房东写一条信息，说明房子里的一个问题。',hint:'开头用 Bonjour Madame / Monsieur，中间用 Je me permets de vous écrire car…，结尾用 Je vous remercie par avance.'},
+ vocab:[['un loyer','房租'],['un locataire','租客'],['l’encadrement des loyers','限租、房租管制'],['une annonce','（租房）广告'],['dépasser le plafond','超过上限'],['meublé','带家具的'],['contester','提出异议'],['un signalement','举报、上报'],['un délai','期限']],
+ sources:[
+  {name:'Comète Immo · 限租令延长与 2026 年参考租金',url:'https://www.comete.immo/journal/encadrement-loyers-paris-24-novembre-2026'},
+  {name:'Patrimoine Magazine · 限租制度背景与各方观点',url:'https://www.patrimoine-magazine.eu/encadrement-des-loyers-le-dispositif-perennise-malgre-8-ans-dexperimentation-peu-concluante-55401412026.html'},
+ ],
+};

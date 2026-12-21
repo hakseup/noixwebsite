@@ -1,0 +1,68 @@
+// 长文：非欧盟留学生的 2026。招牌块：两份账单对比、步骤。
+import {PHOTOS} from './photos.js';
+export const ETUDIANTS={
+ id:'etudiants-etrangers-la-facture',kind:'recit',level:'B2',date:'2026-12-21',minutes:9,topic:'留学',
+ title:'Même amphi, seize fois plus cher',zh:'同一间教室，学费贵十六倍',
+ hero:{art:'amphi',photo:'sorbonne',style:'polaroid'},photos:PHOTOS,
+ lead:'Ils écoutent le même professeur, passent le même examen et boivent le même café à la machine. Mais depuis la rentrée 2026, deux étudiants assis côte à côte peuvent payer 178 euros ou 2 902 euros. La différence tient en un mot : le passeport.',
+ leadZh:'听同一位老师，考同一张卷子，喝同一台机器里的咖啡。但从 2026 年开学起，并排坐着的两个学生，一个可能付 178 欧，另一个付 2902 欧。差别只在一样东西：护照。',
+ summary:'学费、房补、签证门槛：2026 年一起变了的三件事。',
+ body:[
+  {t:'compare',mid:['même cours','同一堂课'],sides:[
+   {tone:'blue',days:[],fr:'Siège 14',zh:'14 号座位 · 欧洲学生',items:['本科注册费：178 € / 年','硕士注册费：255 € / 年','可按收入申请住房补助 APL']},
+   {tone:'orange',days:[],fr:'Siège 15',zh:'15 号座位 · 非欧盟学生',items:['本科注册费：2902 € / 年','硕士注册费：3950 € / 年','没有助学金资格，一般就没有 APL']},
+  ]},
+  ['L’idée n’est pas nouvelle. Les [[frais différenciés|frais]] existent depuis 2019. Mais la plupart des universités, qui les trouvaient injustes, trouvaient aussi le moyen de ne pas les appliquer : en 2024-2025, 90 % des 111 500 étudiants concernés étaient [[exonérés|exonerer]], en totalité ou en partie. La règle existait sur le papier ; l’exception faisait la vie réelle.',
+   '这个想法并不新，差别学费 2019 年就有了。但大多数大学觉得不公平，也总有办法不执行：2024–2025 学年，涉及的 111500 名学生中，九成得到全免或部分减免。规定写在纸上，例外才是现实。'],
+  {t:'h',fr:'L’année où l’exception a rétréci',zh:'“例外”变窄的一年'},
+  ['Le décret du 19 mai 2026 renverse cette logique. Désormais, une université ne peut exonérer qu’une part limitée de ses étudiants étrangers, et cette part diminue chaque année. Ceux qui avaient déjà une exonération en 2025-2026 la gardent jusqu’à la fin de leur cycle : c’est un [[filet de sécurité|filet]], mais seulement pour ceux qui étaient déjà là.',
+   '2026 年 5 月 19 日的法令把逻辑倒了过来：大学今后只能给一定比例的外国学生减免，而且比例逐年下降。2025–2026 年已经获得减免的学生，可以保留到当前阶段读完。这是一张安全网，但只接住已经在里面的人。'],
+  {t:'chart',fr:'Part maximale d’étudiants étrangers exonérés',zh:'大学可减免学费的外国学生比例上限',unit:' %',rows:[['2026-2027',30,true],['2027-2028',25],['ensuite',20]],note:'依据 2026 年 5 月 19 日法令。之前实际约 90% 的相关学生有减免。'},
+  {t:'photo',key:'sorbonne'},
+  {t:'h',fr:'Trois portes, trois serrures',zh:'一年里换了三把锁'},
+  {t:'steps',items:[
+   ['19 mai','Les exonérations de frais sont plafonnées.','学费减免设上限'],
+   ['1er juillet','Fin de l’APL pour la plupart des étudiants non européens sans bourse.','没有助学金资格的非欧盟学生，大多不再有 APL'],
+   ['1er août','Pour le titre de séjour, il faut prouver 877,50 € par mois, contre 615 € avant.','学生居留的资金证明从每月 615 € 提高到 877.50 €'],
+  ]},
+  ['Prises une par une, ces mesures ont chacune leur explication : financer les universités, faire des économies, vérifier que les étudiants peuvent vivre dignement. Mais un étudiant ne les vit pas une par une. Il les vit le même mois, sur le même compte en banque.',
+   '单独看，每项措施都有它的理由：给大学筹钱、节省开支、确认学生能体面生活。但学生不是一项一项地经历它们，而是在同一个月、同一个银行账户上一起经历。'],
+  {t:'h',fr:'Faisons les comptes',zh:'来算一笔账'},
+  {t:'cards',items:[
+   {tone:'orange',fr:'Licence, non européen',zh:'非欧盟学生本科一年',was:'178 €',big:'2 902 €',note:'没有减免时的注册费。平摊到 12 个月，约 242 € 一个月'},
+   {tone:'blue',fr:'Master',zh:'硕士一年',big:'3 950 €',note:'欧洲学生为 255 €'},
+   {tone:'green',fr:'Doctorat',zh:'博士',big:'inchangé',note:'博士不适用差别学费'},
+   {tone:'plum',fr:'Ressources',zh:'每月资金证明',big:'877,50 €',note:'8 月 1 日起，约为税前最低工资的 47%'},
+  ]},
+  {t:'h',fr:'Qui garde l’APL ?',zh:'谁还能拿到房补？'},
+  ['La réponse mérite d’être connue, car beaucoup d’étudiants renoncent sans vérifier. Gardent leurs droits ceux qui remplissent les conditions d’une [[bourse sur critères sociaux|bourse]], même s’ils ne l’ont jamais demandée, mais aussi les apprentis, les étudiants en contrat de professionnalisation et ceux qui travaillent. Un [[petit boulot|boulot]] déclaré, dans la limite autorisée, peut donc changer la réponse.',
+   '这个答案值得知道，因为很多学生没核实就放弃了。仍有资格的包括：符合社会助学金条件的人（哪怕从没申请过）、学徒、职业培训合同的学生，以及在工作的学生。所以，一份在许可工时内、正规申报的兼职，就可能改变结果。'],
+  {t:'myths',items:[
+   ['Un étudiant qui travaille perd forcément l’APL.','打工的学生肯定没有房补。',false,'恰恰相反：有职业活动的学生（包括许可工时内的兼职）仍可申请。以 CAF 的答复为准。'],
+   ['Les doctorants paient seize fois plus.','博士生也要付十六倍。',false,'博士不适用差别学费。'],
+  ]},
+  {t:'h',fr:'Ce que vaut un étudiant',zh:'一个学生“值”多少？'},
+  ['Les défenseurs de la réforme rappellent que 2 902 euros ne couvrent qu’environ un tiers du coût réel d’une année d’études. Ses adversaires répondent avec un autre chiffre : les étudiants étrangers rapportent chaque année à l’économie française environ 1,35 milliard d’euros nets. Les deux camps parlent d’argent. C’est peut-être ce qui a le plus changé.',
+   '支持者说，2902 欧只相当于一年教育真实成本的三分之一左右。反对者拿出另一个数字：外国学生每年给法国经济带来约 13.5 亿欧元净收入。双方谈的都是钱。也许，这才是变化最大的地方。'],
+  ['Car on ne traverse pas la moitié du monde seulement pour un tarif. On vient pour une langue, un livre, un laboratoire, parfois une chanson. La France l’a longtemps su : c’était même son meilleur argument. Reste à savoir combien d’étudiants l’entendront encore, une fois la facture ouverte.',
+   '毕竟，没有人只为一个价格就跨越半个地球。人们来，是为了一门语言、一本书、一间实验室，有时是一首歌。法国很久以来都明白这一点，这曾是它最有力的理由。只是不知道，打开账单以后，还有多少学生听得见。'],
+ ],
+ glossary:{
+  frais:{kind:'Mot',fr:'les frais d’inscription différenciés',zh:'差别注册费（按国籍收不同学费）',ex:'« Les frais différenciés existent depuis 2019. »'},
+  exonerer:{kind:'Mot',fr:'exonérer qqn de qch',zh:'免除某人（费用、税）',ex:'« L’université l’a exonéré des frais. »'},
+  filet:{kind:'Expression',fr:'un filet de sécurité',zh:'安全网、保障',ex:'« Cette aide sert de filet de sécurité. »'},
+  bourse:{kind:'Mot',fr:'une bourse sur critères sociaux',zh:'按家庭收入等条件发放的助学金',ex:'« Elle a obtenu une bourse du Crous. »'},
+  boulot:{kind:'Familier',fr:'un petit boulot',zh:'（口语）兼职、零工',ex:'« J’ai trouvé un petit boulot le week-end. »'},
+ },
+ tips:{
+  apl:{title:'APL 是什么？',zh:'Aide personnalisée au logement，住房补助，由 CAF 发放，通常直接抵扣房租。'},
+  verifier:{title:'先查自己的情况',zh:'本文写的是一般规则。学费减免由各大学决定，APL 由 CAF 审核，居留由省政府办理。做决定前请向这三处确认。'},
+ },
+ question:{fr:'Les études doivent-elles coûter le même prix pour tout le monde ?',zh:'上大学应该对所有人一个价吗？',hint:'正反各写一句：Certes… mais… / En revanche… / Selon les défenseurs de la réforme…'},
+ vocab:[['s’inscrire à l’université','大学注册'],['un décret','法令、政令'],['plafonner','设上限'],['un titre de séjour','居留许可'],['une aide au logement','住房补助'],['la rentrée','开学季'],['prouver ses ressources','证明资金来源'],['une facture','账单']],
+ sources:[
+  {name:'CIDJ · 差别学费的实施与减免比例',url:'https://www.cidj.com/s-orienter/apres-le-bac/etudiants-etrangers-la-hausse-des-frais-d-inscription-appliquee-des-2026'},
+  {name:'Kohen Avocats · APL、资金证明与学费的法律条文梳理',url:'https://kohenavocats.com/etudiant-etranger-rentree-2026-apl-ressources-droits-inscription-recours/'},
+  {name:'Le Courrier de l’Atlas · Unef 学生生活成本报告',url:'https://www.lecourrierdelatlas.com/vie-etudiante-hausse-cout-2026-etudiants-etrangers-apl/'},
+ ],
+};

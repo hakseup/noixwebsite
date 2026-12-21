@@ -1,0 +1,63 @@
+// 长文：2027 年 1 月 1 日起的超快时尚广告禁令。招牌块：收银小票。
+import {PHOTOS} from './photos.js';
+export const SHEIN={
+ id:'ultra-fast-fashion-publicite',kind:'recit',level:'B2',date:'2026-12-21',minutes:8,topic:'消费',
+ title:'La robe à 8 euros ne pourra plus faire sa pub',zh:'八欧元的裙子，不许打广告了',
+ hero:{art:'colis',photo:'vetements',style:'polaroid'},photos:PHOTOS,
+ lead:'Au 1er janvier 2027, la publicité pour la mode « ultra-express » devient interdite en France. Plus d’influenceuse qui déballe trente paquets, plus de code promo. Mais la loi a une porte dérobée, et elle se trouve en Irlande.',
+ leadZh:'2027 年 1 月 1 日起，“超快时尚”的广告在法国就违法了。不能再有网红一口气拆三十个包裹，也不能再发折扣码。但这部法律有一扇后门，就开在爱尔兰。',
+ summary:'广告禁了，网站没禁。Shein 的账单里到底多了什么？',
+ body:[
+  ['Vous connaissez la vidéo. Un lit, une montagne de sachets en plastique, une voix joyeuse : « Regardez tout ce que j’ai eu pour 60 euros ! » Cela s’appelle un haul, un grand [[déballage|deballage]]. À partir du 1er janvier 2027, en France, cette vidéo pourra coûter jusqu’à 100 000 euros à celle ou celui qui la publie.',
+   '这种视频你一定见过：一张床，堆成山的塑料袋，一个兴奋的声音：“看，这些一共才 60 欧！”这叫 haul，大型开箱。从 2027 年 1 月 1 日起，在法国发这样的视频，最高可能被罚 10 万欧。'],
+  {t:'h',fr:'Ce que dit la loi',zh:'法律到底说了什么'},
+  ['La loi du 8 juillet 2026 ne vise pas tous les vêtements bon marché. Elle vise un rythme : des milliers de nouveaux modèles et presque aucune raison de les [[réparer|reparer]]. Deux armes sont prévues. La première, un malus payé par vêtement, existe depuis septembre. La seconde, l’interdiction de la publicité, arrive avec la nouvelle année.',
+   '2026 年 7 月 8 日的法律针对的不是所有便宜衣服，而是一种节奏：成千上万的新款，几乎没有修补的理由。它准备了两件武器：一是按件收取的“罚金”，九月已经开始；二是广告禁令，随新年一起到来。'],
+  {t:'myths',items:[
+   ['À partir du 1er janvier, il sera interdit d’acheter sur Shein.','1 月 1 日起不能在 Shein 买衣服了。',false,'购买不受影响，禁的是广告和推广。'],
+   ['Un influenceur non payé ne risque rien.','没收钱的网红就没事。',false,'收没收钱都算，免费寄来的样品和折扣码也算。'],
+   ['Écrire « livraison gratuite » peut poser problème.','写“免费配送”也可能违规。',true,'用“免费”来推广这类产品同样在禁止之列。'],
+   ['Les vêtements d’occasion paient aussi le malus.','二手衣服也要交罚金。',false,'二手衣物不在范围内。'],
+  ]},
+  {t:'h',fr:'Le vrai prix du petit colis',zh:'小包裹的真实价格'},
+  {t:'receipt',fr:'Petit colis',zh:'三件不同类别商品的一个欧盟外包裹',items:[
+   ['Le panier','T 恤 + 牛仔裤 + 球鞋（假设）','35,00 €'],
+   ['Droit de douane','3 € × 3 类','9,00 €'],
+   ['Frais de traitement','2 € × 3 类，11 月起','6,00 €'],
+  ],total:['Total','','50,00 €'],note:'35 欧为假设的商品价。关税和处理费按商品类别计算，法律上由进口方或平台缴纳，会不会转到你头上取决于商家。这里没有计入增值税和九月起的“罚金”。'},
+  ['Depuis le 1er juillet, l’Europe prélève trois euros par catégorie de produits sur les colis de moins de 150 euros venus de l’extérieur. Depuis novembre, deux euros s’y ajoutent. La somme paraît [[dérisoire|derisoire]]. Mais tout le modèle repose sur le dérisoire : quand un tee-shirt vaut quatre euros, cinq euros de frais, c’est une révolution.',
+   '从 7 月 1 日起，欧盟对来自域外、价值低于 150 欧的包裹按商品类别每类收 3 欧。11 月起再加 2 欧。这点钱看着微不足道，但整个模式就建立在“微不足道”上：一件 T 恤才 4 欧，5 欧的费用就是一场革命。'],
+  {t:'big',n:'4,6 Md',tone:'blue',fr:'de petits colis sont entrés dans l’Union européenne en 2024, soit douze millions par jour. 91 % venaient de Chine.',zh:'2024 年有 46 亿个小包裹进入欧盟，每天约 1200 万个，其中 91% 来自中国。'},
+  {t:'photo',key:'vetements'},
+  {t:'h',fr:'La porte irlandaise',zh:'爱尔兰的后门'},
+  ['Et voici la surprise. Shein et Temu ont leur siège européen en Irlande. Or, en Europe, un service en ligne obéit d’abord aux règles du pays où il est installé. Bruxelles l’a rappelé, et le Parlement français a donc ajouté une [[exception|exception]] : l’interdiction ne s’applique pas directement aux services en ligne établis dans un autre pays de l’Union.',
+   '意外来了：Shein 和 Temu 的欧洲总部都在爱尔兰。而在欧洲，网络服务首先遵守它所在国家的规则。布鲁塞尔提醒了这一点，法国议会于是加了一条例外：禁令不直接适用于设在欧盟其他国家的网络服务。'],
+  ['Résultat étrange : l’influenceuse de Lille est concernée tout de suite, la plateforme milliardaire peut attendre. La France peut demander à lui appliquer la règle, mais au cas par cas, avec une procédure européenne. Les soldes d’hiver, elles, commencent le 6 janvier. Le calendrier de la mode va toujours plus vite que celui du droit.',
+   '结果很奇特：里尔的小网红马上受约束，身家亿万的平台却可以等一等。法国可以申请对它们适用规则，但要逐案走欧盟程序。而冬季打折季 1 月 6 日就开始了。时尚的日历永远比法律的跑得快。'],
+  {t:'h',fr:'Trente secondes avant de cliquer',zh:'点“付款”之前的三十秒'},
+  {t:'steps',items:[
+   ['Trente fois','Est-ce que je le porterai trente fois ?','我会穿满三十次吗？'],
+   ['Déjà vu','Est-ce que j’ai déjà presque le même ?','我是不是已经有一件差不多的？'],
+   ['Sans la vidéo','Est-ce que je l’aurais voulu sans l’avoir vu à l’écran ?','没刷到那个视频，我还会想要它吗？'],
+  ]},
+  ['La troisième question est la plus cruelle. Elle explique aussi pourquoi le législateur s’attaque à la publicité plutôt qu’au vêtement. On peut réparer un ourlet. Réparer une envie qui n’était pas la nôtre, c’est plus difficile.',
+   '第三个问题最扎心，也解释了为什么立法者盯上的是广告而不是衣服。裤脚开了可以缝，可一个本来不属于自己的欲望，要怎么补？'],
+ ],
+ glossary:{
+  deballage:{kind:'Mot',fr:'un déballage',zh:'拆箱、开箱（动词 déballer）',ex:'« Elle filme le déballage de ses colis. »'},
+  reparer:{kind:'Mot',fr:'réparer',zh:'修理、修补',ex:'« Je préfère réparer que jeter. »'},
+  derisoire:{kind:'Mot',fr:'dérisoire',zh:'微不足道的、少得可笑的',ex:'« Un prix dérisoire. »'},
+  exception:{kind:'Mot',fr:'une exception',zh:'例外',ex:'« C’est l’exception qui confirme la règle. »'},
+ },
+ tips:{
+  soldes:{title:'法国的打折季是法定的',zh:'Les soldes 每年冬夏两次，日期由国家规定。其他时间的打折叫 promotions。'},
+  occasion:{title:'二手怎么说？',zh:'d’occasion 和 de seconde main 都行。旧货店叫 une friperie，复古感强一点的叫 vintage。'},
+ },
+ question:{fr:'Une publicité vous a-t-elle déjà fait acheter quelque chose d’inutile ? Racontez.',zh:'有没有哪条广告让你买过没用的东西？讲一讲。',hint:'用复合过去时讲经过，用未完成过去时讲当时的感受：J’ai vu… J’avais envie de… Finalement…'},
+ vocab:[['la publicité','广告'],['une influenceuse','（女）网红'],['un colis','包裹'],['un droit de douane','关税'],['un code promo','折扣码'],['le siège social','总部'],['les soldes','（法定）打折季'],['jetable','一次性的、用完就扔的']],
+ sources:[
+  {name:'NR Magazine · 广告禁令与爱尔兰例外（12 月 19 日）',url:'https://www.nrmagazine.com/pub-shein-et-temu-interdite-le-1er-janvier-lexception-prevue-par-la-loi'},
+  {name:'Friptadium · 小包裹关税与处理费',url:'https://friptadium.com/blogs/actualites/taxe-colis-shein-temu-seconde-main'},
+  {name:'Actualité Business · 9 月 1 日生效的“罚金”',url:'https://actualite-business.fr/article/malus-mode-ultra-ephemere-fast-fashion-1er-septembre-2026/'},
+ ],
+};

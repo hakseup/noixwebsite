@@ -1,0 +1,66 @@
+// 长文：一个人的圣诞。招牌块：明信片。
+import {PHOTOS} from './photos.js';
+export const NOEL_SEUL={
+ id:'noel-une-chaise-de-plus',kind:'recit',level:'B1-B2',date:'2026-12-21',minutes:7,topic:'社会',
+ title:'Une chaise de plus à Noël',zh:'圣诞夜，多摆一把椅子',
+ hero:{art:'table',photo:'illuminations',style:'polaroid'},photos:PHOTOS,
+ lead:'Le 24 décembre au soir, la France se met à table. Pas toute la France. Dans le pays des longs repas, 750 000 personnes âgées ne voient pratiquement plus personne. Et si la plus belle tradition de Noël était une place vide ?',
+ leadZh:'12 月 24 日晚上，法国坐上餐桌。但不是整个法国。在这个以漫长聚餐闻名的国家，有 75 万老人几乎见不到任何人。如果圣诞最美的传统，其实是一个空着的位子呢？',
+ summary:'75 万人的沉默，和一条晚上能打通的电话。',
+ body:[
+  ['Les rues brillent, les vitrines chantent, les trains sont pleins. Vers dix-neuf heures, tout s’arrête. Les magasins ferment, les bus se vident, les fenêtres s’allument une à une. C’est l’heure la plus chaleureuse de l’année. C’est aussi, pour certains, la plus [[silencieuse|silencieux]].',
+   '街道闪闪发亮，橱窗播着歌，火车坐满了人。晚上七点左右，一切停下来。商店关门，公交车空了，窗户一扇接一扇亮起。这是一年里最温暖的时刻，对有些人来说，也是最安静的时刻。'],
+  {t:'big',n:'750 000',tone:'blue',fr:'personnes de plus de 60 ans vivent en France une « mort sociale » : elles ne voient presque jamais personne.',zh:'法国有 75 万名 60 岁以上的老人处于“社会性死亡”：几乎从不见任何人。'},
+  ['L’expression est dure. Elle vient des Petits Frères des Pauvres, une association qui lutte contre l’[[isolement|isolement]] des personnes âgées depuis 1946. Elle ne parle pas de gens qui aiment être tranquilles. Elle parle de semaines entières où l’on n’entend sa propre voix que pour répondre à un répondeur.',
+   '这个说法很重。它来自“穷人的小兄弟”协会，这个组织从 1946 年起就在对抗老年人的孤立。它说的不是喜欢清静的人，而是整整几个星期，只有对着语音应答机时才听得到自己的声音。'],
+  {t:'h',fr:'Seul n’est pas isolé',zh:'独处，不等于孤立'},
+  {t:'compare',mid:['seul','一个人'],sides:[
+   {tone:'green',days:[],fr:'La solitude choisie',zh:'自己选的独处',items:['一本书，一壶茶，关掉手机','知道想找人时，找得到人','第二天有话可讲']},
+   {tone:'blue',days:[],fr:'La solitude subie',zh:'被迫的孤独',items:['电话不响，不是因为关机','每天或几乎每天都觉得孤单：250 万老人','和邻居除了“您好”没有别的话：270 万老人']},
+  ]},
+  {t:'photo',key:'illuminations'},
+  {t:'h',fr:'Quatorze mille invités',zh:'一万四千位客人'},
+  ['Le 24 et le 25 décembre, des bénévoles prennent leur voiture. Ils vont chercher des invités, montent parfois quatre étages, attendent qu’on trouve l’autre chaussure. À Noël 2025, 14 000 personnes âgées ont participé aux actions de l’association. À ceux qui ne peuvent plus sortir, on apporte un colis. Mais le colis est un [[prétexte|pretexte]] : le vrai cadeau, c’est de s’asseoir.',
+   '12 月 24 日和 25 日，志愿者开上自己的车去接客人，有时要爬四层楼，等对方找到另一只鞋。2025 年圣诞，有 14000 位老人参加了协会的活动。对出不了门的人，他们送去一个包裹。但包裹只是借口，真正的礼物是坐下来。'],
+  {t:'letters',items:[
+   ['Danièle, 84 ans, Beauvais','« Sans les Petits Frères des Pauvres, je serais seule chez moi à Noël. »','“要是没有‘穷人的小兄弟’，圣诞节我就一个人在家。”'],
+   ['Et vous ?','« Je serais ravi de passer un moment avec vous. Vous aimez le café ou le thé ? »','“很想和您坐一会儿。您喝咖啡还是喝茶？”（一张你也可以写的卡片）'],
+  ]},
+  {t:'h',fr:'Loin de chez soi, aussi',zh:'离家的人也一样'},
+  ['Les personnes âgées ne sont pas seules à être seules. Il y a l’infirmière de garde, l’étudiant étranger dont la [[résidence|residence]] s’est vidée, celui qui vient de se séparer, celle qui n’a pas pu payer le billet. Si vous lisez cet article loin de votre famille, vous connaissez peut-être ce drôle de moment où même la boulangerie est fermée.',
+   '孤单的并不只有老人。还有值班的护士、宿舍楼已经走空的留学生、刚分手的人、买不起车票的人。如果你读这篇文章时离家很远，也许你也知道那个奇怪的时刻：连面包店都关门了。'],
+  {t:'chat',title:'Cinq phrases pour ouvrir une porte',note:'可以直接拿去用的句子。',items:[
+   ['r','À un voisin','Bonsoir ! Vous faites quelque chose, le 24 ?','晚上好！24 号您有安排吗？'],
+   ['r','À un voisin','J’ai fait trop de gâteau. Vous m’aidez ?','蛋糕做多了，您帮我吃点？'],
+   ['r','À un camarade','On est trois à rester ici. Tu viens dîner ?','我们三个人都留在这儿，你来吃晚饭吗？'],
+   ['l','Pour accepter','Avec plaisir. Qu’est-ce que j’apporte ?','太好了。我带点什么？'],
+   ['l','Pour dire non, gentiment','C’est très gentil, mais j’ai besoin de calme ce soir.','您真好，不过我今晚想静一静。'],
+  ]},
+  {t:'h',fr:'La place du pauvre',zh:'“穷人的位子”'},
+  ['Dans beaucoup de familles d’Europe, on mettait autrefois une [[assiette|assiette]] de plus le soir de Noël. En France, on l’appelait parfois « la place du pauvre ». Elle attendait le voyageur, l’inconnu, l’absent. Le plus souvent, personne ne venait. Mais toute la soirée, cette assiette posait une question à ceux qui avaient déjà tout.',
+   '从前在欧洲很多家庭，圣诞夜会多摆一只盘子。在法国，有人叫它“穷人的位子”，留给旅人、陌生人、缺席的人。大多数时候没有人来。但整个晚上，那只盘子都在向已经什么都有的人提一个问题。'],
+  ['Cette année, vous pouvez poser l’assiette, ou être celui qui frappe. Les deux demandent un peu de courage. Le second, surtout.',
+   '今年，你可以摆上那只盘子，也可以做那个敲门的人。两件事都需要一点勇气，尤其是后者。'],
+  {t:'cards',items:[
+   {tone:'green',fr:'Solitud’écoute',zh:'倾听热线，面向 50 岁以上感到孤单的人',big:'0 800 47 47 88',note:'免费、匿名。12 月 24 日和 25 日 15:00–20:00 都有人接听'},
+   {tone:'orange',fr:'Donner un peu de temps',zh:'做一次志愿者',big:'24-25 déc.',note:'“穷人的小兄弟”欢迎临时志愿者：接送、布置、陪伴'},
+  ]},
+ ],
+ glossary:{
+  silencieux:{kind:'Mot',fr:'silencieux, silencieuse',zh:'安静的、无声的',ex:'« La rue est silencieuse. »'},
+  isolement:{kind:'Mot',fr:'l’isolement',zh:'孤立、与人隔绝（比 solitude 更强调没有联系）',ex:'« Lutter contre l’isolement. »'},
+  pretexte:{kind:'Mot',fr:'un prétexte',zh:'借口',ex:'« Le café est un prétexte pour parler. »'},
+  residence:{kind:'Mot',fr:'une résidence universitaire',zh:'学生宿舍楼',ex:'« La résidence est vide à Noël. »'},
+  assiette:{kind:'Mot',fr:'une assiette',zh:'盘子',ex:'« Ajoute une assiette, s’il te plaît. »'},
+ },
+ tips:{
+  reveillon:{title:'le réveillon',zh:'指 12 月 24 日或 31 日晚上的大餐。圣诞那顿多和家人过，跨年那顿多和朋友过。'},
+  solitude:{title:'solitude 和 isolement',zh:'la solitude 是一种感受，可以是愉快的；l’isolement 是客观上缺少联系。'},
+ },
+ question:{fr:'Racontez un moment où quelqu’un vous a accueilli, ou un moment où vous avez accueilli quelqu’un.',zh:'讲一次别人接纳你，或你接纳别人的经历。',hint:'背景用 imparfait，发生的事用 passé composé：Il faisait nuit… On m’a proposé…'},
+ vocab:[['un bénévole','志愿者'],['une personne âgée','老人'],['le réveillon','（平安夜、跨年）大餐'],['se mettre à table','入座吃饭'],['un voisin','邻居'],['frapper à la porte','敲门'],['accueillir','接待、接纳'],['de garde','值班的']],
+ sources:[
+  {name:'Petits Frères des Pauvres · 圣诞活动',url:'https://www.petitsfreresdespauvres.fr/nos-actions/organiser-des-activites-collectives/noel/'},
+  {name:'Petits Frères des Pauvres · 2025 年孤独状况调查十个数字',url:'https://www.petitsfreresdespauvres.fr/sinformer/actualites/barometre-2025-les-10-chiffres-cles-de-lisolement-des-aines/'},
+ ],
+};
