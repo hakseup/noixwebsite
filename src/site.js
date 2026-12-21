@@ -13,7 +13,7 @@ export const NAV=[
 
 export const HERO={line1:'Un petit pas,',line2:'chaque jour.'};
 
-// 今日推送：每日一词 / 一句按巴黎日期从 daily.js 的词库轮换；今日新闻由 /api/actualites 实时提供。
+// 今日推送：每日一词 / 一句按巴黎日期从 daily.js 的词库轮换；今日新闻取 breves.js 里最新的几条短讯。
 export const TODAY={
  get word(){return dailyWord();},
  get sentence(){return dailySentence();},
@@ -28,7 +28,7 @@ export const BANKS=[
 ];
 export const UPCOMING_BANKS=[{exam:'DELF',level:'A2'},{exam:'DELF',level:'B1'}];
 
-// 法国新闻：长文和生活小事见 articles.js（中法对照全文），短讯和音频由 /api/actualites 从公开新闻源实时获取。
+// 法国新闻：长文和生活小事见 articles.js（中法对照全文），短讯见 breves.js，听一听见 ecoutes-texts.js，更新方法见 docs/contenu.md。
 export const NEWS={
  hero:{kicker:'Actualités',kickerZh:'法国新闻',title:'La France, en douceur.',subtitle:'慢慢读懂法国：新闻、生活小事和一点法国人的日常。'},
  filters:[
@@ -38,5 +38,5 @@ export const NEWS={
   {id:'histoires',zh:'生活小事',fr:'Petites histoires'},
   {id:'ecouter',zh:'音频',fr:'À écouter'},
  ],
- footerNote:'长文与生活小事为编辑整理的中法对照读物；短讯与音频链接至原媒体，版权归原作者',
+ footerNote:'全部内容为编辑部撰写的中法对照读物，来源标注在每篇文末',
 };

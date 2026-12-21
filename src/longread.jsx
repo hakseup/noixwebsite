@@ -5,6 +5,7 @@ import {BookOpen,Lightbulb,MessageSquare,Link2,X,Volume2,Plus,Check,Play,Externa
 import {useWordbook,canSpeak as canSay,speak as say} from './wordbook.js';
 import {useAccount} from './account.jsx';
 import {ART} from './longread-art.js';
+import {EXTRA} from './longread-blocks.jsx';
 
 const MARK=/\[\[(.+?)\|(.+?)\]\]|\{\{\?(.+?)\}\}/g;
 export const plain=text=>String(text||'').replace(MARK,(m,t)=>t||'');
@@ -58,9 +59,9 @@ function Pop({pop,a,onClose,onTips}){
 
 // ---------- 正文块 ----------
 const DAYS=['L','M','M','J','V','S','D'];
-function Photo({p}){
+export function Photo({p}){
  if(!p)return null;
- const credit=[p.author&&'摄影：'+p.author,p.license,'Wikimedia Commons'].filter(Boolean).join(' · ');
+ const credit=[p.author&&'摄影：'+p.author,p.license,p.site??'Wikimedia Commons'].filter(Boolean).join(' · ');
  return <figure className="lr-photo">
   <div className="lr-photo-box"><img src={p.src} alt={p.title} loading="lazy" style={{objectPosition:p.pos||'center'}}/>
    {p.tag&&<span className="lr-ptag">{p.tag}</span>}
@@ -95,8 +96,8 @@ function Bars({b}){
  </div>;
 }
 function Block({b,a,n,pi,ctx}){
- const {bilingual,para,pop,setPop,openTab}=ctx;
- if(isPara(b))return <div className={'article-para'+(para===pi?' reading':'')}>
+ const {bilingual,para,pop,setPop,openTab,onPara}=ctx;
+ if(isPara(b))return <div className={'article-para'+(para===pi?' reading':'')+(onPara?' seek':'')} onClick={onPara?()=>onPara(pi):undefined}>
   <p className="serif"><Inline text={b[0]} pi={pi} pop={pop} setPop={setPop}/></p>{bilingual&&<p className="article-zh">{b[1]}</p>}
   {pop?.pi===pi&&<Pop pop={pop} a={a} onClose={()=>setPop(null)} onTips={()=>openTab('tip')}/>}
  </div>;
@@ -105,7 +106,7 @@ function Block({b,a,n,pi,ctx}){
   case 'brief':return <div className="lr-brief"><p className="hand lr-brief-h">En bref · <span>一分钟看懂</span></p>
    {b.items.map(([k,v],i)=><p key={k}><b className="hand">{i+1}</b><span><i>{k}：</i>{v}</span></p>)}</div>;
   case 'compare':return <div className="lr-compare">{b.sides.map(s=><div key={s.fr} className="lr-side" data-tone={s.tone}>
-    <div className="lr-cal">{DAYS.map((d,i)=>s.days.includes(i)?<b key={i}>{d}</b>:<span key={i}>{d}</span>)}</div>
+    {s.days.length>0&&<div className="lr-cal">{DAYS.map((d,i)=>s.days.includes(i)?<b key={i}>{d}</b>:<span key={i}>{d}</span>)}</div>}
     <p className="hand lr-side-t">{s.fr}</p><p className="lr-side-zh">{s.zh}</p><ul>{s.items.map(x=><li key={x}>{x}</li>)}</ul></div>)}
    <div className="lr-mid"><span className="hand">{b.mid[0]}</span><small>{b.mid[1]}</small></div></div>;
   case 'timeline':return <div className="lr-tlwrap"><div className="lr-legend">{b.legend.map(([k,z])=><span key={k} className={k}>{z}</span>)}</div>
@@ -118,10 +119,10 @@ function Block({b,a,n,pi,ctx}){
   case 'photo':return <Photo p={a.photos?.[b.key]}/>;
   case 'duo':return <div className="lr-duo">{b.items.map(k=><Photo key={k} p={a.photos?.[k]}/>)}</div>;
   case 'video':return <Video v={b}/>;
-  default:return null;
+  default:{const X=EXTRA[b.t];return X?<X b={b} bilingual={bilingual}/>:null;}
  }
 }
-export function ArticleBody({a,bilingual,para,openTab}){
+export function ArticleBody({a,bilingual,para,openTab,onPara}){
  const [pop,setPop]=useState(null);
  useEffect(()=>{
   if(!pop)return;
@@ -129,7 +130,7 @@ export function ArticleBody({a,bilingual,para,openTab}){
   document.addEventListener('click',close);document.addEventListener('keydown',esc);
   return()=>{document.removeEventListener('click',close);document.removeEventListener('keydown',esc);};
  },[pop]);
- const ctx={bilingual,para,pop,setPop,openTab};
+ const ctx={bilingual,para,pop,setPop,openTab,onPara};
  let h=0,pi=-1;
  return <div className="article-body">{a.body.map((b,i)=>{
   if(isPara(b))pi++;else if(b.t==='h')h++;

@@ -3,7 +3,7 @@ import {ArrowRight,Copy,Mail,Search,Trash2,Volume2} from 'lucide-react';
 import {useAccount} from './account.jsx';
 import {NAV,TODAY,BANKS} from './site.js';
 import {ARTICLES,articleById} from './articles.js';
-import {useSaved} from './news-live.js';
+import {useSaved} from './saved.js';
 import {TRACKS} from './learn-data.js';
 import {useWordbook,canSpeak,speak} from './wordbook.js';
 import './pages.css';
@@ -106,9 +106,9 @@ export function Contribute({Hero}){
 export function Sources({Hero}){
  const blocks=[
   ['Nos articles','文章怎么来',['「法国新闻」里的长文和生活小事，由编辑根据法国媒体和机构公开发布的信息撰写成中法对照学习读物，不是原文转载。','每篇长文末尾注明参考的资料来源，方便你去读法语原文。','中文对照为帮助理解的参考翻译，以法语原文为准。']],
-  ['Brèves','短讯',['短讯是实时新闻标题，自动获取自 franceinfo 等法国媒体公开的 RSS 新闻源，每半小时左右更新一次。','点开短讯会跳转到媒体原网站阅读全文，内容与版权归原媒体所有。']],
-  ['Écouter','音频',['「听一听」播放 RFI（法国国际广播电台）《Journal en français facile》简易法语新闻节目的最新几期，音频直接来自 RFI 公开播客，版权归 RFI 所有。','文章页的「朗读全文」使用你设备上的法语语音合成朗读，不同设备音色会有差异。']],
-  ['Images','图片与版权',['文章配图与原始内容的版权归原作者或原机构所有，仅用于学习交流。','如果你是权利人并认为某些内容不应在此展示，请通过「联系我们」告诉我们，我们会尽快处理。']],
+  ['Brèves','短讯',['短讯由编辑部根据法国媒体和机构的公开报道，用自己的话写成中法对照短文，每天更新，全文都在本站阅读。','每条短讯末尾标注来源并附链接，想核对原文时可以点开。']],
+  ['Écouter','音频',['「听一听」的文稿由编辑部原创，取材来源标在每期文末；音频是合成语音，在本站直接播放，每三天更新。声音模型来自 Piper：SIWIS（CC BY 4.0）与 UPMC Pierre（CC BY-SA 4.0）。','文章页的「朗读全文」使用你设备上的法语语音合成朗读，不同设备音色会有差异。']],
+  ['Images','图片与版权',['长文的手绘插画由编辑部绘制；实拍照片来自 Unsplash、Wikimedia Commons 等可免费使用的图库，作者和授权写在图注里。','如果你是权利人并认为某些内容不应在此展示，请通过「联系我们」告诉我们，我们会尽快处理。']],
   ['Banque d’exercices','题库材料',['DELF / DALF 题库的法语原文整理自历年考试材料。','题库中的中文译文是机器生成的参考译文，未经逐段人工审校，只帮助理解，不用于评分。']],
  ];
  return <>
@@ -161,7 +161,7 @@ export function Favorites({Hero}){
   <main className="grid-bg"><div className="wrap favorites">
    <section className="card" id="articles">
     <div className="section-head"><div><p className="hand kicker blue">Articles · <span>收藏的文章</span></p><h2>文章</h2></div><small className="muted">{articles.length} 篇</small></div>
-    {articles.length?<ul className="search-results">{articles.map(a=><li key={a.id}><a href={'#/lire/'+a.id}><span><b className="serif">{a.title}</b><small className="muted">{a.zh} · {a.kind==='recit'?'长文':'生活小事'} · {a.minutes} 分钟</small></span><ArrowRight size={16}/></a></li>)}</ul>
+    {articles.length?<ul className="search-results">{articles.map(a=><li key={a.id}><a href={'#/lire/'+a.id}><span><b className="serif">{a.title}</b><small className="muted">{a.zh} · {{recit:'长文',histoire:'生活小事',breve:'短讯',ecoute:'听一听'}[a.kind]} · {a.minutes} 分钟</small></span><ArrowRight size={16}/></a></li>)}</ul>
      :<p className="muted">还没有收藏的文章。在「法国新闻」里打开任意一篇文章，点「收藏」就会出现在这里。</p>}
     <div className="row-actions"><a className="btn" href="#/lire">去法国新闻 <ArrowRight size={14}/></a></div>
    </section>
@@ -195,7 +195,7 @@ function buildIndex(){
    g.items.forEach(i=>push('系统学习',i.fr,`主题词汇 · ${g.zh} · ${i.zh} · ${i.level}`,`#/apprendre/${t.id}/${g.id}/${i.id}`));
   }else g.items.forEach(i=>push('系统学习',i.fr,`${t.zh} · ${i.zh} · ${i.level}`,`#/apprendre/${t.id}/${g.id}/${i.id}`,[i.detail,i.example].join(' ')));
  }));
- ARTICLES.forEach(n=>push('法国新闻',n.title,`${n.zh} · ${n.kind==='recit'?'长文':'生活小事'} · ${n.level}`,`#/lire/${n.id}`,[n.lead,n.leadZh,n.summary,...n.body.flat()].join(' ')));
+ ARTICLES.forEach(n=>push('法国新闻',n.title,`${n.zh} · ${{recit:'长文',histoire:'生活小事',breve:'短讯',ecoute:'听一听'}[n.kind]} · ${n.level}`,`#/lire/${n.id}`,[n.lead,n.leadZh,n.summary,...n.body.flat()].join(' ')));
  return out;
 }
 

@@ -1,0 +1,123 @@
+{
+ "fumee-foret": {
+  "src": "/images/news/fumee-foret.webp",
+  "pos": "center",
+  "tag": "资料图",
+  "title": "森林上空的浓烟",
+  "zh": "山林火灾的资料图，不是 2026 年的现场。",
+  "author": "Maël",
+  "license": "Unsplash License",
+  "site": "",
+  "url": "https://unsplash.com/photos/a-large-plume-of-smoke-billows-into-the-sky-aU431CExHgM"
+ },
+ "ado-telephone": {
+  "src": "/images/news/ado-telephone.webp",
+  "pos": "center 35%",
+  "tag": "资料图",
+  "title": "低着头的下午",
+  "zh": "一个年轻人坐在木台边看手机。类似的画面，如今就是立法者争论的对象。",
+  "author": "Richard Williams",
+  "license": "Unsplash License",
+  "site": "",
+  "url": "https://unsplash.com/photos/young-person-with-curly-hair-using-a-smartphone-n_889VG16DI"
+ },
+ "sorbonne": {
+  "src": "/images/news/sorbonne.webp",
+  "pos": "center",
+  "tag": "资料图",
+  "title": "索邦的门面",
+  "zh": "巴黎索邦大楼，墙上刻着 Université de Paris，门上挂着法国国旗和欧盟旗。",
+  "author": "Slavan",
+  "license": "Unsplash License",
+  "site": "",
+  "url": "https://unsplash.com/photos/sorbonne-university-of-paris-building-with-french-flags-0uWpkH81fTA"
+ },
+ "immeuble-paris": {
+  "src": "/images/news/immeuble-paris.webp",
+  "pos": "center 65%",
+  "tag": "资料图",
+  "title": "巴黎的奥斯曼式公寓楼",
+  "zh": "最顶上那排斜屋顶的小窗，常常就是学生租的“女佣房”。",
+  "author": "Victor Rosario",
+  "license": "Unsplash License",
+  "site": "",
+  "url": "https://unsplash.com/photos/haussmann-apartment-buildings-in-paris-6yfgnK_Hjdc"
+ },
+ "vetements": {
+  "src": "/images/news/vetements.webp",
+  "pos": "center",
+  "tag": "资料图",
+  "title": "挂得满满的一排衣服",
+  "zh": "其中有多少件，真的会被穿旧？",
+  "author": "Nick de Partee",
+  "license": "Unsplash License",
+  "site": "",
+  "url": "https://unsplash.com/photos/assorted-apparels-5DLBoEX99Cs"
+ },
+ "buche-maison": {
+  "src": "/images/news/buche-maison.webp",
+  "pos": "center 72%",
+  "tag": "资料图",
+  "title": "木柴蛋糕",
+  "zh": "经典样子：巧克力外皮划出树皮纹，旁边摆几朵蛋白霜小蘑菇。",
+  "author": "Alex Diffor",
+  "license": "Unsplash License",
+  "site": "",
+  "url": "https://unsplash.com/photos/a-piece-of-food-on-a-wooden-cutting-board-Hr8H_yNDju0"
+ },
+ "mairie": {
+  "src": "/images/news/mairie.webp",
+  "pos": "center 40%",
+  "tag": "资料图",
+  "title": "一座小镇的 Mairie（市镇政府）",
+  "zh": "五百个签名，大多要从这样的门里寄出来。",
+  "author": "T",
+  "license": "Unsplash License",
+  "site": "",
+  "url": "https://unsplash.com/photos/mairie-building-with-an-open-iron-gate-mOxJx6Juwj4"
+ },
+ "aire-de-jeux": {
+  "src": "/images/news/aire-de-jeux.webp",
+  "pos": "center",
+  "tag": "资料图",
+  "title": "空着的秋千",
+  "zh": "儿童游乐场的资料图。秋千还在，排队的孩子少了。",
+  "author": "Markus Spiske",
+  "license": "Unsplash License",
+  "site": "",
+  "url": "https://unsplash.com/photos/black-swing-chair-hanging-by-gray-chain-z0kPp2jHtgk"
+ },
+ "pyramide-louvre": {
+  "src": "/images/news/pyramide-louvre.webp",
+  "pos": "center",
+  "tag": "资料图",
+  "title": "卢浮宫金字塔",
+  "zh": "玻璃金字塔入口和拿破仑庭院。",
+  "author": "Mika Baumeister",
+  "license": "Unsplash License",
+  "site": "",
+  "url": "https://unsplash.com/photos/people-gathering-near-louvre-museum-during-daytime-GCfE4fl7tIQ"
+ },
+ "foule-joconde": {
+  "src": "/images/news/foule-joconde.webp",
+  "pos": "center",
+  "tag": "资料图",
+  "title": "《蒙娜丽莎》前的后脑勺",
+  "zh": "大多数人看到的《蒙娜丽莎》，就是这个样子。",
+  "author": "Michael Pointner",
+  "license": "Unsplash License",
+  "site": "",
+  "url": "https://unsplash.com/photos/a-crowd-of-people-looking-at-a-painting-tO29p41bpcQ"
+ },
+ "illuminations": {
+  "src": "/images/news/illuminations.webp",
+  "pos": "center 60%",
+  "tag": "资料图",
+  "title": "香榭丽舍大街的圣诞灯饰",
+  "zh": "往年冬天的香榭丽舍，尽头是凯旋门。",
+  "author": "Pierre Blaché",
+  "license": "Unsplash License",
+  "site": "",
+  "url": "https://unsplash.com/photos/a-city-street-filled-with-lots-of-traffic-at-night-sgTCFeEiVow"
+ }
+}
