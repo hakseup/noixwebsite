@@ -281,3 +281,25 @@ a.news-card:hover .serif,.news-breves a:hover .serif{color:var(--orange)}
  .hm-polaroid .hm-photo{padding:5px 5px 14px}
  .lb-chart{overflow-x:auto}.lb-chart svg{min-width:520px}
 }
+
+/* ---------- 阅读版式：窄正文 + 宽图表 ----------
+   正文一行控制在约 65–75 个法语字符（18px 字号约 680px）：眼睛一次扫视能抓住的长度，换行时不容易跳错行。
+   卡片整体不超过约 1000px，正文居中；照片、视频、图表、时间线等需要横向空间的块放宽到卡片全宽。
+   段落间距、行高略加大，给每段一个清楚的起点。手机上不受影响。 */
+.wrap.article-layout{--measure:680px;max-width:calc(1120px + 2 * var(--gutter))}
+.article-card{gap:22px}
+.article-card>*,.article-body>*{width:100%;max-width:var(--measure);margin-inline:auto;box-sizing:border-box}
+/* 段落左右各伸出 12px 作朗读高亮的底色，文字仍和其他块对齐 */
+.article-body>.article-para{width:auto;max-width:none;margin-inline:max(-12px,calc((100% - var(--measure) - 24px) / 2))}
+.article-body{gap:10px}
+.article-card>.article-toolbar,.article-card>.article-figure,.article-card>.article-body,
+.article-body>:is(.lr-photo,.lr-video,.lr-duo,.lr-panel,.lr-compare,.lr-cards,.lr-tlwrap,.lr-brief,.lb-myths,.lb-steps,.lb-letters){max-width:none}
+.article-para .serif{font-size:18px;line-height:1.8}
+.article-lead .serif{font-size:20px;line-height:1.7}
+.article-zh{font-size:15px;line-height:1.85}
+.lr-h{margin-top:28px}
+@media (max-width:900px){
+ .article-para .serif{font-size:17px}
+ .article-lead .serif{font-size:18px}
+}
+.article-body>.lb-steps{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}

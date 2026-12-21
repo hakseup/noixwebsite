@@ -310,6 +310,13 @@ h1,h2,h3,p{margin:0}
  .news-top:not(.single) .news-feature{grid-template-columns:auto minmax(0,1fr);height:100%;overflow:hidden}
  .news-top:not(.single) .news-feature .news-photo{height:100%;aspect-ratio:1/1;max-width:min(46vw,520px)}
  .news-top:not(.single) .news-breves{height:100%;overflow:hidden}
+ /* 头条卡片高度跟着屏幕定死：导语截短，按钮永远留在照片底边的高度，不贴卡片边框 */
+ .news-top:not(.single) .news-feature-body{overflow:hidden}
+ .news-top:not(.single) .news-lead{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+ .news-top:not(.single) .news-lead-zh{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+ .news-top:not(.single) .news-feature-actions{flex:none;flex-wrap:nowrap;padding-bottom:2px}
+ .news-top:not(.single) .news-feature-actions .muted{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .news-top:not(.single) .news-feature-actions .news-btn{flex:none}
 }
 .site-footer.news-footer{background:var(--news-footer-bg,#352d38);border-top:0;color:#e9e3ec;padding:22px 0}
 .site-footer.news-footer .wrap{align-items:center;gap:14px 30px}
