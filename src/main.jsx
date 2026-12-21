@@ -9,6 +9,7 @@ import {AccountProvider,useAccount,api} from './account.jsx';
 import {THEMES,NIGHT_MODES,useTheme} from './theme.js';
 import {NAV,HERO,TODAY,BANKS,UPCOMING_BANKS,NEWS} from './site.js';
 import {Learn} from './learn.jsx';
+import {NoixPage,NoixPill,NoixIcon,NOIX_BALANCE} from './noix.jsx';
 import {Admin} from './admin.jsx';
 import {About,Contribute,Sources,Contact,Favorites,SearchPage,FOOTER_LINKS,PAGE_TITLES} from './pages.jsx';
 import {useWordbook,canSpeak,speak} from './wordbook.js';
@@ -75,17 +76,20 @@ function AvatarMenu({initial,route}){
  const current=THEMES.find(t=>t.id===pref.theme);
  const u=account.user;
  return <div className="avatar-wrap" ref={box}>
+  <NoixPill/>
   <button className={'avatar'+(open?' open':'')} aria-label={u?'我的账号与外观':'登录与外观'} aria-haspopup="true" aria-expanded={open} onClick={()=>setOpen(v=>!v)}>{u?initial:<span className="hand">N</span>}</button>
   {open&&<div className="avatar-menu card" role="menu">
    {u?<div className="menu-user"><span className="menu-initial hand">{initial}</span><div><b>{u.email}</b><small>{account.entitled?'DELF B2 已开通':'DALF C1 开放使用'}</small></div></div>
     :<div className="menu-user"><span className="menu-initial hand">N</span><div><b>还没有登录</b><small>登录后学习记录自动云端同步</small></div></div>}
    {u?<>
     <button role="menuitem" onClick={()=>go('account')}><UserRound size={16}/> 我的学习账号</button>
+    <a role="menuitem" className="menu-noix" href="#/noix"><NoixIcon size={16}/> 我的核桃 · 小铺<b className="hand">{NOIX_BALANCE}</b></a>
     <a role="menuitem" href="#/favoris"><Bookmark size={16}/> 我的收藏</a>
     {u.admin&&<a role="menuitem" href="#/admin"><Shield size={16}/> 管理后台</a>}
    </>:<>
     <button role="menuitem" onClick={()=>go('login')}><UserRound size={16}/> 登录</button>
     <button role="menuitem" onClick={()=>go('register')}><Plus size={16}/> 注册账号</button>
+    <a role="menuitem" className="menu-noix" href="#/noix"><NoixIcon size={16}/> 我的核桃 · 小铺<b className="hand">{NOIX_BALANCE}</b></a>
     <a role="menuitem" href="#/favoris"><Bookmark size={16}/> 我的收藏</a>
    </>}
    <div className="menu-theme">
@@ -182,6 +186,7 @@ function QuickBar({saved}){
  // 题库只从「题库」入口进入；错题和题目收藏留在各题库里。「我的收藏」是题库以外的全站内容。
  const items=[
   ...BANKS.map(b=>({href:b.href,label:`${b.exam} ${b.level} 题库`,n:b.total})),
+  {href:'#/noix/boutique',label:'核桃小铺',n:NOIX_BALANCE},
   {href:'#/favoris',label:'我的收藏',n:saved||null},
   {href:'#/professeurs',label:'我的课程'},
  ];
@@ -403,8 +408,8 @@ function Footer({route}){
 function App(){
  const segments=useRoute().split('?')[0].split('/');
  const [route]=segments;
- const Page={'':Home,exercer:Exercises,apprendre:Learn,lire:Read,professeurs:Teachers,recherche:SearchPage,admin:Admin,reglages:Settings,'a-propos':About,contribuer:Contribute,sources:Sources,contact:Contact,favoris:Favorites,carnet:Favorites}[route]||Home;
- useEffect(()=>{const n=NAV.find(n=>n.id===route);document.title=route==='admin'?'管理后台 · Maison Noix':route==='reglages'?'外观设置 · Maison Noix':PAGE_TITLES[route]?`${PAGE_TITLES[route]} · Maison Noix`:n&&n.id?`${n.zh} · Maison Noix`:'Maison Noix · 胡桃法语';},[route]);
+ const Page={'':Home,exercer:Exercises,apprendre:Learn,lire:Read,professeurs:Teachers,recherche:SearchPage,admin:Admin,reglages:Settings,'a-propos':About,contribuer:Contribute,sources:Sources,contact:Contact,favoris:Favorites,carnet:Favorites,noix:NoixPage}[route]||Home;
+ useEffect(()=>{const n=NAV.find(n=>n.id===route);document.title=route==='admin'?'管理后台 · Maison Noix':route==='reglages'?'外观设置 · Maison Noix':route==='noix'?'我的核桃 · Maison Noix':PAGE_TITLES[route]?`${PAGE_TITLES[route]} · Maison Noix`:n&&n.id?`${n.zh} · Maison Noix`:'Maison Noix · 胡桃法语';},[route]);
  return <><Header route={route}/><Page Hero={Hero} segments={segments}/>{Page!==Home&&<Footer route={route}/>}</>;
 }
 
