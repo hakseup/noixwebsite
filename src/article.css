@@ -1,5 +1,5 @@
 /* 文章阅读页 */
-.hero.article-hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.4vw,46px);line-height:1.2;letter-spacing:0;text-wrap:balance}
+.hero.article-hero h1{text-wrap:balance}
 .article-hero .hero-sub{font-size:19px}
 .article-page{padding-bottom:clamp(26px,3vw,40px)}
 .article-layout{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:var(--layout-gap,24px);align-items:start}

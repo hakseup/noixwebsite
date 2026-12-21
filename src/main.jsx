@@ -270,9 +270,9 @@ function Read({segments=[],Hero}){
  return <NewsHome/>;
 }
 function NewsHome(){
- const [filter,setFilter]=useState('all'),[q,setQ]=useState('');
+ const [filter,setFilter]=useState('all');
  const live=useActualites(),saved=useSaved(),speaking=useSpeaking();
- const term=q.trim().toLowerCase();
+ const term='';
  const show=id=>filter==='all'||filter===id;
  const pick=id=>{setFilter(id);window.scrollTo({top:0,behavior:'smooth'});};
  const f=ARTICLES.find(a=>a.feature);
@@ -291,7 +291,6 @@ function NewsHome(){
  return <>
   <Hero kicker={<>{h.kicker} · <span>{h.kickerZh}</span></>} title={h.title} subtitle={h.subtitle} className="news-hero" aside={<div className="news-toolbar">
     <div className="news-tools">
-     <label className="search news-search"><Search size={16} aria-hidden="true"/><input aria-label="搜索新闻" placeholder="搜索文章、地名、词语" value={q} onChange={e=>setQ(e.target.value)}/></label>
      <button type="button" className="news-saved" aria-pressed={filter==='saved'} onClick={()=>setFilter(filter==='saved'?'all':'saved')}><Bookmark size={16} fill={filter==='saved'?'currentColor':'none'}/> 收藏{saved.length>0&&' '+saved.length}</button>
     </div>
     <div className="news-filters" role="group" aria-label="按栏目筛选">{NEWS.filters.map(x=><button key={x.id} type="button" aria-pressed={filter===x.id} className={filter===x.id?'active':''} onClick={()=>setFilter(x.id)}>{x.zh}{x.fr&&<small className="hand">{x.fr}</small>}</button>)}</div>
@@ -348,7 +347,7 @@ function NewsHome(){
     </section>}
    </div>}
 
-   {!any&&<section className="news-card news-empty"><p>没有找到和「{q.trim()}」相关的内容。</p><button type="button" className="news-all" onClick={()=>{setQ('');setFilter('all');}}>清除搜索 ›</button></section>}
+   {!any&&<section className="news-card news-empty"><p>这个栏目暂时还没有内容。</p><button type="button" className="news-all" onClick={()=>setFilter('all')}>看全部 ›</button></section>}
   </div></main>
  </>;
 }
