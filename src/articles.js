@@ -1,12 +1,17 @@
 // 法国新闻板块的中法对照文章（编辑部原创撰写，事实部分在 sources 里注明出处）。
 // 每篇文章：body 为 [法语段落, 中文段落]；vocab 为 [法语, 中文]。
 // 新增文章：在 ARTICLES 里加一项，kind 选 recit（长文）或 histoire（生活小事）；feature: true 的那篇放在新闻页头条。
+// 图文长文（小标题、时间线、实拍、视频、可点的词）写法见 src/articles/vie-chere.js。
 
-const minutes=body=>Math.max(1,Math.round(body.reduce((n,[fr])=>n+fr.split(/\s+/).length,0)/130));
+import {VIE_CHERE} from './articles/vie-chere.js';
+
+// 估算阅读时间：只数正文段落；长文里有图表、时间线的，可以在文章里直接写 minutes。
+const minutes=body=>Math.max(1,Math.round(body.filter(Array.isArray).reduce((n,[fr])=>n+fr.split(/\s+/).length,0)/130));
 
 const LIST=[
+ VIE_CHERE,
  {
-  id:'strasbourg-noel-2026',kind:'recit',feature:true,level:'B1',date:'2026-12-18',image:'/images/news-feature.webp',imageNote:'配图为冬日巴黎街景，仅作氛围示意',
+  id:'strasbourg-noel-2026',kind:'recit',level:'B1',date:'2026-12-18',image:'/images/news-feature.webp',imageNote:'配图为冬日巴黎街景，仅作氛围示意',
   topic:'节日',title:'À Strasbourg, le marché de Noël ouvre ses chalets',zh:'斯特拉斯堡圣诞集市开张',
   lead:'Près de trois cents chalets s’installent au pied de la cathédrale, entre vin chaud et bredele. Le soir, la place sent la cannelle.',
   leadZh:'近三百个木屋摊位在大教堂脚下摆开，热红酒与 bredele 小饼干之间，傍晚的广场满是肉桂香。',
@@ -153,6 +158,6 @@ const LIST=[
  },
 ];
 
-export const ARTICLES=LIST.map(a=>({...a,minutes:minutes(a.body)}));
+export const ARTICLES=LIST.map(a=>({...a,minutes:a.minutes||minutes(a.body)}));
 export const articleById=id=>ARTICLES.find(a=>a.id===id);
 export const frShortDate=iso=>new Date(iso+'T12:00:00Z').toLocaleDateString('fr-FR',{day:'numeric',month:'short',timeZone:'Europe/Paris'});
