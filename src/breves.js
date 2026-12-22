@@ -1,6 +1,51 @@
 // 短讯：编辑部根据来源用自己的话写的短新闻，新的放最上面。站内阅读，来源在文末标注。
 // 每条：date 发布日，body 为 [法语, 中文] 2–4 段，vocab 3–5 个词，sources 至少一条带链接。
 export const BREVES_LIST=[
+ {id:'breve-2026-12-22-soldes',kind:'breve',date:'2026-12-22',level:'A2-B1',topic:'消费',
+  title:'Soldes d’hiver : une semaine de plus',zh:'冬季打折季：多送一周',
+  body:[
+   ['Les soldes d’hiver dureront cinq semaines au lieu de quatre. Ils commenceront comme prévu le mercredi 6 janvier, à 8 heures, mais finiront le 9 février et non le 2.','今年的冬季打折季从四周延长到五周。开始时间不变，仍是 1 月 6 日周三早上 8 点，结束日期则从 2 月 2 日推迟到 2 月 9 日。'],
+   ['Le Premier ministre, Sébastien Lecornu, l’a annoncé lundi soir. Il veut aider les commerçants des centres-villes après un automne difficile. L’arrêté doit être signé avant Noël.','总理勒科尔尼周一晚上宣布了这个消息，希望帮市中心的商家缓一口气，因为他们刚度过一个艰难的秋天。正式的政令预计圣诞节前签署。'],
+   ['Une organisation de commerçants demandait autre chose : commencer trois semaines plus tard. Attention, certains départements ont un calendrier différent ; leurs dates doivent encore être précisées.','有一个商家组织原本要的不是延长，而是推迟三周开始。另外要注意：个别省份的打折日期不同，具体安排还有待公布。'],
+  ],
+  vocab:[['les soldes (m. pl.)','（法定）打折季'],['au lieu de','而不是、代替'],['durer','持续'],['un commerçant','商家、店主'],['un arrêté','（部长、省长等签发的）政令']],
+  sources:[{name:'Ouest-France',url:'https://www.ouest-france.fr/economie/commerce/soldes/les-soldes-dhiver-prolongees-dune-semaine-afin-de-soutenir-les-commercants-apres-un-automne-difficile-annonce-le-premier-ministre-826cd008-fd6a-11f1-a606-fb5dc38b9a4b'},{name:'Économie Matin',url:'https://www.economiematin.fr/soldes-hiver-2027-prolongation-commercants'}]},
+ {id:'breve-2026-12-22-neige',kind:'breve',date:'2026-12-22',level:'A2-B1',topic:'天气',
+  title:'La neige descend, juste avant Noël',zh:'圣诞前，雪线往下走',
+  body:[
+   ['Ce mardi, la neige est attendue dans le Jura, les Alpes du Nord et les Pyrénées. Elle pourrait tomber dès 600 mètres d’altitude par endroits, et même un peu plus bas dans les Alpes.','本周二，汝拉山、北阿尔卑斯和比利牛斯山预计有雪。部分地方海拔 600 米就可能下雪，阿尔卑斯有些地方甚至更低。'],
+   ['Lundi, Météo-France avait déjà placé huit départements en vigilance jaune pour la neige et le verglas. Dans les Pyrénées, plus d’un mètre de neige est possible à Cauterets et à La Mongie.','周一，法国气象局已经对八个省发布了冰雪黄色预警。比利牛斯山的科特雷和拉蒙吉，积雪可能超过一米。'],
+   ['Le calme doit revenir à partir de mercredi. Pour le soir du 24 et le jour de Noël, on prévoit un temps tranquille et plutôt doux. Si vous prenez la route ce soir en montagne, méfiez-vous du verglas.','周三起天气会逐渐平静。24 日晚上和圣诞节当天，预计平稳、偏暖。如果今晚要在山区开车，请小心路面结冰。'],
+  ],
+  vocab:[['la neige','雪'],['le verglas','路面薄冰'],['la vigilance jaune','黄色预警'],['par endroits','在有些地方'],['se méfier de','当心、提防']],
+  sources:[{name:'Planet.fr / Météo-France',url:'https://www.planet.fr/neige-et-verglas-les-huit-departements-sous-surveillance-ce-mardi.3000978.817025.html'},{name:'Ouest-France',url:'https://www.ouest-france.fr/meteo/neige/la-neige-tombe-dans-les-massifs-montagneux-des-cumuls-importants-attendus-par-endroits-mardi-3ba96bbe-fd05-11f1-a606-fb5dc38b9a4b'},{name:'Tameteo',url:'https://www.tameteo.com/actualites/previsions/meteo-retour-en-force-de-la-neige-mardi-en-france-une-vigilance-orange-pas-exclue-selon-meteo-france-tempete-de-neige.html'}]},
+ {id:'breve-2026-12-22-magret',kind:'breve',date:'2026-12-22',level:'B1',topic:'健康',
+  title:'Magret séché rappelé : regardez dans votre frigo',zh:'风干鸭胸召回：看看你家冰箱',
+  body:[
+   ['Un magret de canard séché vendu chez Grand Frais depuis le 7 décembre est rappelé dans toute la France. Il pourrait contenir une bactérie, la listeria.','Grand Frais 从 12 月 7 日起出售的一款风干鸭胸正在全法召回，原因是可能含有李斯特菌。'],
+   ['Il s’agit des tranches de 90 grammes de la marque Les Treilles Gourmandes, à consommer avant le 26 janvier 2027. Trois lots sont concernés : 621110-2311, 621110-2411 et 621110-2611.','涉及的是 Les Treilles Gourmandes 牌 90 克切片装，保质期到 2027 年 1 月 26 日，共三个批次：621110-2311、621110-2411 和 621110-2611。'],
+   ['Ne le mangez pas : rapportez-le au magasin, qui vous remboursera. Si vous en avez mangé et que vous avez de la fièvre, consultez un médecin. Les femmes enceintes et les personnes âgées doivent être particulièrement attentives.','请不要食用，退回商店可以退款。如果已经吃过并且发烧，请去看医生。孕妇和老年人要特别留意。'],
+  ],
+  vocab:[['un magret de canard','鸭胸肉'],['rappeler un produit','召回产品'],['un lot','批次'],['rembourser','退款'],['enceinte','怀孕的']],
+  sources:[{name:'Orange Actu / 6Médias',url:'https://actu.orange.fr/france/fetes-de-noel-du-magret-de-canard-seche-rappele-en-urgence-partout-en-france-pour-un-risque-de-listeriose-l-express-via-6medias-CNT000002uiknP.html'},{name:'Économie Matin',url:'https://www.economiematin.fr/rappel-magret-grand-frais-treilles-gourmandes-2026-12-0207'}]},
+ {id:'breve-2026-12-22-argent-liquide',kind:'breve',date:'2026-12-22',level:'B1',topic:'科技',
+  title:'Cyberattaques : gardez quelques billets chez vous',zh:'网络攻击变多：家里留点现金',
+  body:[
+   ['Et si votre carte ne marchait plus pendant deux jours ? Anneli Tuominen, qui participe à la surveillance des banques à la Banque centrale européenne, conseille d’avoir assez d’argent liquide à la maison pour les urgences.','如果银行卡两天刷不了，怎么办？欧洲央行银行监管委员会成员安内莉·图奥米宁建议：家里备一些现金，应付紧急情况。'],
+   ['La raison : les banques ont signalé à la BCE 90 cyberincidents en 2026, contre 45 l’année d’avant. Mais elle rassure : personne ne doit craindre de voir son argent disparaître. Le risque, ce sont surtout des retards et des pannes.','原因是：2026 年各银行向欧洲央行上报了 90 起网络事件，前一年是 45 起。不过她也请大家放心：不必担心钱会消失，主要的风险是延误和故障。'],
+   ['Combien garder ? Elle ne donne pas de chiffre. Aux Pays-Bas, on recommande 70 euros par adulte et 30 euros par enfant, de quoi tenir trois jours. Inutile, donc, de vider son compte.','留多少合适？她没有给出数字。荷兰的建议是每个成人 70 欧、每个孩子 30 欧，够用三天。所以完全不必把账户取空。'],
+  ],
+  vocab:[['l’argent liquide (m.)','现金'],['un billet','纸币；票'],['une panne','故障'],['craindre','担心、害怕'],['vider son compte','把账户取空']],
+  sources:[{name:'BCE, entretien avec Handelsblatt (en allemand)',url:'https://www.bankingsupervision.europa.eu/press/interviews/date/2026/html/ssm.in261221~7ac61f793e.de.html'},{name:'France Épargne',url:'https://www.france-epargne.fr/news/cyberattaques-la-bce-conseille-de-garder-des-especes-chez-soi-les-incidents-bancaires-doublent'}]},
+ {id:'breve-2026-12-22-cinema',kind:'breve',date:'2026-12-22',level:'A2-B1',topic:'电影',
+  title:'Au cinéma, les super-héros battent le désert',zh:'电影院里，超级英雄赢了沙漠',
+  body:[
+   ['Deux géants sont sortis le même jour, le 16 décembre. En cinq jours, « Avengers : Doomsday » a attiré plus de deux millions de spectateurs en France. « Dune : Troisième partie » dépasse les 900 000 entrées, avant-premières comprises.','两部大片在 12 月 16 日同一天上映。五天里，《复仇者联盟：末日》在法国吸引了超过两百万观众；《沙丘 3》算上点映，超过 90 万人次。'],
+   ['Derrière, « Changer l’eau des fleurs », de Jean-Pierre Jeunet, d’après le roman de Valérie Perrin, résiste bien : environ 430 000 entrées ce week-end, et déjà plus d’un million au total.','排在后面的《给花换水》由让-皮埃尔·热内执导，改编自瓦莱丽·佩兰的小说，表现也很稳：这个周末约 43 万人次，累计已超过一百万。'],
+   ['Petit conseil pour choisir votre séance : « VF » veut dire que le film est doublé en français, « VOST » qu’il est en langue originale avec des sous-titres.','选场次的小提示：VF 是法语配音版，VOST 是原声加字幕版。'],
+  ],
+  vocab:[['un spectateur','观众'],['une entrée','（电影院的）观影人次；入场'],['une avant-première','点映、首映'],['doublé','配音的'],['un sous-titre','字幕']],
+  sources:[{name:'Boxoffice Pro',url:'https://www.boxofficepro.fr/box-office-week-end-avengers-doomsday-simpose/'},{name:'Écran total',url:'https://ecran-total.fr/2026/12/21/box-office-week-end-avengers-doomsday-rassemble-les-francais/'},{name:'Orange Divertissements',url:'https://divertissements.orange.fr/cinema-series/toutes-les-actus-cinema/changer-l-eau-des-fleurs-de-jean-pierre-jeunet-casting-histoire-sortie-tout-savoir-sur-l-adaptation-du-best-seller-avec-leila-bekhti-CNT000002mzuOC.html'}]},
  {id:'breve-2026-12-21-trains-noel',kind:'breve',date:'2026-12-21',level:'A2-B1',topic:'交通',
   title:'Trains de Noël : vérifiez avant de partir',zh:'圣诞火车：出门前先查一下',
   body:[
