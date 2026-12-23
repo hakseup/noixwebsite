@@ -7,6 +7,7 @@ import {useSaved,toggleSaved} from './saved.js';
 import {ArticleBody,QuestionBox,ToolRail,ToolDrawer,plain,isPara} from './longread.jsx';
 import {ART} from './longread-art.js';
 import {AudioPlayer} from './audio-player.jsx';
+import {useFindInPage} from './find-in-page.js';
 import './article.css';
 
 export const articleTexts=a=>[a.title,a.lead,...a.body.filter(isPara).map(([fr])=>plain(fr))];
@@ -36,6 +37,7 @@ export function ArticlePage({id,Hero}){
  useEffect(()=>{if(a)document.title=a.zh+' · Maison Noix';},[a]);
  useEffect(()=>{if(speaking!==id)setPara(-1);},[speaking,id]);
  useEffect(()=>{setTab(null);},[id]);
+ useFindInPage('.article-card',id);
  if(!a)return <>
   <Hero kicker={<>Actualités · <span>法国新闻</span></>} title="Introuvable." subtitle="这篇文章不存在或已下线。"/>
   <main className="grid-bg"><div className="wrap stack"><section className="card"><a className="link" href="#/lire"><ArrowLeft size={14}/> 回到法国新闻</a></section></div></main>

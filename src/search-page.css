@@ -1,0 +1,33 @@
+/* 搜索页：单词卡、标出关键词的原句 */
+.sr mark,::highlight(noix-find){background:#ffe08a;color:#262a3d}
+.sr mark{border-radius:4px;padding:0 2px;margin:0 -2px}
+.sr ul{list-style:none;margin:0;padding:0}
+.sr .section-head{margin-bottom:8px}
+.sr-words{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 36px}
+.sr-word{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1.5px dashed #ddd8cd}
+.sr-word-main{min-width:0;display:grid;gap:3px;align-content:start}
+.sr-word-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.sr-word-head b{font-weight:400;font-size:1.5rem;line-height:1.25}
+.sr-gloss{font-size:1.05rem}
+.sr-example{display:grid;margin-top:2px}
+.sr-word-tools{display:flex;gap:8px;flex:none}
+.sr-word-tools .word-btn:disabled{color:var(--green);cursor:default}
+.sr-near{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:10px}
+.sr-related{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 36px}
+.sr-related li{display:grid;padding:8px 0;border-bottom:1.5px dashed #ddd8cd;align-content:start}
+.sr-list>li{padding:12px 0;border-bottom:1.5px dashed #ddd8cd}
+.sr-list>li:last-child{border-bottom:0}
+.sr-source{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;font-weight:600}
+.sr-source a{color:inherit;text-decoration:none}.sr-source a:hover{color:var(--green)}
+.sr-source small{font-weight:400}
+.sr-pair{display:grid;gap:2px;min-width:0}
+.sr-line{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:6px 0;color:inherit;text-decoration:none}
+.sr-line svg{flex:none;color:var(--muted)}
+.sr-line:hover .sr-fr,.sr-line:hover svg{color:var(--green)}
+.sr-line b{font-weight:400;font-size:1.05rem}
+.sr-fr{font-size:1.05rem;line-height:1.6}
+.sr-zh{color:var(--ink-soft);font-size:.95rem}
+.sr-clip{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.sr-more summary{cursor:pointer;color:var(--orange);font-weight:600;font-size:14px;padding:4px 0}
+.sr .btn{margin-top:10px}.sr .row-actions .btn{margin-top:0}
+.sr-foot .link{display:inline}
