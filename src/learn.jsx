@@ -1,18 +1,20 @@
 import React,{useEffect,useState} from 'react';
-import {ArrowRight,BookOpen,Layers,Mic,Repeat,Search} from 'lucide-react';
+import {ArrowRight,Search} from 'lucide-react';
 import {useAccount} from './account.jsx';
-import {LEVELS,LEVEL_GUIDE,TRACKS} from './learn-data.js';
+import {LEVELS,TRACKS} from './learn-data.js';
 import {Mots} from './mots.jsx';
 import {useMots} from './mots-store.js';
+import {learnHome,learnHref} from './apprendre/data.js';
+import {LevelPicker} from './apprendre/shared.jsx';
+import {Cartes} from './apprendre/cartes.jsx';
+import {Etagere} from './apprendre/etagere.jsx';
+import {Metro} from './apprendre/metro.jsx';
+import './apprendre/apprendre.css';
 
-const icons={book:BookOpen,layers:Layers,repeat:Repeat,mic:Mic};
-const learnHref=(track,group,item)=>'#/apprendre'+(track?'/'+track:'')+(group?'/'+group:'')+(item?'/'+item:'');
+// 选定版本前，用 ?v=a / b / c 切换预览。
+const VERSIONS={a:Cartes,b:Etagere,c:Metro};
 const items=track=>track.groups.flatMap(group=>group.items);
 const matches=(item,filter,query)=>(!filter||item.level===filter)&&[item.fr,item.zh].some(text=>text.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()));
-const range=entries=>{
- const levels=LEVELS.filter(level=>entries.some(item=>item.level===level));
- return levels.length===1?levels[0]:levels[0]+' – '+levels.at(-1);
-};
 
 export function Learn({Hero,segments}){
  const {user}=useAccount();
@@ -36,40 +38,10 @@ function Learning({scope,Hero,segments}){
  if(track)return <LearningTrack key={track.id} Hero={Hero} track={track} groupId={segments[2]} itemId={segments[3]}
   level={level} finished={finished} finish={finish}/>;
 
- const recommendations=TRACKS.flatMap(t=>{
-  const group=t.groups.find(g=>g.items.some(entry=>(!level||entry.level===level)&&!finished(t,entry)));
-  const entry=group?.items.find(i=>(!level||i.level===level)&&!finished(t,i));
-  return entry?[{t,group,entry}]:[];
- });
+ const View=VERSIONS[new URLSearchParams(location.search).get('v')]||Cartes;
  return <>
-  <Hero kicker="Apprendre · 系统学习" title="Pas à pas." subtitle="先选想学的内容，每个知识点都标了难度。"
-   aside={<div className="learn-level-setting"><label>我的水平 <select value={level} onChange={event=>setLevel(event.target.value)}><option value="">未设置</option>{LEVELS.map(l=><option key={l}>{l}</option>)}</select></label><p className="small">用于推荐内容。各分类默认显示全部难度。</p></div>}/>
-  <main className="grid-bg"><div className="wrap stack">
-   <div className="track-grid">{TRACKS.map(t=>{
-    const Icon=icons[t.icon],entries=items(t);
-    const count=entries.filter(entry=>finished(t,entry)).length;
-    return <a key={t.id} href={learnHref(t.id)} className={'card track learn-tone '+t.tone}>
-     <span className={'icon-bubble '+t.tone}><Icon size={20}/></span>
-     <p className="hand kicker">{t.fr}</p><h2>{t.zh}</h2><p className="muted small">{t.description}</p>
-     <div className="learn-track-meta"><span>{entries.length} {t.unit}</span><b className="hand">{range(entries)}</b></div>
-     <progress max={entries.length} value={count} aria-label={t.zh+'学习进度'}/>
-     <small className="muted">已学 {count} / {entries.length}</small>
-    </a>;
-   })}</div>
-   <div className="learn-overview">
-    <section className="card">
-     <p className="hand kicker green">Pour toi · <span>适合你的下一步</span></p>
-     <h2>{level?level+' 学习推荐':'从这些内容开始'}</h2>
-     {recommendations.length?<ul className="learn-recommendations">{recommendations.map(({t,group,entry})=><li key={t.id}>
-      <a href={learnHref(t.id,group.id,entry.id)}><span className="pill">{t.zh}</span><span><b className="serif">{entry.fr}</b> <small>{entry.zh}</small></span><LevelBadge value={entry.level} preferred={level}/><ArrowRight size={16}/></a>
-     </li>)}</ul>:<p className="muted">当前水平暂无新的推荐。可以继续浏览各分类中的知识点。</p>}
-    </section>
-    <aside className="card">
-     <p className="hand kicker">Les niveaux · <span>难度标签说明</span></p>
-     <ul className="level-guide">{LEVELS.map((l,i)=><li key={l}><LevelBadge value={l} preferred={level}/><div><b>{LEVEL_GUIDE[i][0]}</b><small className="muted">{LEVEL_GUIDE[i][1]}</small></div></li>)}</ul>
-    </aside>
-   </div>
-  </div></main>
+  <Hero kicker="Apprendre · 系统学习" title="Pas à pas." subtitle="每天背几个单词，再学一点语法。" aside={<LevelPicker level={level} setLevel={setLevel}/>}/>
+  <main className="grid-bg"><View home={learnHome({mots,level,finished})} mots={mots}/></main>
  </>;
 }
 
