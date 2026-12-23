@@ -37,5 +37,5 @@ export async function lookup(query){
  const asHead=r=>({fr:r.w,zh:r.g,pos:r.p||'',form:r.form});
  const own=heads.length?picked.filter(e=>e.g):roots;
  const forms=core.length?[...new Set(picked.map(e=>e.w))]:[...new Set([...picked.map(e=>e.w),...own.flatMap(e=>[e.w,...(e.f||[])])])];
- return {heads:[...core.map(asHead),...heads,...extra.filter(r=>!core.includes(r)).map(asHead)].filter((h,i,a)=>a.findIndex(x=>x.fr===h.fr)===i),forms:forms.length?forms:null,near};
+ return {heads:[...core.map(asHead),...heads,...extra.filter(r=>!core.includes(r)).map(asHead)].filter((h,i,a)=>a.findIndex(x=>x.fr===h.fr)===i),forms:forms.length?forms:null,near:near.filter(w=>!forms.includes(w))};
 }
