@@ -11,8 +11,8 @@ import {Rangees} from './apprendre/rangees.jsx';
 import './apprendre/apprendre.css';
 import {LEARNING_EVENT,learningKey} from './mots-sync.js';
 
-// 选定版本前，用 ?v=j / k 切换预览。
-const VERSIONS={j:Colonnes,k:Rangees};
+// 选定版本前，用 ?v=l / m 切换预览。
+const VERSIONS={l:Colonnes,m:Rangees};
 const items=track=>track.groups.flatMap(group=>group.items);
 const matches=(item,filter,query)=>(!filter||item.level===filter)&&[item.fr,item.zh].some(text=>text.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()));
 

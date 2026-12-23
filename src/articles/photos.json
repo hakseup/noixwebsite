@@ -119,49 +119,5 @@
   "license": "Unsplash License",
   "site": "",
   "url": "https://unsplash.com/photos/a-city-street-filled-with-lots-of-traffic-at-night-sgTCFeEiVow"
- },
- "apprendre-rue": {
-  "src": "/images/news/apprendre-rue.webp",
-  "pos": "center 53%",
-  "tag": "资料图",
-  "title": "巴黎卢浮路路牌",
-  "zh": "蓝底绿边的 Rue du Louvre 路牌",
-  "author": "Tim Wildsmith",
-  "license": "Unsplash License",
-  "site": "",
-  "url": "https://unsplash.com/photos/a-green-and-white-sign-jrLMJ1oZhyE"
- },
- "apprendre-metro": {
-  "src": "/images/news/apprendre-metro.webp",
-  "pos": "center 45%",
-  "tag": "资料图",
-  "title": "巴黎地铁入口",
-  "zh": "写着 Métropolitain 的老式地铁入口",
-  "author": "The Now Time",
-  "license": "Unsplash License",
-  "site": "",
-  "url": "https://unsplash.com/photos/a-street-sign-that-says-metropolitan-on-it-61l848DGxLY"
- },
- "apprendre-terrasse": {
-  "src": "/images/news/apprendre-terrasse.webp",
-  "pos": "center 78%",
-  "tag": "资料图",
-  "title": "巴黎的露天咖啡座",
-  "zh": "街边一排藤椅和小圆桌",
-  "author": "Megan Bucknall",
-  "license": "Unsplash License",
-  "site": "",
-  "url": "https://unsplash.com/photos/empty-chairs-and-tables-outside-building-o49uRfALSiI"
- },
- "apprendre-cafe": {
-  "src": "/images/news/apprendre-cafe.webp",
-  "pos": "center",
-  "tag": "资料图",
-  "title": "巴黎花神咖啡馆的早餐",
-  "zh": "桌上有面包、茶杯和印着 Café de Flore 的茶壶",
-  "author": "Valentin Kremer",
-  "license": "Unsplash License",
-  "site": "",
-  "url": "https://unsplash.com/photos/bread-on-top-of-saucer-near-teacup-_FXQ2PP644c"
  }
 }
