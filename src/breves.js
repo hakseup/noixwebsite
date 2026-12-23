@@ -1,6 +1,50 @@
 // 短讯：编辑部根据来源用自己的话写的短新闻，新的放最上面。站内阅读，来源在文末标注。
 // 每条：date 发布日，body 为 [法语, 中文] 2–4 段，vocab 3–5 个词，sources 至少一条带链接。
 export const BREVES_LIST=[
+ {id:'breve-2026-12-23-guimet',kind:'breve',date:'2026-12-23',level:'B1',topic:'展览',
+  title:'Le Sichuan antique s’installe à Paris',zh:'三星堆来巴黎了',
+  body:[
+   ['Des masques en or, des têtes en bronze, des jades : le musée Guimet, à Paris, ouvre ce mercredi une exposition sur Sanxingdui et Jinsha, deux grands sites archéologiques du Sichuan.','黄金面具、青铜头像、玉器：巴黎吉美博物馆本周三开展，主角是四川的两大考古遗址，三星堆和金沙。'],
+   ['Les objets datent d’environ 1600 à 800 avant notre ère. Certains ont été trouvés entre 2020 et 2022, dans six nouvelles fosses, et sortent de Chine pour la première fois.','展品的年代大约在公元前 1600 年到公元前 800 年之间。其中一些是 2020 至 2022 年在六个新发现的坑里出土的，这是第一次走出中国。'],
+   ['L’exposition dure jusqu’au 1er mars 2027. Le billet coûte 15 euros, 12 en tarif réduit, et l’entrée est gratuite pour les moins de 26 ans. Attention, le musée est fermé le mardi.','展览持续到 2027 年 3 月 1 日。全价票 15 欧，优惠票 12 欧，26 岁以下免费。注意：博物馆周二闭馆。'],
+  ],
+  vocab:[['une fosse','坑'],['avant notre ère','公元前'],['un site archéologique','考古遗址'],['le tarif réduit','优惠价'],['gratuit, gratuite','免费的']],
+  sources:[{name:'Musée Guimet',url:'https://www.guimet.fr/fr/expositions/exposition-tresors-de-sanxingdui-et-jinsha'},{name:'Arts in the City',url:'https://www.arts-in-the-city.com/275486-exposition-tresors-de-sanxingdui-et-jinsha-au-musee-guimet'}]},
+ {id:'breve-2026-12-23-routes',kind:'breve',date:'2026-12-23',level:'A2-B1',topic:'交通',
+  title:'Sur la route de Noël, évitez l’après-midi',zh:'开车回家过节，避开下午',
+  body:[
+   ['Ce mercredi 23 décembre est classé rouge dans le sens des départs en Île-de-France et en Auvergne-Rhône-Alpes. Ailleurs, Bison Futé, le service public d’information routière, voit la vie en vert.','12 月 23 日周三，法兰西岛和奥弗涅-罗讷-阿尔卑斯两个大区的出城方向被列为红色。其他地区，官方路况服务 Bison Futé 给的都是绿色。'],
+   ['Sur l’A6, mieux vaut ne pas rouler entre Paris et Nemours de 10 heures à 20 heures, ni entre Beaune et Lyon de 15 heures à 21 heures. Sur l’A10, évitez Paris-Orléans entre 11 heures et 16 heures.','A6 高速上，巴黎到内穆尔最好避开 10 点到 20 点，博讷到里昂避开 15 点到 21 点。A10 高速的巴黎到奥尔良段，避开 11 点到 16 点。'],
+   ['Jeudi, ces deux régions passent à l’orange. Le jour de Noël, tout est vert : c’est le moment le plus calme pour prendre la voiture.','周四，这两个大区降为橙色。圣诞节当天全国都是绿色，是这几天里开车最清静的时候。'],
+  ],
+  vocab:[['un départ','出发、（假期）出城'],['classer','归类、评级'],['rouler','（车）行驶'],['mieux vaut + infinitif','最好……'],['éviter','避开']],
+  sources:[{name:'Bison Futé, prévisions du 23 au 27 décembre',url:'https://www.bison-fute.gouv.fr/IMG/pdf/Previsions_du_23_au_27_decembre_2026.pdf'},{name:'Sud Radio',url:'https://www.sudradio.fr/on-parle-auto/trafic-vacances-noel-bison-fute-2026'}]},
+ {id:'breve-2026-12-23-eastwood',kind:'breve',date:'2026-12-23',level:'B1',topic:'电影',
+  title:'Clint Eastwood, le cow-boy qui parlait peu',zh:'克林特·伊斯特伍德去世，那个话不多的牛仔',
+  body:[
+   ['L’acteur et réalisateur américain Clint Eastwood est mort mardi 22 décembre chez lui, à Carmel-by-the-Sea, en Californie. Il avait 96 ans.','美国演员、导演克林特·伊斯特伍德 12 月 22 日周二在加利福尼亚州卡梅尔的家中去世，享年 96 岁。'],
+   ['Le public l’a découvert en cow-boy silencieux dans les westerns de Sergio Leone, puis en inspecteur Harry. Derrière la caméra, il a gagné quatre Oscars grâce à « Impitoyable » et à « Million Dollar Baby ».','观众先是在赛尔乔·莱昂内的西部片里认识了这个沉默的牛仔，后来又记住了他演的“警探哈里”。做导演时，他凭《不可饶恕》和《百万美元宝贝》拿下四座奥斯卡。'],
+   ['La France l’aimait aussi : « Gran Torino » a reçu le César du meilleur film étranger. Sur ses tournages, il ne criait pas « Action ! ». Il disait plutôt « Quand vous voulez ».','法国人也喜欢他：《老爷车》得过凯撒奖最佳外国影片。拍片时他不喊“开拍！”，而是说：“你们准备好了就开始。”'],
+  ],
+  vocab:[['un réalisateur, une réalisatrice','导演'],['un western','西部片'],['silencieux, silencieuse','沉默的'],['un tournage','（影视）拍摄'],['quand vous voulez','您准备好了就可以']],
+  sources:[{name:'AlloCiné',url:'https://www.allocine.fr/article/fichearticle_gen_carticle=18679421.html'},{name:'Planet.fr',url:'https://planet.fr/deces-de-clint-eastwood-dernier-geant-du-cinema-a-lage-de-96-ans.3001002.817024.html'},{name:'Yahoo Entertainment (en anglais)',url:'https://www.yahoo.com/entertainment/celebrity/deaths-obituaries/articles/clint-eastwood-dead-96-020013635.html'}]},
+ {id:'breve-2026-12-23-starship',kind:'breve',date:'2026-12-23',level:'B1',topic:'科技',
+  title:'Starship : deux étages, deux rattrapages',zh:'星舰：上下两级，全都接住了',
+  body:[
+   ['Une fusée qui revient se poser dans les bras d’une tour : SpaceX l’a fait deux fois en deux jours. Lundi 21 décembre, l’entreprise a lancé sa fusée géante Starship depuis le Texas. Moins de sept minutes plus tard, la tour rattrapait le premier étage.','火箭飞回来，落进发射塔的“怀抱”：SpaceX 两天里做到了两次。12 月 21 日周一，巨型火箭“星舰”从得克萨斯州起飞，不到七分钟，发射塔就接住了第一级。'],
+   ['Le deuxième étage, lui, a fait environ quatorze fois le tour de la Terre. Il est revenu mardi, vers 20 h 45, heure de Paris. C’est la première fois que les deux étages sont récupérés lors d’une même mission.','第二级则绕地球飞了大约十四圈，巴黎时间周二 20 点 45 分左右返回。在同一次任务里把两级都收回来，这还是第一次。'],
+   ['Pourquoi est-ce important ? Une fusée réutilisable n’a pas besoin d’être reconstruite à chaque vol. La Nasa compte sur Starship pour poser des astronautes sur la Lune en 2028.','这为什么重要？可以重复使用的火箭，不必每飞一次就重造一枚。美国航天局还指望星舰在 2028 年把宇航员送上月球。'],
+  ],
+  vocab:[['une fusée','火箭'],['un étage','（火箭的）级；楼层'],['rattraper','接住；追上'],['réutilisable','可重复使用的'],['compter sur','指望、依靠']],
+  sources:[{name:'Ouest-France',url:'https://www.ouest-france.fr/sciences/espace/spacex-a-recupere-le-deuxieme-etage-de-sa-megafusee-starship-reussissant-un-double-rattrapage-inedit-3f968018-fe3b-11f1-83ca-55352d6cd7ec'},{name:'Quartz',url:'https://fr.qz.com/spacex-catches-both-starship-stages-single-mission-122226'}]},
+ {id:'breve-2026-12-23-paimpol',kind:'breve',date:'2026-12-23',level:'A2',topic:'节日',
+  title:'À Paimpol, le Père Noël descend de l’église',zh:'在潘波勒，圣诞老人从教堂上下来',
+  body:[
+   ['Pas de cheminée cette fois. Ce mercredi, à 17 h 30, le Père Noël doit descendre en rappel l’église de Paimpol, une petite ville de Bretagne.','这次不走烟囱。本周三 17 点 30 分，圣诞老人将用绳索从潘波勒的教堂上降下来。潘波勒是布列塔尼的一座小城。'],
+   ['Il ne sera pas seul : deux lutins l’accompagnent, comme l’année dernière. Son souci, a-t-il confié à Ouest-France, c’est sa barbe : il ne faut pas qu’elle se coince !','他不是一个人：和去年一样，有两个小精灵陪着。他对《法国西部报》说出了自己的担心：胡子可千万别被卡住！'],
+  ],
+  vocab:[['descendre en rappel','用绳索速降'],['une cheminée','烟囱；壁炉'],['un lutin','（圣诞）小精灵'],['une barbe','胡子'],['se coincer','被卡住']],
+  sources:[{name:'Ouest-France',url:'https://www.ouest-france.fr/societe/fetes/noel/il-ne-faut-pas-que-ma-barbe-se-coince-on-a-rencontre-le-pere-noel-avant-sa-descente-dune-eglise-des-cotes-darmor-61def51c-faec-11f1-ac39-07ca3283b1bc'}]},
  {id:'breve-2026-12-22-soldes',kind:'breve',date:'2026-12-22',level:'A2-B1',topic:'消费',
   title:'Soldes d’hiver : une semaine de plus',zh:'冬季打折季：多送一周',
   body:[
