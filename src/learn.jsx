@@ -6,14 +6,13 @@ import {Mots} from './mots.jsx';
 import {useMots} from './mots-store.js';
 import {learnHome,learnHref} from './apprendre/data.js';
 import {LevelPicker} from './apprendre/shared.jsx';
-import {Exemples} from './apprendre/exemples.jsx';
-import {Sommaire} from './apprendre/sommaire.jsx';
-import {Timbres} from './apprendre/timbres.jsx';
+import {Colonnes} from './apprendre/colonnes.jsx';
+import {Rangees} from './apprendre/rangees.jsx';
 import './apprendre/apprendre.css';
 import {LEARNING_EVENT,learningKey} from './mots-sync.js';
 
-// 选定版本前，用 ?v=g / h / i 切换预览。
-const VERSIONS={g:Exemples,h:Sommaire,i:Timbres};
+// 选定版本前，用 ?v=j / k 切换预览。
+const VERSIONS={j:Colonnes,k:Rangees};
 const items=track=>track.groups.flatMap(group=>group.items);
 const matches=(item,filter,query)=>(!filter||item.level===filter)&&[item.fr,item.zh].some(text=>text.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()));
 
@@ -43,7 +42,7 @@ function Learning({scope,Hero,segments}){
  if(track)return <LearningTrack key={track.id} Hero={Hero} track={track} groupId={segments[2]} itemId={segments[3]}
   level={level} finished={finished} finish={finish}/>;
 
- const View=VERSIONS[new URLSearchParams(location.search).get('v')]||Exemples;
+ const View=VERSIONS[new URLSearchParams(location.search).get('v')]||Colonnes;
  return <>
   <Hero kicker="Apprendre · 系统学习" title="Pas à pas." subtitle="一点一点来，学到哪里都看得见。" aside={<LevelPicker level={level} setLevel={setLevel}/>}/>
   <main className="grid-bg"><View home={learnHome({mots,level,finished})}/></main>
