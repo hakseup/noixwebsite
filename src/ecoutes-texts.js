@@ -1,5 +1,5 @@
 // 听一听的文稿（编辑部原创，新的放最上面）。body 为 [法语, 中文]，每段对应音频里的一小节。
-// voices：按段落轮流使用的声音，siwis 为女声、pierre 为男声；对话用 ['siwis','pierre']。
+// voices：按段落轮流使用的声音，siwis 为女声、pierre 为男声（对应的模型见 scripts/ecoute-tts.py）；对话用 ['siwis','pierre']。
 // 改完文稿后运行 python3 scripts/ecoute-tts.py 生成音频。
 export const ECOUTES_TEXTS=[
  {id:'ecoute-31-ou-1er',date:'2026-12-21',level:'A2',topic:'节日',voices:['siwis','pierre'],

@@ -23,10 +23,4 @@ export function useWordbook(scope){
  return {words,has,add,remove};
 }
 
-export const canSpeak=()=>typeof window!=='undefined'&&'speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined';
-export function speak(text){
- if(!canSpeak()||!text)return;
- const u=new SpeechSynthesisUtterance(String(text).replace(/[«»"“”]/g,''));
- u.lang='fr-FR';u.rate=.9;
- window.speechSynthesis.cancel();window.speechSynthesis.speak(u);
-}
+export {canSpeak,sayWord as speak} from './speech.js';

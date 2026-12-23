@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync} from 'node:fs';
 import {ARTICLES} from '../src/articles.js';
+import {clips} from '../scripts/voix-textes.mjs';
 import {ART} from '../src/longread-art.js';
 
 const file=src=>new URL('../public'+src.split('?')[0],import.meta.url);
@@ -38,4 +39,8 @@ test('photos and audio exist and carry credits',()=>{
   for(const [key,p] of Object.entries(a.photos||{})){assert.ok(p.author&&p.license&&/^https:/.test(p.url),key);assert.ok(existsSync(file(p.src)),p.src);}
   if(a.kind==='ecoute'){assert.ok(existsSync(file(a.audio.src)),a.audio.src);assert.equal(a.audio.starts.length,paras(a).length,a.id+' : 文稿改了，重新运行 scripts/ecoute-tts.py');}
  }
+});
+test('every word and paragraph that can be read aloud has a recording',()=>{
+ const missing=clips().filter(c=>!c.bank&&!existsSync(file(c.path)));
+ assert.equal(missing.length,0,'运行 python3 scripts/ecoute-tts.py，缺少录音：'+missing.slice(0,5).map(c=>c.text).join(' | '));
 });

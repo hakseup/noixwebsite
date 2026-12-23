@@ -6,10 +6,8 @@ import {useWordbook,canSpeak as canSay,speak as say} from './wordbook.js';
 import {useAccount} from './account.jsx';
 import {ART} from './longread-art.js';
 import {EXTRA} from './longread-blocks.jsx';
+import {MARK,plain,isPara} from './article-texts.js';
 
-const MARK=/\[\[(.+?)\|(.+?)\]\]|\{\{\?(.+?)\}\}/g;
-export const plain=text=>String(text||'').replace(MARK,(m,t)=>t||'');
-export const isPara=b=>Array.isArray(b);
 
 // ---------- 文中可点的词 / 小知识圆点 ----------
 // 弹出卡片放在所在段落里，按被点的词算位置，保证不超出正文栏。
