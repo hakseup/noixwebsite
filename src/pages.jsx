@@ -24,7 +24,7 @@ const query=()=>new URLSearchParams(location.hash.split('?')[1]||'');
 export function About({Hero}){
  const sections=[
   {href:'#/lire',fr:'Actualités',zh:'法国新闻',text:'把法国的新闻和生活小事整理成中法对照的读物，长文、短讯和音频按难度标注，适合每天读一点。'},
-  {href:'#/apprendre',fr:'Apprendre',zh:'系统学习',text:'语法、主题词汇、动词变位和语音发音四条线，每个知识点都标了 A1 到 C2 的难度，可以记录学习进度。'},
+  {href:'#/apprendre',fr:'Apprendre',zh:'系统学习',text:'语法、单词、动词变位和语音发音四条线，每个知识点都标了 A1 到 C2 的难度，可以记录学习进度。'},
   {href:'#/exercer',fr:"S'exercer",zh:'题库练习',text:'DELF B2 和 DALF C1 真题题库，听力、阅读、写作、口语四项都有，做完可以看复盘解析和原文定位。'},
   {href:'#/professeurs',fr:'Professeurs',zh:'找老师',text:'正在招募法语老师，之后会在这里介绍每位老师的教学方向，帮你找到合适的辅导。'},
  ];
@@ -171,7 +171,7 @@ export function Favorites({Hero}){
      {speakable&&<button type="button" className="word-btn" aria-label={'朗读 '+w.fr} onClick={()=>speak(w.fr)}><Volume2 size={16}/></button>}
      <button type="button" className="word-btn" aria-label={'从生词本删除 '+w.fr} onClick={()=>book.remove(w.fr)}><Trash2 size={16}/></button>
     </li>)}</ul>:<p className="muted">还没有加入单词。在首页「今日推送 · 一词」点「加入生词本」，单词就会出现在这里。</p>}
-    <div className="row-actions"><a className="btn" href="#/">回首页看今日一词</a><a className="btn" href="#/apprendre/vocabulaire">按场景学主题词汇</a></div>
+    <div className="row-actions"><a className="btn" href="#/">回首页看今日一词</a>{book.words.length>0&&<a className="btn primary" href="#/apprendre/vocabulaire/carnet">练习生词本 <ArrowRight size={14}/></a>}<a className="btn" href="#/apprendre/vocabulaire">去背单词</a></div>
    </section>
   </div></main>
  </>;

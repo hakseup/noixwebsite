@@ -60,6 +60,8 @@ npm test               # 后端接口 + B2 + C1 测试
 
 新闻板块（长文、短讯、听一听）的写法和更新步骤见 `docs/contenu.md`。
 
-门户其他板块目前只做了版式。编辑 `src/site.js` 即可替换今日推送、新闻、课程、词汇单元、文章、听写和老师；把对应条目的 `sample: true` 去掉，「示例 / 版式占位」标记就会消失。题库练习板块里的数字来自真实题库，构建时自动统计（`src/bank-stats.json`）。
+「系统学习 · 单词」的词库在 `src/mots.js`，每个主题一本词书，按水平的词书自动汇总；加词后运行 `python3 scripts/ecoute-tts.py` 录音。练习规则在 `src/mots-core.js`。学习记录和自定义词书存在本机浏览器。
+
+门户其他板块目前只做了版式。编辑 `src/site.js` 即可替换今日推送、新闻、课程、文章、听写和老师；把对应条目的 `sample: true` 去掉，「示例 / 版式占位」标记就会消失。题库练习板块里的数字来自真实题库，构建时自动统计（`src/bank-stats.json`）。
 
 各题库自己的说明见 `apps/b2/README.md`、`apps/c1/README.md`。C1 原分支的离线压缩包与口语、听力 PDF 原样保存在 `apps/c1/downloads/`（不在网站上公开提供）。

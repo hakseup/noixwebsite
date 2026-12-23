@@ -1,3 +1,5 @@
+import {THEME_BOOKS} from './mots.js';
+
 export const LEVELS=['A1','A2','B1','B2','C1','C2'];
 
 export const LEVEL_GUIDE=[
@@ -11,9 +13,6 @@ export const LEVEL_GUIDE=[
 
 const chapters=(groups)=>groups.map(([id,fr,zh,items])=>({
  id,fr,zh,items:items.map(([key,fr,zh,level,detail,example])=>({id:key,fr,zh,level,detail,example})),
-}));
-const scenes=(groups)=>groups.map(([id,fr,zh,items])=>({
- id,fr,zh,items:items.map(([fr,pos,zh,level],index)=>({id:id+'-'+index,fr,pos,zh,level})),
 }));
 
 export const TRACKS=[
@@ -61,23 +60,7 @@ export const TRACKS=[
    ['argument','Articuler une argumentation','论证中的衔接','C1','选择连接语时先判断逻辑关系。en revanche 引出对照，par conséquent 引出结果。','Les loyers ont augmenté. Par conséquent, certains habitants ont déménagé.'],
   ]],
  ])},
- {id:'vocabulaire',fr:'Vocabulaire',zh:'主题词汇',tone:'blue',icon:'layers',title:'Les mots, par scène.',description:'按生活场景积累词汇，每个词都标注难度。',unit:'个词',groups:scenes([
-  ['quotidien','La vie quotidienne','日常生活',[
-   ['le petit-déjeuner','n.m.','早餐','A1'],['faire les courses','loc.','买日常用品','A1'],['une ordonnance','n.f.','处方','A2'],['le loyer','n.m.','房租','A2'],['prendre rendez-vous','loc.','预约','A2'],
-  ]],
-  ['ville','La ville et les transports','城市与出行',[
-   ['le métro','n.m.','地铁','A1'],['un billet','n.m.','车票','A1'],['la correspondance','n.f.','换乘','A2'],['un embouteillage','n.m.','堵车','B1'],['les heures de pointe','loc.','交通高峰时段','B1'],['la piste cyclable','n.f.','自行车道','B1'],['le covoiturage','n.m.','拼车','B1'],['la voirie','n.f.','市政道路及设施','B2'],['l’étalement urbain','n.m.','城市蔓延','C1'],
-  ]],
-  ['travail','Le travail','工作与职场',[
-   ['un collègue','n.m.','同事','A1'],['un entretien','n.m.','面试','A2'],['le télétravail','n.m.','远程办公','B1'],['une reconversion','n.f.','职业转型','B2'],['la pénibilité','n.f.','工作条件的艰苦程度','C1'],
-  ]],
-  ['education','L’éducation','教育',[
-   ['un cours','n.m.','一节课','A1'],['un diplôme','n.m.','文凭','A2'],['une bourse','n.f.','奖学金','B1'],['le décrochage scolaire','n.m.','辍学','B2'],
-  ]],
-  ['environnement','L’environnement','环境',[
-   ['trier les déchets','loc.','垃圾分类','A2'],['les énergies renouvelables','loc.','可再生能源','B1'],['l’empreinte carbone','n.f.','碳足迹','B2'],['la sobriété énergétique','n.f.','节制能源使用','C1'],
-  ]],
- ])},
+ {id:'vocabulaire',fr:'Vocabulaire',zh:'单词',tone:'blue',icon:'layers',title:'Les mots.',description:'按主题、水平或自己的词书背单词，有智能、听写等练习模式。',unit:'个词',groups:THEME_BOOKS},
  {id:'conjugaison',fr:'Conjugaison',zh:'动词变位',tone:'purple',icon:'repeat',title:'Les verbes en pratique.',description:'按动词类型练习常用变位。',unit:'个练习',groups:chapters([
   ['essentiels','Verbes essentiels','基础动词',[
    ['etre','Être et avoir','être 和 avoir 的现在时','A1','être：je suis, tu es, il est, nous sommes, vous êtes, ils sont。avoir：j’ai, tu as, il a, nous avons, vous avez, ils ont。','Nous sommes prêts et nous avons le temps.'],

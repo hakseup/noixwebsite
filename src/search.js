@@ -63,7 +63,7 @@ export function buildIndex(){
  const topics=[];
  for(const t of TRACKS)for(const g of t.groups)for(const i of g.items){
   const href=`#/apprendre/${t.id}/${g.id}/${i.id}`;
-  if(t.id==='vocabulaire')add(i.fr,i.zh,{pos:i.pos,level:i.level,from:'主题词汇 · '+g.zh,href});
+  if(t.id==='vocabulaire')add(i.fr,i.zh,{pos:i.pos,level:i.level,from:'单词 · '+g.zh,href});
   else topics.push({href,track:t.zh,level:i.level,passages:[passage(i.fr,i.zh),passage(i.detail,''),passage(i.example,'')],fr:i.fr,zh:i.zh,detail:i.detail,example:i.example});
  }
  const articles=ARTICLES.map(a=>{

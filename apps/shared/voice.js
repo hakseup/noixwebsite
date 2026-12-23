@@ -30,8 +30,8 @@ export function stopVoice(){
  if(player){player.onended=player.onerror=null;player.pause();}
  if(hasSynth())window.speechSynthesis.cancel();
 }
-// 依次播放一组文本。onItem(i) 开始读第 i 条；onDone(ok) 全部读完，ok 为 false 表示有内容没能发声。
-export function playVoice(texts,{onItem,onDone}={}){
+// 依次播放一组文本。onItem(i) 开始读第 i 条；onDone(ok) 全部读完，ok 为 false 表示有内容没能发声。rate 是语速，1 为原速。
+export function playVoice(texts,{onItem,onDone,rate=1}={}){
  stopVoice();
  const mine=turn,list=[].concat(texts);let ok=true;
  const next=i=>{
@@ -45,13 +45,14 @@ export function playVoice(texts,{onItem,onDone}={}){
    if(!hasSynth()){ok=false;next(i+1);return;}
    const voices=window.speechSynthesis.getVoices(),voice=pickVoice(voices);
    if(voices.length&&!voice){ok=false;next(i+1);return;}
-   const u=new SpeechSynthesisUtterance(text);u.lang='fr-FR';u.rate=.9;if(voice)u.voice=voice;
+   const u=new SpeechSynthesisUtterance(text);u.lang='fr-FR';u.rate=.9*rate;if(voice)u.voice=voice;
    u.onend=()=>next(i+1);u.onerror=()=>{if(turn===mine){ok=false;next(i+1);}};
    window.speechSynthesis.speak(u);
   };
   if(typeof Audio==='undefined'){fallback();return;}
   player||=new Audio();
   player.onended=()=>next(i+1);player.onerror=fallback;
+  player.defaultPlaybackRate=player.playbackRate=rate; // 换音频时浏览器会恢复成 defaultPlaybackRate
   player.src=clipPath(text);
   // 浏览器拦截自动播放（NotAllowedError）时朗读同样会被拦，直接结束。
   player.play()?.catch(e=>{if(e?.name==='NotAllowedError'){if(turn===mine){turn++;onDone?.(false);}}else if(e?.name!=='AbortError')fallback();});
