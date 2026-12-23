@@ -14,7 +14,7 @@ function call({method='GET',route,query='',body,cookie='noix-access=tok'}){
   handler({method,url:'/api/handler?route='+route+query,headers,body:body?JSON.stringify(body):undefined},res);
  });
 }
-let row=null,entitled=false;const calls=[];
+let motsReady=false,row=null,entitled=false;const calls=[];
 const c1Catalogue=JSON.parse(readFileSync(new URL('../cloud/c1-pdf-downloads.json',import.meta.url)));
 const c1Pdf=c1Catalogue.resources[0];
 globalThis.fetch=async(url,opts={})=>{
@@ -28,8 +28,8 @@ globalThis.fetch=async(url,opts={})=>{
   assert.equal(JSON.parse(opts.body).expiresIn,120);
   return json({signedURL:'/object/sign/noix-private/c1-pdfs/'+c1Pdf.asset+'?token=short-lived'});
  }
- if(u.pathname==='/rest/v1/noix_bank_progress'){assert.match(u.search,/bank=eq\.c1/);return json(row?[row]:[]);}
- if(u.pathname==='/rest/v1/rpc/noix_save_bank_progress'){const b=JSON.parse(opts.body);if(b.expected_revision!==(row?.revision||0))return json({code:'40001',message:'Progress conflict'},400);row={revision:(row?.revision||0)+1,state:b.new_state,updated_at:'2026-11-27T00:00:00Z'};return json({revision:row.revision,updated_at:row.updated_at});}
+ if(u.pathname==='/rest/v1/noix_bank_progress'){assert.match(u.search,/bank=eq\.(c1|mots)&/);return json(row&&u.search.includes('eq.c1')?[row]:[]);}
+ if(u.pathname==='/rest/v1/rpc/noix_save_bank_progress'){const b=JSON.parse(opts.body);if(b.bank_id==='mots'&&!motsReady)return json({code:'P0001',message:'Unknown bank'},400);if(b.bank_id==='mots')return json({revision:1,updated_at:'2026-12-23T00:00:00Z'});if(b.expected_revision!==(row?.revision||0))return json({code:'40001',message:'Progress conflict'},400);row={revision:(row?.revision||0)+1,state:b.new_state,updated_at:'2026-11-27T00:00:00Z'};return json({revision:row.revision,updated_at:row.updated_at});}
  return json({message:'unexpected '+u.pathname},500);
 };
 
@@ -40,6 +40,12 @@ test('C1 study records: empty read, save, conflict returns current copy',async()
  assert.equal(r.status,200);assert.equal(r.data.version,1);
  r=await call({method:'PUT',route:'study',query:'&bank=c1',body:{state:{version:1,answers:{x:1}},expectedVersion:0}});
  assert.equal(r.status,409);assert.equal(r.data.current.version,1);
+});
+test('word records have their own row, and say so until the database is upgraded',async()=>{
+ const put=()=>call({method:'PUT',route:'study',query:'&bank=mots',body:{state:{v:1},expectedVersion:0}});
+ assert.equal((await call({route:'study',query:'&bank=mots'})).data.version,0);
+ assert.equal((await put()).status,501);
+ motsReady=true;assert.equal((await put()).data.version,1);
 });
 test('study requires a login and rejects unknown banks; B2 progress table is untouched',async()=>{
  assert.equal((await call({route:'study',query:'&bank=c1',cookie:''})).status,401);

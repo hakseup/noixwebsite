@@ -3,6 +3,7 @@ import React,{useCallback,useEffect,useLayoutEffect,useMemo,useRef,useState} fro
 import {ArrowLeft,ArrowRight,Bookmark,BookmarkCheck,Check,Eye,Pause,Play,Settings2,SkipBack,SkipForward,Volume2,X} from 'lucide-react';
 import {playVoice,stopVoice} from '../apps/shared/voice.js';
 import {KEY_SOUNDS,chime,keySound} from './clavier.js';
+import {Ipa,Phrase,phraseOf,withNote} from './mots-note.jsx';
 import {MODES,SITE_BOOKS,advance,check,choices,diff,groupsOf,isWriting,shuffle,startQueue,target,wordKey} from './mots-core.js';
 
 const bookPage=book=>'#/apprendre/vocabulaire/'+book.id;
@@ -54,25 +55,29 @@ export function SettingsDialog({mots,close}){
      {toggle('done','练习完成音效')}
      <Row zh="音效音量"><input type="range" aria-label="音效音量" min="0" max="1" step=".1" value={s.volume} onChange={e=>{const volume=Number(e.target.value);set({volume});keySound(s.keys==='off'?'meca':s.keys,volume);}}/></Row>
      {toggle('readAfter','默写正确后自动读一遍')}
+     {toggle('phraseRead','读完单词接着读例句','用于答完以后和随身听')}
     </>}
     {tab==='view'&&<>
+     {toggle('ipa','显示音标','听写和默写时，写完才显示')}
+     {toggle('phrase','显示例句','听写和默写时，例句里的这个词先挖空')}
      {toggle('show','显示正确单词','看着单词跟打，适合第一次学；这样练不计入掌握')}
      {toggle('meaning','听写时显示中文释义')}
     </>}
-    {tab==='keys'&&<ul className="mots-keys">{[['提交 / 下一个','Enter'],['再读一遍','Tab'],['重听上一个词','↑'],['显示答案','↓'],['标为已掌握','Ctrl + →'],['选择释义','1 – 4'],['不知道','5'],['随身听：上一个 / 下一个','↑ / ↓'],['随身听：暂停 / 继续','空格']].map(([zh,k])=><li key={zh}><span>{zh}</span><kbd>{k}</kbd></li>)}</ul>}
+    {tab==='keys'&&<ul className="mots-keys">{[['提交 / 下一个','Enter'],['再读一遍','Tab'],['重听上一个词','↑'],['显示答案','↓'],['标为已掌握','Ctrl + →'],['显示 / 隐藏例句','Ctrl + I'],['显示 / 隐藏音标','Ctrl + Y'],['朗读例句','Ctrl + E'],['选择释义','1 – 4'],['不知道','5'],['随身听：上一个 / 下一个','↑ / ↓'],['随身听：暂停 / 继续','空格']].map(([zh,k])=><li key={zh}><span>{zh}</span><kbd>{k}</kbd></li>)}</ul>}
    </div>
   </div>
  </div>;
 }
 
 /* ---------- 发音 ---------- */
-// say(单词,{遍数,读完后做什么})；换词或离开页面时自动停下。
+// say(单词,{遍数,接着读的例句,读完后做什么})；换词或离开页面时自动停下。
 function useVoice(rate){
  const timer=useRef(0);
  const stop=useCallback(()=>{clearTimeout(timer.current);stopVoice();},[]);
- const say=useCallback((fr,{times=1,then}={})=>{
+ const say=useCallback((fr,{times=1,after,then}={})=>{
   stop();
-  const once=left=>playVoice([fr],{rate,onDone:()=>{if(left>1)timer.current=setTimeout(()=>once(left-1),500);else then?.();}});
+  const end=()=>{if(after)timer.current=setTimeout(()=>playVoice([after],{rate,onDone:()=>then?.()}),350);else then?.();};
+  const once=left=>playVoice([fr],{rate,onDone:()=>{if(left>1)timer.current=setTimeout(()=>once(left-1),500);else end();}});
   once(times);
  },[rate,stop]);
  useEffect(()=>stop,[stop]);
@@ -157,10 +162,11 @@ function Session({mots,notebook,book,unit,words,before,paused,restart,again,next
   setResult({ok,why,typed:answer});setPhase(ok?'right':'wrong');setTyped(ok?answer:'');
   if(!ok&&!head.missed)mots.record(word,false,answer);
   if(s.fx)chime(ok?'right':'wrong',s.volume);
-  const read=ok?step==='memoire'&&s.readAfter:true;
-  if(read)say(word.fr);
-  if(ok)wait.current=setTimeout(()=>live.current.next(true),read?1300:700);
-  else if(s.flow&&step==='dictee')wait.current=setTimeout(()=>live.current.next(false),2500);
+  const read=ok?step==='memoire'&&s.readAfter:true,phrase=s.phraseRead?phraseOf(word):'';
+  const go=ok||s.flow&&step==='dictee',leave=ms=>{clearTimeout(wait.current);wait.current=setTimeout(()=>live.current.next(ok),ms);};
+  // 要读例句时等例句读完再换词。
+  if(phrase)say(read?word.fr:phrase,{after:read?phrase:'',then:()=>{if(go)leave(500);}});
+  else{if(read)say(word.fr);if(go)leave(ok?read?1300:700:2500);}
  };
  const submit=(value=typed)=>{
   if(phase==='right'){next(true);return;}
@@ -174,6 +180,7 @@ function Session({mots,notebook,book,unit,words,before,paused,restart,again,next
  };
  const choose=zh=>{if(phase!=='ask')return;document.activeElement?.blur?.();resolve(zh===word.zh,zh?'choice':'shown',zh||'');};
  const reveal=()=>{if(phase==='ask')resolve(false,'shown');};
+ const playPhrase=()=>{const p=phraseOf(word);if(!p||(step==='memoire'&&phase==='ask'))return;if(phase==='right')clearTimeout(wait.current);say(p,{then:()=>{if(live.current.phase==='right')wait.current=setTimeout(()=>live.current.next(true),500);}});};
  const know=()=>{
   if(!word)return;
   if(!mots.isMastered(word.fr))mots.toggle(word);
@@ -185,7 +192,9 @@ function Session({mots,notebook,book,unit,words,before,paused,restart,again,next
   const field=e.target===input.current,free=field||e.target===document.body;
   if(!free)return;
   const act={Enter:()=>submit(),ArrowUp:()=>prev&&say(prev.fr),ArrowDown:reveal}[e.key];
-  if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();listen();}
+  const more=e.ctrlKey&&!e.metaKey&&!e.altKey&&{i:()=>mots.set({phrase:!s.phrase}),y:()=>mots.set({ipa:!s.ipa}),e:playPhrase}[e.key.toLowerCase()];
+  if(more){e.preventDefault();if(!e.repeat)more();}
+  else if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();listen();}
   else if(e.key==='ArrowRight'&&e.ctrlKey){e.preventDefault();know();}
   else if(act&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();if(!e.repeat)act();}
   else if(!writing&&phase==='ask'&&/^[1-5]$/.test(e.key)&&!e.ctrlKey&&!e.metaKey){const n=Number(e.key);if(n===5)choose('');else if(options[n-1])choose(options[n-1]);}
@@ -206,25 +215,29 @@ function Session({mots,notebook,book,unit,words,before,paused,restart,again,next
  if(!word)return <Summary done={done} mots={mots} book={book} restart={restart} again={again} nextUnit={nextUnit} say={say}/>;
  const total=done.length+queue.length,answered=phase!=='ask',seeWord=answered||step==='choix'||(writing&&s.show),seeZh=answered||step==='memoire'||(step==='dictee'&&s.meaning);
  const wrongWriting=phase==='wrong'&&writing;
+ // 听音选义在作答前不能露出单词；例句的中文等答完再给，默写时本来就看着中文。
+ const phrase=s.phrase&&phraseOf(word)&&<div className="mots-phrase-slot">{(answered||step!=='ecoute')&&<Phrase word={word} hide={!answered&&writing&&!s.show} zh={answered||step==='memoire'||step==='dictee'&&s.meaning} play={answered||step!=='memoire'?playPhrase:null}/>}</div>;
  return <div className={'mots-run '+phase}>
   <div className="mots-top">
-   <div className="mots-prev">{prev&&<><button type="button" className="learn-status" aria-label={'重听上一个词 '+prev.fr} onClick={()=>say(prev.fr)}><Volume2 size={15}/></button><span><b className="serif" lang="fr">{prev.fr}</b><small className="muted">{prev.pos} {prev.zh}</small></span></>}</div>
+   <div className="mots-prev">{prev&&<><button type="button" className="learn-status" aria-label={'重听上一个词 '+prev.fr} onClick={()=>say(prev.fr)}><Volume2 size={15}/></button><span><b className="serif" lang="fr">{prev.fr}</b><small className="muted"><Ipa word={prev} on={s.ipa}/> {prev.pos} {prev.zh}</small></span></>}</div>
    {s.mode==='smart'&&<span className="pill">{modeOf(step).zh}</span>}
   </div>
   <h2 className="mots-ask" role="status">{phase==='right'?'正确':phase==='wrong'?WHY[result.why]:writing&&typed?'按 Enter 提交':modeOf(step).ask}</h2>
   <p className="mots-word serif" lang="fr">{!seeWord||(phase==='right'&&writing&&typed===word.fr)?'':wrongWriting&&result.typed?diff(result.typed,word.fr).map(([c,ok],i)=>ok?c:<mark key={i}>{c}</mark>):answered||step==='choix'?word.fr:target(word.fr)}</p>
+  {s.ipa&&<p className="mots-sound">{answered||step==='choix'||writing&&s.show?<Ipa word={word}/>:null}</p>}
   {writing?<>
    <input ref={input} className="mots-input serif" lang="fr" aria-label={phase==='wrong'&&s.retype?'照着正确答案再写一遍':'写出这个单词'} value={typed} readOnly={phase==='right'} onChange={e=>change(e.target.value,e.nativeEvent.isComposing)}
     placeholder={phase==='wrong'?s.retype&&!s.flow?'照着再写一遍':'按 Enter 继续':''} autoComplete="off" autoCorrect="off" autoCapitalize="none" spellCheck={false} enterKeyHint="go"/>
    {wrongWriting&&result.typed&&<p className="mots-typed muted small">你写的是 <s lang="fr">{result.typed}</s></p>}
    <p className="mots-zh">{seeZh?<><small className="muted">{word.pos}</small> {word.zh||'没有释义'}</>:''}</p>
+   {phrase}
    <div className="mots-accents" role="group" aria-label="特殊字母">{ACCENTS.map(c=><button key={c} type="button" tabIndex={-1} onMouseDown={e=>e.preventDefault()} onClick={()=>accent(c)}>{c}</button>)}</div>
-  </>:<div className="mots-options">{options.map((zh,i)=><button key={zh} type="button" disabled={answered} className={answered&&zh===word.zh?'good':answered&&zh===result.typed?'bad':''} onClick={()=>choose(zh)}><span>{zh}</span><kbd>{i+1}</kbd></button>)}<button type="button" className="unknown" disabled={answered} onClick={()=>choose('')}><span>不知道</span><kbd>5</kbd></button></div>}
+  </>:<>{phrase}<div className="mots-options">{options.map((zh,i)=><button key={zh} type="button" disabled={answered} className={answered&&zh===word.zh?'good':answered&&zh===result.typed?'bad':''} onClick={()=>choose(zh)}><span>{zh}</span><kbd>{i+1}</kbd></button>)}<button type="button" className="unknown" disabled={answered} onClick={()=>choose('')}><span>不知道</span><kbd>5</kbd></button></div></>}
   <div className="mots-actions">
    <button type="button" className="icon" onClick={listen} aria-label="再读一遍" title="再读一遍（Tab）"><Volume2 size={24}/></button>
    {!answered&&<button type="button" className="icon" onClick={reveal} aria-label="显示答案" title="显示答案（↓）"><Eye size={24}/></button>}
    <button type="button" className="btn" onClick={know} title="Ctrl + →"><Check size={15}/> 已掌握</button>
-   <button type="button" className="btn" disabled={notebook.has(word.fr)} onClick={()=>notebook.add(word)}>{notebook.has(word.fr)?<BookmarkCheck size={15}/>:<Bookmark size={15}/>} {notebook.has(word.fr)?'已在生词本':'生词本'}</button>
+   <button type="button" className="btn" disabled={notebook.has(word.fr)} onClick={()=>notebook.add(withNote(word))}>{notebook.has(word.fr)?<BookmarkCheck size={15}/>:<Bookmark size={15}/>} {notebook.has(word.fr)?'已在生词本':'生词本'}</button>
    {(answered||writing)&&<button type="button" className="btn primary" onClick={()=>phase==='wrong'?next(false):submit()}>{phase==='ask'?'提交':phase==='wrong'&&s.retype&&writing?'跳过':'下一个'} <ArrowRight size={14}/></button>}
   </div>
   <div className="mots-progress"><progress max={total} value={done.length} aria-label="本组进度"/><span>{done.length}/{total}</span></div>
@@ -242,7 +255,7 @@ function Summary({done,mots,book,restart,again,nextUnit,say}){
    {nextUnit&&<a className={'btn'+(wrong.length?'':' primary')} href={nextUnit}>下一组 <ArrowRight size={14}/></a>}
    <button type="button" className="btn" onClick={again}>这一组再练一遍</button><a className="btn" href={bookPage(book)}>回到词书</a>
   </div>
-  {wrong.length>0&&<ul className="mots-wrong">{wrong.map(({word:w,typed})=><li key={w.fr}><button type="button" className="learn-status" aria-label={'朗读 '+w.fr} onClick={()=>say(w.fr)}><Volume2 size={16}/></button><span><b className="serif" lang="fr">{w.fr}</b>{typed&&<s className="mots-err">{typed}</s>}<small className="muted">{w.pos} {w.zh}</small></span></li>)}</ul>}
+  {wrong.length>0&&<ul className="mots-wrong">{wrong.map(({word:w,typed})=><li key={w.fr}><button type="button" className="learn-status" aria-label={'朗读 '+w.fr} onClick={()=>say(w.fr)}><Volume2 size={16}/></button><span><b className="serif" lang="fr">{w.fr}</b>{typed&&<s className="mots-err">{typed}</s>}<small className="muted"><Ipa word={w} on={mots.settings.ipa}/> {w.pos} {w.zh}</small></span></li>)}</ul>}
   {!mots.saved&&<p className="small" role="alert">这个浏览器没有允许保存数据，本次的学习记录关掉页面后会丢失。</p>}
  </div>;
 }
@@ -253,11 +266,14 @@ function Listen({mots,notebook,words,paused}){
  const word=words[at],go=d=>{setAt(i=>(i+d+words.length)%words.length);setPlaying(true);};
  useEffect(()=>{
   setShown(false);if(!playing||paused)return;
-  say(word.fr,{times:s.times,then:()=>{setShown(true);timer.current=setTimeout(()=>setAt(i=>(i+1)%words.length),s.gap*1000);}});
+  say(word.fr,{times:s.times,after:s.phraseRead?phraseOf(word):'',then:()=>{setShown(true);timer.current=setTimeout(()=>setAt(i=>(i+1)%words.length),s.gap*1000);}});
   return()=>{clearTimeout(timer.current);stop();};
- },[at,playing,paused,s.times,s.gap,s.rate]);
+ },[at,playing,paused,s.times,s.gap,s.rate,s.phraseRead]);
  live.current=e=>{
-  if(paused||e.target.closest?.('input,select,button,a'))return;
+  if(paused)return;
+  const more=e.ctrlKey&&!e.metaKey&&!e.altKey&&{i:()=>mots.set({phrase:!s.phrase}),y:()=>mots.set({ipa:!s.ipa})}[e.key.toLowerCase()];
+  if(more){e.preventDefault();if(!e.repeat)more();return;}
+  if(e.target.closest?.('input,select,button,a'))return;
   const act={ArrowUp:()=>go(-1),ArrowDown:()=>go(1),' ':()=>setPlaying(p=>!p)}[e.key];
   if(act){e.preventDefault();act();}
  };
@@ -266,12 +282,14 @@ function Listen({mots,notebook,words,paused}){
  return <div className="mots-run">
   <h2 className="mots-ask">{playing?'正在播放':'已暂停'}</h2>
   <p className="mots-word serif" lang="fr">{see?word.fr:'· · ·'}</p>
+  {s.ipa&&<p className="mots-sound">{see&&<Ipa word={word}/>}</p>}
   <p className="mots-zh">{see||s.meaning?<><small className="muted">{word.pos}</small> {word.zh}</>:''}</p>
+  {s.phrase&&<div className="mots-phrase-slot">{see&&<Phrase word={word}/>}</div>}
   <div className="mots-actions">
    <button type="button" className="icon" aria-label="上一个" onClick={()=>go(-1)}><SkipBack size={24}/></button>
    <button type="button" className="icon big" aria-label={playing?'暂停':'继续播放'} onClick={()=>setPlaying(p=>!p)}>{playing?<Pause size={28}/>:<Play size={28}/>}</button>
    <button type="button" className="icon" aria-label="下一个" onClick={()=>go(1)}><SkipForward size={24}/></button>
-   <button type="button" className="icon" disabled={saved} aria-label={saved?'已在生词本':'加入生词本'} onClick={()=>notebook.add(word)}>{saved?<BookmarkCheck size={24}/>:<Bookmark size={24}/>}</button>
+   <button type="button" className="icon" disabled={saved} aria-label={saved?'已在生词本':'加入生词本'} onClick={()=>notebook.add(withNote(word))}>{saved?<BookmarkCheck size={24}/>:<Bookmark size={24}/>}</button>
   </div>
   <div className="mots-progress"><progress max={words.length} value={at+1} aria-label="播放进度"/><span>{at+1}/{words.length}</span></div>
  </div>;

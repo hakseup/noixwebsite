@@ -156,7 +156,7 @@ export function Favorites({Hero}){
  const {user}=useAccount(),book=useWordbook(user?.id),saved=useSaved();
  const articles=saved.map(articleById).filter(Boolean),speakable=canSpeak();
  return <>
-  <Hero kicker="Mes favoris · 我的收藏" title="Mes favoris." subtitle="收藏的文章和加入生词本的单词都在这里。" aside={<p>{articles.length} 篇文章 · {book.words.length} 个单词 · 保存在这台设备的浏览器里</p>}/>
+  <Hero kicker="Mes favoris · 我的收藏" title="Mes favoris." subtitle="收藏的文章和加入生词本的单词都在这里。" aside={<p>{articles.length} 篇文章 · {book.words.length} 个单词 · {user?'单词会同步到账号，文章保存在这台设备':'保存在这台设备的浏览器里'}</p>}/>
   <main className="grid-bg"><div className="wrap favorites">
    <section className="card" id="articles">
     <div className="section-head"><div><p className="hand kicker blue">Articles · <span>收藏的文章</span></p><h2>文章</h2></div><small className="muted">{articles.length} 篇</small></div>

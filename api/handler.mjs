@@ -8,7 +8,8 @@ const build=JSON.parse(readFileSync(new URL('../cloud/build.json',import.meta.ur
 const contentRevisions=JSON.parse(readFileSync(new URL('../cloud/content-revisions.json',import.meta.url)));
 const c1Pdfs=JSON.parse(readFileSync(new URL('../cloud/c1-pdf-downloads.json',import.meta.url)));
 const c1PdfNames=new Map([...c1Pdfs.resources,...c1Pdfs.sections.flatMap(section=>section.files)].map(file=>[file.asset,file.filename]));
-const BANKS=['c1'];
+// mots 是门户「单词」的学习记录、自定义词书和生词本，和题库用同一张表，各存各的。
+const BANKS=['c1','mots'];
 const defaultRelease={version:'1.0.0',notes:'邮箱账号、兑换码与云端学习记录。',build:build.id};
 // Supabase 对已注册的邮箱同样返回成功：已验证的不发邮件，未验证的会重发，但都保留第一次设置的密码。
 const REGISTERED='请前往邮箱点击验证链接，然后回来登录，几分钟没收到请查看垃圾邮件箱。如果此邮箱以前注册过，密码仍是第一次设置的那个，忘了可以点「忘记密码」重设。';
@@ -71,7 +72,9 @@ export default async function handler(req,res){
    if(method==='GET')return send(await current());
    if(!Number.isSafeInteger(body.expectedVersion)||body.expectedVersion<0||!body.state||typeof body.state!=='object'||Array.isArray(body.state))fail('学习记录格式无效。');
    try{const saved=await rpc('noix_save_bank_progress',{bank_id:bank,expected_revision:body.expectedVersion,new_state:body.state},token);return send({version:Number(saved.revision),updatedAt:Date.parse(saved.updated_at)});}
-   catch(error){if(error.status!==409)throw error;return send({error:'其他设备也修改了学习记录。',current:await current()},409);}
+   catch(error){
+    if(bank==='mots'&&error.status===400)fail('云端同步还没有开通：请管理员执行 supabase/multi-bank-progress.sql。',501);
+    if(error.status!==409)throw error;return send({error:'其他设备也修改了学习记录。',current:await current()},409);}
   }
   const access=await rpc('noix_session',{},token);if(!access.entitled)fail('请输入有效兑换码开通题库。',403);
   if(path==='content-revisions'&&method==='GET'){
