@@ -1,5 +1,7 @@
 // 背单词的规则（不含界面，tests/mots.test.js 直接测这里）：词书、判分、出题顺序、记忆进度、自定义词书的导入。
 import {THEME_BOOKS} from './mots.js';
+import {NOTE_BY_THEME,phraseText} from './mots-exemples.js';
+import {ALL_WORDS} from './daily.js';
 import {fold} from './lexique.js';
 
 /* ---------- 词书 ---------- */
@@ -10,6 +12,30 @@ export const SITE_BOOKS=[...themeBooks,...levelBooks];
 export const wordKey=fr=>String(fr||'').normalize('NFC').replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim().toLowerCase();
 // 真正要写的部分：去掉括号里的说明，「阳性, 阴性」只写前一个。
 export const target=fr=>String(fr||'').replace(/\s*[（(].*?[)）]/g,'').split(/\s*[,，]\s*|\s+\/\s+/)[0].trim()||String(fr||'').trim();
+
+/* ---------- 音标和例句 ---------- */
+const plainIpa=s=>String(s||'').replace(/[[\]/]/g,'').trim();
+const unquote=s=>String(s||'').replace(/^«\s*|\s*»$/g,'').trim();
+const letter=c=>!!c&&/[\p{L}\p{N}]/u.test(c);
+// 在例句里找这个词，拆成 [前, 词, 后]；没有原样出现（比如变位了）就只有一段。
+export function markPhrase(text,fr){
+ const plain=s=>s.normalize('NFC').replace(/[’‘]/g,"'").toLowerCase(),t=text.normalize('NFC'),low=plain(t);
+ for(const w of [plain(target(fr)),plain(target(fr)).replace(/^(?:(?:le|la|les|un|une|des) |l')(?=.)/,'')])
+  for(let i=low.indexOf(w);w&&i>=0;i=low.indexOf(w,i+1))if(!letter(t[i-1])&&!letter(t[i+w.length]))return [t.slice(0,i),t.slice(i,i+w.length),t.slice(i+w.length)];
+ return [t];
+}
+const NOTES=new Map(),BARE=new Map();
+const addNote=(fr,note)=>{const k=wordKey(fr),b=k.replace(/^(?:(?:le|la|les|un|une) |l')(?=.)/,'');if(!NOTES.has(k))NOTES.set(k,note);if(!BARE.has(b))BARE.set(b,note);};
+for(const b of THEME_BOOKS)b.items.forEach((w,i)=>{const n=NOTE_BY_THEME[b.id]?.[i];if(n)addNote(w.fr,n);});
+for(const w of ALL_WORDS)addNote(w.fr,{ipa:plainIpa(w.ipa),parts:markPhrase(w.example,w.fr),zh:w.exampleZh});
+// 站内词用写好的音标和例句；生词本和自定义词书里的词，写法一样（可以不带冠词）就共用，否则用它自己带的例句。
+export function noteOf(word){
+ const key=wordKey(word.fr),site=NOTES.get(key)||BARE.get(key);
+ if(site)return site;
+ const own=unquote(word.example);
+ return {ipa:plainIpa(word.ipa),parts:own?markPhrase(own,word.fr):null,zh:word.exampleZh||''};
+}
+export {phraseText};
 
 /* ---------- 判分 ---------- */
 const ARTICLE=/^(?:(?:le|la|les|un|une|des) |l')(?=.)/;
@@ -43,6 +69,12 @@ export function grade(record,ok,word,typed='',now=Date.now()){
  const r={s:0,ok:0,ko:0,bad:0,...record};
  const s=ok?Math.min(5,r.s+1):Math.max(0,r.s-2);
  return {...r,s,ok:r.ok+(ok?1:0),ko:r.ko+(ok?0:1),bad:ok?Math.max(0,r.bad-1):2,at:now,due:ok?now+GAPS[s]*DAY:now,err:ok?r.err:typed||r.err,w:{fr:word.fr,zh:word.zh||'',pos:word.pos||''}};
+}
+// 旧版「主题词汇」里标过「已掌握」的词带过来；learning 是那时的学习进度。
+export function legacyWords(learning){
+ const done=learning?.done||{},words={};
+ for(const b of THEME_BOOKS)for(const w of b.items)if(done['vocabulaire/'+w.id])words[wordKey(w.fr)]={s:MASTERED,ok:0,ko:0,bad:0,w:{fr:w.fr,zh:w.zh,pos:w.pos}};
+ return words;
 }
 export const mastered=r=>(r?.s||0)>=MASTERED;
 export const isDue=(r,now=Date.now())=>!!r?.at&&r.due<=now;

@@ -18,6 +18,7 @@ import {ARTICLES,articleById,frShortDate} from './articles.js';
 import {ArticlePage} from './article.jsx';
 import {articleTexts} from './article-texts.js';
 import {useSaved} from './saved.js';
+import {startSync} from './mots-sync.js';
 import {ART} from './longread-art.js';
 import {speak as readAloud,stopSpeaking,useSpeaking} from './speech.js';
 import './portal.css';
@@ -395,7 +396,8 @@ function Footer({route}){
 
 function App(){
  const segments=useRoute().split('?')[0].split('/');
- const [route]=segments;
+ const [route]=segments,{user,ready}=useAccount();
+ useEffect(()=>{if(ready)startSync(user?.id);},[ready,user?.id]);
  const Page={'':Home,exercer:Exercises,apprendre:Learn,lire:Read,professeurs:Teachers,recherche:SearchPage,admin:Admin,reglages:Settings,'a-propos':About,contribuer:Contribute,sources:Sources,contact:Contact,favoris:Favorites,carnet:Favorites}[route]||Home;
  useEffect(()=>{const n=NAV.find(n=>n.id===route);document.title=route==='admin'?'管理后台 · Maison Noix':route==='reglages'?'外观设置 · Maison Noix':PAGE_TITLES[route]?`${PAGE_TITLES[route]} · Maison Noix`:n&&n.id?`${n.zh} · Maison Noix`:'Maison Noix · 胡桃法语';},[route]);
  return <><Header route={route}/><Page Hero={Hero} segments={segments}/>{Page!==Home&&<Footer route={route}/>}</>;

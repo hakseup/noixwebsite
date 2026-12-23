@@ -7,6 +7,7 @@ import {ARTICLES} from './articles.js';
 import {ALL_WORDS,ALL_SENTENCES} from './daily.js';
 import {TRACKS} from './learn-data.js';
 import {fold,lexKey} from './lexique.js';
+import {noteOf,phraseText} from './mots-core.js';
 
 const CJK=/[\u3400-\u9fff]/;
 export const isZh=s=>CJK.test(s);
@@ -63,7 +64,7 @@ export function buildIndex(){
  const topics=[];
  for(const t of TRACKS)for(const g of t.groups)for(const i of g.items){
   const href=`#/apprendre/${t.id}/${g.id}/${i.id}`;
-  if(t.id==='vocabulaire')add(i.fr,i.zh,{pos:i.pos,level:i.level,from:'单词 · '+g.zh,href});
+  if(t.id==='vocabulaire'){const n=noteOf(i);add(i.fr,i.zh,{ipa:n.ipa&&`[${n.ipa}]`,example:n.parts&&phraseText(n.parts),exampleZh:n.zh,pos:i.pos,level:i.level,from:'单词 · '+g.zh,href});}
   else topics.push({href,track:t.zh,level:i.level,passages:[passage(i.fr,i.zh),passage(i.detail,''),passage(i.example,'')],fr:i.fr,zh:i.zh,detail:i.detail,example:i.example});
  }
  const articles=ARTICLES.map(a=>{

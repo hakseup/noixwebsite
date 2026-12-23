@@ -4,6 +4,7 @@ import {useAccount} from './account.jsx';
 import {LEVELS,LEVEL_GUIDE,TRACKS} from './learn-data.js';
 import {Mots} from './mots.jsx';
 import {useMots} from './mots-store.js';
+import {LEARNING_EVENT,learningKey} from './mots-sync.js';
 
 const icons={book:BookOpen,layers:Layers,repeat:Repeat,mic:Mic};
 const learnHref=(track,group,item)=>'#/apprendre'+(track?'/'+track:'')+(group?'/'+group:'')+(item?'/'+item:'');
@@ -21,17 +22,21 @@ export function Learn({Hero,segments}){
 }
 
 function Learning({scope,Hero,segments}){
- const key='noix-learning:'+scope;
- const [progress,setProgress]=useState(()=>{
-  try{return JSON.parse(localStorage.getItem(key))||{};}catch{return {};}
- });
- useEffect(()=>{try{localStorage.setItem(key,JSON.stringify(progress));}catch{/* Learning remains usable without storage. */}},[key,progress]);
+ const key=learningKey(scope);
+ const read=()=>{try{return JSON.parse(localStorage.getItem(key))||{};}catch{return {};}};
+ const [progress,setProgress]=useState(read);
+ useEffect(()=>{const sync=()=>setProgress(read());window.addEventListener(LEARNING_EVENT,sync);return()=>window.removeEventListener(LEARNING_EVENT,sync);},[key]);
+ // 记下修改时间，跨设备同步时以后改的为准。
+ const update=change=>{
+  const next=change(progress);setProgress(next);
+  try{localStorage.setItem(key,JSON.stringify(next));window.dispatchEvent(new Event(LEARNING_EVENT));}catch{/* Learning remains usable without storage. */}
+ };
  const track=TRACKS.find(t=>t.id===segments[1]);
  const done=progress.done||{},mots=useMots(scope);
  const finished=(t,entry)=>t.id==='vocabulaire'?mots.isMastered(entry.fr):!!done[t.id+'/'+entry.id];
- const finish=(t,entry)=>setProgress(current=>({...current,done:{...current.done,[t.id+'/'+entry.id]:!finished(t,entry)}}));
+ const finish=(t,entry)=>update(current=>({...current,done:{...current.done,[t.id+'/'+entry.id]:!finished(t,entry)},at:{...current.at,[t.id+'/'+entry.id]:Date.now()}}));
  const level=progress.level||'';
- const setLevel=value=>setProgress(current=>({...current,level:value}));
+ const setLevel=value=>update(current=>({...current,level:value,levelAt:Date.now()}));
 
  if(track)return <LearningTrack key={track.id} Hero={Hero} track={track} groupId={segments[2]} itemId={segments[3]}
   level={level} finished={finished} finish={finish}/>;

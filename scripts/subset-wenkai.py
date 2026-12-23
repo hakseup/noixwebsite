@@ -15,7 +15,8 @@ import pathlib, re, sys
 from fontTools import subset
 
 root = pathlib.Path(__file__).resolve().parent.parent
-sources = [p for p in (root / 'src').rglob('*') if p.suffix in {'.js', '.jsx', '.json'}] + [root / 'index.html']
+# 单词的例句用正文字体，不进子集。
+sources = [p for p in (root / 'src').rglob('*') if p.suffix in {'.js', '.jsx', '.json'} and p.name != 'mots-exemples.js'] + [root / 'index.html']
 cjk = re.compile(r'[\u3000-\u303f\u3400-\u9fff\uff00-\uffef]')
 chars = set(chr(c) for c in range(0x20, 0x7f)) | set('·…—–‘’“”')
 for path in sources:

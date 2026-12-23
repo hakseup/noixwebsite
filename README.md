@@ -38,7 +38,7 @@ scripts/preview.mjs       本地预览（模拟账号，不连 Supabase）
 
 1. 在 Vercel 导入本仓库，Framework 选 Other；`vercel.json` 已配置构建命令 `npm run build` 与输出目录 `web-dist`。
 2. 环境变量：`SUPABASE_URL`、`SUPABASE_PUBLISHABLE_KEY`（与原 `noix-delf-b2-mac` 项目相同，见 `.env.example`）。
-3. **在 Supabase SQL Editor 执行一次 `supabase/multi-bank-progress.sql`**（只新增表和函数，可重复执行）。不执行时 B2 不受影响，C1 登录后云端备份会提示待同步，本机记录照常保存。
+3. **在 Supabase SQL Editor 执行一次 `supabase/multi-bank-progress.sql`**（只新增表和函数，可重复执行）。它同时保存 C1 题库（`c1`）和「单词」板块（`mots`：学习记录、自定义词书、生词本）的云端记录。2026-12-23 之前执行过的需要再执行一次才会开通 `mots`；没执行时页面会提示云端同步还没开通，记录照常存在本机。
 4. Supabase → Authentication → URL Configuration：把新域名加入 Site URL / Redirect URLs（验证邮件会回到门户首页 `/`，门户会自动完成验证）。
 5. SMTP 发信仍需按原 `apps/b2/CLOUD-DEPLOYMENT.md` 配置后才能公开注册。
 
@@ -60,7 +60,7 @@ npm test               # 后端接口 + B2 + C1 测试
 
 新闻板块（长文、短讯、听一听）的写法和更新步骤见 `docs/contenu.md`。
 
-「系统学习 · 单词」的词库在 `src/mots.js`，每个主题一本词书，按水平的词书自动汇总；加词后运行 `python3 scripts/ecoute-tts.py` 录音。练习规则在 `src/mots-core.js`。学习记录和自定义词书存在本机浏览器。
+「系统学习 · 单词」的词库在 `src/mots.js`，每个主题一本词书，按水平的词书自动汇总；加词后运行 `python3 scripts/ecoute-tts.py` 录音。练习规则在 `src/mots-core.js`。音标和例句在 `src/mots-exemples.js`（按行对应，加词时一起加）；自定义词书的音标来自 `scripts/phonetique.tsv`。学习记录、自定义词书和生词本存在本机，登录后由 `src/mots-sync.js` 合并到账号。
 
 门户其他板块目前只做了版式。编辑 `src/site.js` 即可替换今日推送、新闻、课程、文章、听写和老师；把对应条目的 `sample: true` 去掉，「示例 / 版式占位」标记就会消失。题库练习板块里的数字来自真实题库，构建时自动统计（`src/bank-stats.json`）。
 

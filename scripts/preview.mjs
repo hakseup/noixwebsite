@@ -36,7 +36,7 @@ async function api(req,res,route,url){
  if(!user)return send({error:'请先登录并验证邮箱。'},401);
  if(route==='logout'){sessions.delete(cookie(req));return send({ok:true},200,{'Set-Cookie':'noix-local=; Path=/; Max-Age=0'});}
  if(route==='progress'){const cur=progress.get(user.id)||{revision:0,state:null};if(req.method==='GET')return send(cur);if(body.revision!==cur.revision)return send({error:'Progress conflict'},409);progress.set(user.id,{revision:cur.revision+1,state:body.state});return send({revision:cur.revision+1});}
- if(route==='study'){const cur=study.get(user.id)||{state:null,version:0,updatedAt:null};if(req.method==='GET')return send(cur);if(body.expectedVersion!==cur.version)return send({error:'conflict',current:cur},409);const next={state:body.state,version:cur.version+1,updatedAt:Date.now()};study.set(user.id,next);return send({version:next.version,updatedAt:next.updatedAt});}
+ if(route==='study'){const id=user.id+'/'+(url.searchParams.get('bank')||'c1'),cur=study.get(id)||{state:null,version:0,updatedAt:null};if(req.method==='GET')return send(cur);if(body.expectedVersion!==cur.version)return send({error:'conflict',current:cur},409);const next={state:body.state,version:cur.version+1,updatedAt:Date.now()};study.set(id,next);return send({version:next.version,updatedAt:next.updatedAt});}
  if(route==='content-revisions'){const part=url.searchParams.get('category');return send(read(resolve(ROOT,'cloud/'+(part?'revisions-'+part:'content-revisions')+'.json')));}
  return send({error:'本地预览未提供此接口：'+route},404);
 }
