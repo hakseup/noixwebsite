@@ -286,7 +286,8 @@ a.news-card:hover .serif,.news-breves a:hover .serif{color:var(--orange)}
    正文一行控制在约 65–75 个法语字符（18px 字号约 680px）：眼睛一次扫视能抓住的长度，换行时不容易跳错行。
    卡片整体不超过约 1000px，正文居中；照片、视频、图表、时间线等需要横向空间的块放宽到卡片全宽。
    段落间距、行高略加大，给每段一个清楚的起点。手机上不受影响。 */
-.wrap.article-layout{--measure:680px;max-width:calc(1120px + 2 * var(--gutter))}
+.wrap.article-layout{--measure:680px}
+.wrap.article-layout:not(.two){max-width:calc(1120px + 2 * var(--gutter))}
 .article-card{gap:22px}
 .article-card>*,.article-body>*{width:100%;max-width:var(--measure);margin-inline:auto;box-sizing:border-box}
 /* 段落左右各伸出 12px 作朗读高亮的底色，文字仍和其他块对齐 */
@@ -303,3 +304,20 @@ a.news-card:hover .serif,.news-breves a:hover .serif{color:var(--orange)}
  .article-lead .serif{font-size:18px}
 }
 .article-body>.lb-steps{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+
+/* ---------- 宽屏：左正文（3/5）+ 右学习工具（2/5），页边距收窄 ---------- */
+@media (min-width:1101px){
+ .article-hero>.wrap,.wrap.article-layout.two{padding-inline:clamp(14px,1.5vw,26px)}
+ .wrap.article-layout.two{--measure:720px;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(14px,1.4vw,24px)}
+ .article-layout.two .article-card{padding:clamp(18px,1.8vw,30px)}
+}
+.lr-dock{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;overscroll-behavior:contain;box-sizing:border-box;background:var(--paper);color:var(--ink);border-radius:var(--radius,26px);padding:18px clamp(18px,1.6vw,26px) 24px;box-shadow:0 6px 20px #2f4a3d1c;outline:none}
+.lr-dock-h{font-size:17px;color:var(--muted);margin-bottom:8px}.lr-dock-h span{font-family:var(--ui-han);font-weight:400;font-size:15px}
+.lr-dock .lr-dr-head{margin-bottom:16px}
+.lr-dock .lr-dr-tabs{flex-wrap:wrap}
+.lr-dock .lr-dr-tabs button{display:inline-flex;align-items:center;gap:5px;font-size:15px;padding:6px 14px}
+.lr-dock .lr-dr-tabs b{min-width:18px;height:18px;border-radius:9px;background:var(--orange);color:#fff;font:700 11px/18px Nunito,sans-serif;text-align:center;padding:0 4px;box-sizing:border-box}
+.lr-dock .lr-tipc p{font-size:14.5px}
+.lr-dock .lr-voc b{font-size:16px}
+.article-card{grid-template-columns:minmax(0,1fr);min-width:0}
+.article-card>*,.article-body>*{min-width:0}

@@ -169,18 +169,20 @@ export function ToolRail({a,tab,openTab}){
   <span className="lr-rail-tip">点开看<br/>不用就收起</span>
  </nav>;
 }
-export function ToolDrawer({a,tab,openTab,close}){
+// docked：宽屏时常驻在正文右侧（占五分之二），不遮挡正文，也不能关闭，只切换标签。
+export function ToolDrawer({a,tab,openTab,close,docked=false}){
  const {user}=useAccount(),book=useWordbook(user?.id),ref=useRef(null);
  useEffect(()=>{
-  if(!tab)return;
+  if(!tab||docked)return;
   const esc=e=>{if(e.key==='Escape')close();};
   document.addEventListener('keydown',esc);ref.current?.focus();
   return()=>document.removeEventListener('keydown',esc);
- },[tab,close]);
+ },[tab,close,docked]);
  const tabs=toolTabs(a),words=a.vocab||[];
- return <aside ref={ref} tabIndex={-1} className={'lr-drawer'+(tab?' open':'')} aria-label="学习工具面板" aria-hidden={!tab}>
-  <div className="lr-dr-head"><div className="lr-dr-tabs" role="tablist">{tabs.map(t=><button key={t.id} type="button" role="tab" aria-selected={tab===t.id} className={tab===t.id?'on':''} onClick={()=>openTab(t.id)}>{t.zh}</button>)}</div>
-   <button type="button" className="lr-dr-x" onClick={close} aria-label="收起"><X size={16}/></button></div>
+ return <aside ref={ref} tabIndex={-1} className={docked?'lr-dock':'lr-drawer'+(tab?' open':'')} aria-label="学习工具面板" aria-hidden={docked?undefined:!tab}>
+  {docked&&<p className="hand lr-dock-h">Outils · <span>学习工具</span></p>}
+  <div className="lr-dr-head"><div className="lr-dr-tabs" role="tablist">{tabs.map(t=><button key={t.id} type="button" role="tab" aria-selected={tab===t.id} className={tab===t.id?'on':''} onClick={()=>openTab(t.id)}>{t.zh}{docked&&t.count>0&&<b>{t.count}</b>}</button>)}</div>
+   {!docked&&<button type="button" className="lr-dr-x" onClick={close} aria-label="收起"><X size={16}/></button>}</div>
   {tab==='voc'&&<section><p className="hand lr-dr-t orange">Vocabulaire · <span>本文表达</span></p>{a.glossary&&<p className="lr-dr-note">点文中带虚线的词，也能单独查看</p>}
    <ul className="lr-voc">{words.map(([fr,zh])=><li key={fr}><div><b className="serif">{fr}</b><small>{zh}</small></div>
     <span>{canSay()&&<button type="button" aria-label={'朗读 '+fr} onClick={()=>say(fr)}><Volume2 size={15}/></button>}

@@ -21,9 +21,17 @@ function HeroMix({a}){
   <figcaption>{note||'插画：编辑部绘制'}{p&&<> · 实拍：<a href={p.url} target="_blank" rel="noopener noreferrer">{[p.author,p.license,p.site??'Wikimedia Commons'].filter(Boolean).join(' · ')}</a></>}</figcaption></figure>;
 }
 
+// 宽屏（>1100px）正文和学习工具左右并排；窄屏工具收进按钮和抽屉。
+const WIDE='(min-width:1101px)';
+function useWide(){
+ const [wide,setWide]=useState(()=>typeof matchMedia==='function'&&matchMedia(WIDE).matches);
+ useEffect(()=>{if(typeof matchMedia!=='function')return;const m=matchMedia(WIDE),f=()=>setWide(m.matches);f();m.addEventListener('change',f);return()=>m.removeEventListener('change',f);},[]);
+ return wide;
+}
+
 export function ArticlePage({id,Hero}){
  const a=articleById(id),[bilingual,setBilingual]=useState(true),[para,setPara]=useState(-1);
- const speaking=useSpeaking(),saved=useSaved(),[tab,setTab]=useState(null),seek=useRef(null);
+ const speaking=useSpeaking(),saved=useSaved(),[tab,setTab]=useState(null),seek=useRef(null),wide=useWide();
  const closeTab=useCallback(()=>setTab(null),[]);
  useEffect(()=>{if(a)document.title=a.zh+' · Maison Noix';},[a]);
  useEffect(()=>{if(speaking!==id)setPara(-1);},[speaking,id]);
@@ -42,7 +50,7 @@ export function ArticlePage({id,Hero}){
  return <>
   <Hero className="article-hero" kicker={<>{kindFr} · <span>{kindZh}</span></>} title={a.title} subtitle={a.zh}
    aside={<p>{frShortDate(a.date)} · {a.level} · {a.minutes} 分钟 · {a.topic}</p>}/>
-  <main className="grid-bg article-page"><div className="wrap article-layout">
+  <main className="grid-bg article-page"><div className={"wrap article-layout"+(wide?" two":"")}>
    <article className="card article-card">
     <div className="article-toolbar">
      <a className="news-btn" href="#/lire"><ArrowLeft size={14}/> 法国新闻</a>
@@ -64,8 +72,8 @@ export function ArticlePage({id,Hero}){
     </section>}
     {!short&&a.sources?.length>0&&<footer className="article-end">编辑部综合整理{a.photos?' · 图片与视频的作者和授权见各自图注':''} · <button type="button" onClick={()=>setTab('src')}>查看全部来源</button></footer>}
    </article>
-   <ToolRail a={a} tab={tab} openTab={setTab}/>
+   {wide?<ToolDrawer docked a={a} tab={tab||(a.tips?'tip':'voc')} openTab={setTab} close={closeTab}/>:<ToolRail a={a} tab={tab} openTab={setTab}/>}
   </div></main>
-  <ToolDrawer a={a} tab={tab} openTab={setTab} close={closeTab}/>
+  {!wide&&<ToolDrawer a={a} tab={tab} openTab={setTab} close={closeTab}/>}
  </>;
 }
