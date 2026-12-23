@@ -4,12 +4,12 @@ import {ArrowLeft,Bookmark,BookmarkCheck,Play,Square,Languages} from 'lucide-rea
 import {articleById,ARTICLES,frShortDate} from './articles.js';
 import {speak,stopSpeaking,useSpeaking,canSpeak} from './speech.js';
 import {useSaved,toggleSaved} from './saved.js';
-import {ArticleBody,QuestionBox,ToolRail,ToolDrawer,plain,isPara} from './longread.jsx';
+import {ArticleBody,QuestionBox,ToolRail,ToolDrawer} from './longread.jsx';
+import {articleTexts} from './article-texts.js';
 import {ART} from './longread-art.js';
 import {AudioPlayer} from './audio-player.jsx';
 import './article.css';
 
-export const articleTexts=a=>[a.title,a.lead,...a.body.filter(isPara).map(([fr])=>plain(fr))];
 const KIND={recit:['长文','Récit'],histoire:['生活小事','Petite histoire'],breve:['短讯','Brève'],ecoute:['听一听','À écouter']};
 
 // 长文头图：手绘 + 实拍拼在一起。style：polaroid（手绘上压一张照片）、split（左右对半）、sketch（照片上叠手绘线条）。

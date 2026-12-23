@@ -1,5 +1,6 @@
 import React,{useEffect,useState} from 'react';
 import {ArrowRight,BookOpen,Layers,Mic,Repeat,Search,Volume2} from 'lucide-react';
+import {canSpeak,sayWord} from './speech.js';
 import {useAccount} from './account.jsx';
 import {LEVELS,LEVEL_GUIDE,TRACKS} from './learn-data.js';
 
@@ -84,12 +85,6 @@ function LearningTrack({Hero,track,groupId,itemId,level,finished,finish}){
  const visibleGroups=query.trim()?track.groups:[group];
  const results=visibleGroups.map(g=>({...g,items:g.items.filter(item=>matches(item,filter,query))})).filter(g=>g.items.length);
  const units=vocabulary?'场景':'章节';
- const pronounce=word=>{
-  const utterance=new SpeechSynthesisUtterance(word);
-  utterance.lang='fr-FR';
-  window.speechSynthesis.cancel();
-  window.speechSynthesis.speak(utterance);
- };
  return <>
   <Hero kicker={<><a href={learnHref()}>Apprendre</a> › {track.fr}</>} title={track.title} subtitle={track.description}
    aside={<><p className="hand hero-date">{entries.length} {track.unit}</p><p>{track.groups.length} 个{units} · 已学 {complete} / {entries.length}</p></>}/>
@@ -108,11 +103,11 @@ function LearningTrack({Hero,track,groupId,itemId,level,finished,finish}){
     </div>
     {results.length?results.map(g=><section key={g.id} className="learn-group">
      <div className="section-head"><div><p className="hand kicker">{g.fr}</p><h2>{g.zh}</h2></div><small className="muted">{g.items.length} {track.unit}</small></div>
-     {vocabulary?<table className="learn-words"><thead><tr><th>单词 / 表达</th><th>词性</th><th>释义</th><th>难度</th><th>状态</th>{window.speechSynthesis&&<th><span className="sr-only">发音</span></th>}</tr></thead>
+     {vocabulary?<table className="learn-words"><thead><tr><th>单词 / 表达</th><th>词性</th><th>释义</th><th>难度</th><th>状态</th>{canSpeak()&&<th><span className="sr-only">发音</span></th>}</tr></thead>
       <tbody>{g.items.map(entry=><tr key={entry.id} className={entry.id===activeItem?.id?'focused':''}>
        <td className="serif" lang="fr">{entry.fr}</td><td>{entry.pos}</td><td>{entry.zh}</td><td><LevelBadge value={entry.level} preferred={level}/></td>
        <td><button className="learn-status" type="button" aria-pressed={finished(track,entry)} aria-label={entry.fr+' 已掌握'} onClick={()=>finish(track,entry)}>{finished(track,entry)?'已掌握':'未掌握'}</button></td>
-       {window.speechSynthesis&&<td><button className="learn-status" type="button" aria-label={'朗读 '+entry.fr} onClick={()=>pronounce(entry.fr)}><Volume2 size={16}/></button></td>}
+       {canSpeak()&&<td><button className="learn-status" type="button" aria-label={'朗读 '+entry.fr} onClick={()=>sayWord(entry.fr)}><Volume2 size={16}/></button></td>}
       </tr>)}</tbody>
      </table>:<ul className="learn-lessons">{g.items.map(entry=><li key={entry.id}>
       <a href={learnHref(track.id,g.id,entry.id===itemId?null:entry.id)} aria-current={entry.id===itemId?'location':undefined}><span><b className="serif" lang="fr">{entry.fr}</b> <small>{entry.zh}</small></span><LevelBadge value={entry.level} preferred={level}/><small>{finished(track,entry)?'已学完':'未开始'}</small><ArrowRight size={16}/></a>

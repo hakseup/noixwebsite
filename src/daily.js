@@ -150,3 +150,4 @@ export function dailySentence(date){
  return {fr:'« '+fr+' »',zh,source,note};
 }
 export const COUNTS={words:WORDS.length,sentences:SENTENCES.length};
+export const DAILY_TEXTS={words:WORDS.map(w=>w[0]),sentences:SENTENCES.map(s=>Array.isArray(s)?s[0]:s.fr)};

@@ -1,4 +1,5 @@
 import React,{useState,useMemo,useEffect} from 'react';
+import {playVoice,stopVoice} from '../../shared/voice.js';
 import {Volume2,ArrowRight,RotateCcw,Check,BookOpen} from 'lucide-react';
 import {BOOKS,canonical,makeBooks,makePersonalWords,scheduleReview,buildQueue,choicesFor} from './vocabulary.js';
 import {dateKey} from './lib.js';
@@ -12,9 +13,8 @@ export function VocabularyTrainer({exercises,lexicon,state,update,open}){
  const words=books[book],progress=state.vocabProgress||{},today=dateKey(),learnedToday=state.vocabDaily?.[today]?.newIds||[];
  const due=words.filter(w=>progress[w.id]?.due<=now).length;
  const word=queue?.[position],options=useMemo(()=>word?choicesFor(word,Object.values(books).flat()):[],[word,books]);
- const hasVoice=()=>{if(!('speechSynthesis' in window)){setError('当前浏览器不支持朗读，请使用支持语音的 Chrome、Edge 或 Safari。');return false;}const voices=speechSynthesis.getVoices();return voices.find(v=>v.lang.toLowerCase().startsWith('fr'))||null;};
- const speak=fr=>{setError('');const voice=hasVoice();if(voice===false)return;const voices=speechSynthesis.getVoices();if(voices.length&&!voice){setError('设备尚未安装法语语音，请在系统语音设置中安装法语后重试。');return;}speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(fr);utterance.lang='fr-FR';utterance.rate=.8;if(voice)utterance.voice=voice;utterance.onerror=()=>setError('法语音频未能播放，请检查设备语音设置后重试。');speechSynthesis.speak(utterance);};
- useEffect(()=>()=>{if('speechSynthesis' in window)speechSynthesis.cancel();},[]);
+ const speak=fr=>{setError('');playVoice(fr,{onDone:ok=>{if(!ok)setError('发音没能播放，请检查网络后再点一次。');}});};
+ useEffect(()=>()=>{stopVoice();},[]);
  const start=()=>{if(!entitled){gate();return;}const next=buildQueue(words,progress,mode,Date.now(),Infinity);setQueue(next);setPosition(0);setResponse('');setResult(null);setDone(0);setCorrectCount(0);setError('');if(mode==='spelling'&&next.length)speak(next[0].fr);};
  const answer=value=>{
   if(result!==null||!word)return;
@@ -22,7 +22,7 @@ export function VocabularyTrainer({exercises,lexicon,state,update,open}){
   update(s=>{const old=s.vocabProgress||{},day=s.vocabDaily?.[today]||{newIds:[],reviewed:0},isNew=!old[word.id];return {...s,vocabProgress:{...old,[word.id]:scheduleReview(old[word.id],correct)},vocabDaily:{...s.vocabDaily,[today]:{newIds:isNew?[...new Set([...day.newIds,word.id])]:day.newIds,reviewed:day.reviewed+1}},activity:[...new Set([...s.activity,today])]};});
  };
  const next=()=>{const i=position+1;setPosition(i);setResponse('');setResult(null);setError('');if(mode==='spelling'&&queue[i])speak(queue[i].fr);};
- const stop=()=>{setQueue(null);setResult(null);setResponse('');if('speechSynthesis' in window)speechSynthesis.cancel();};
+ const stop=()=>{setQueue(null);setResult(null);setResponse('');stopVoice();};
  return <section className="vocabulary-section" aria-label="词书与背词"><div className="vocab-heading"><h2>词书与每日复习</h2><span>到期复习优先 · 新词数量不限</span></div><div className="wordbooks">{BOOKS.map(b=><button key={b.id} className={'wordbook '+(book===b.id?'active':'')} aria-pressed={book===b.id} onClick={()=>{stop();setBook(b.id);}}><strong>{b.name}</strong><span>{entitled?books[b.id].length:lexicon?.bookCounts?.[b.id]||0} 词 · {books[b.id].filter(w=>progress[w.id]?.due<=now).length} 待复习</span></button>)}</div>
  <div className="study-toolbar"><select aria-label="背词模式" value={mode} onChange={e=>{stop();setMode(e.target.value);}}><option value="choice">看法语，选择中文意思</option><option value="spelling">听法语发音，拼写单词</option></select><button className="primary-btn" onClick={start}><BookOpen size={16}/> {due?'开始今日复习':'开始背词'}</button><span className="study-count">{due} 待复习</span></div><p className="study-info">记住后依次在 1、2、4、7、15、30、60 天后复习；答错则在 10 分钟后重试，再从 1 天开始。每天打开这里会自动显示到期词。拼写保留法语重音符号，可重复播放。</p>
  {queue&&word?<div className="flashcard"><div className="flashcard-top"><span>{BOOKS.find(b=>b.id===book).name} · {progress[word.id]?'复习':'新词'}</span><span>{position+1} / {queue.length}</span></div>{mode==='choice'?<><h3 lang="fr">{word.fr}</h3><div className="flashcard-actions"><button className="secondary-btn" onClick={()=>speak(word.fr)}><Volume2 size={16}/> 听发音</button></div><div className="vocab-options" style={{marginTop:20}}>{options.map(o=><button key={o} disabled={result!==null} className={result!==null?(o===word.zh?'answer-correct':o===response?'answer-wrong':''):''} onClick={()=>answer(o)}>{o}</button>)}</div></>:<><p className="spelling-prompt">听发音，写出对应的法语单词或短语</p><div className="flashcard-actions"><button className="secondary-btn" onClick={()=>speak(word.fr)}><Volume2 size={19}/> 播放法语发音</button></div><form onSubmit={e=>{e.preventDefault();if(response.trim())answer(response);}}><input className="spelling-input" aria-label="法语拼写" autoComplete="off" autoCapitalize="none" spellCheck={false} value={response} disabled={result!==null} onChange={e=>setResponse(e.target.value)} placeholder="Écrivez ici…" style={{marginTop:20}}/>{result===null&&<div className="flashcard-actions"><button className="primary-btn" type="submit" disabled={!response.trim()}>核对拼写 <Check size={15}/></button></div>}</form></>}
