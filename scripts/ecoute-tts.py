@@ -35,7 +35,8 @@ def acronym(m):
 def spoken(text):
     """把数字、缩写、符号改成读得出来的写法。"""
     text = re.sub(r'\[\[(.+?)\|.+?\]\]|\{\{\?.+?\}\}', lambda m: m.group(1) or '', text)
-    text = re.sub(r'\s*\([^)]*\)', '', text).replace('’', "'")
+    text = text.replace('加油', 'djia-yo')
+    text = re.sub(r'\s*[(（][^)）]*[)）]|[\u3000-\u9fff\uff00-\uffef]+', '', text).replace('’', "'")
     text = re.sub(r'[«»"“”]', '', text)
     text = re.sub(r'(?<=\d)[\s\u00a0\u202f](?=\d{3}\b)', '', text)
     text = re.sub(r'\b1er\b', 'premier', text)
