@@ -185,7 +185,7 @@ export function ToolDrawer({a,tab,openTab,close,docked=false}){
    <ul className="lr-voc">{words.map(([fr,zh])=><li key={fr}><div><b className="serif">{fr}</b><small>{zh}</small></div>
     <span>{canSay()&&<button type="button" aria-label={'朗读 '+fr} onClick={()=>say(fr)}><Volume2 size={15}/></button>}
      {book.has(fr)?<Check size={15} className="ok" aria-label="已在生词本"/>:<button type="button" aria-label={'加入生词本 '+fr} onClick={()=>book.add({fr,zh})}><Plus size={15}/></button>}</span></li>)}</ul>
-   <button type="button" className="lr-btn" onClick={()=>words.forEach(([fr,zh])=>book.add({fr,zh}))}>全部加入生词本</button></section>}
+   <button type="button" className="lr-btn" onClick={()=>words.forEach(([fr,zh])=>book.add({fr,zh}))}>全部加入生词本</button> <a className="lr-btn" href={'#/apprendre/vocabulaire/lire-'+a.id}>练习这些词</a></section>}
   {tab==='tip'&&a.tips&&<section><p className="hand lr-dr-t blue">Le saviez-vous ? · <span>小知识</span></p>
    {Object.entries(a.tips).map(([k,t])=><div key={k} className="lr-tipc"><b>{t.title}</b><p>{t.zh}</p>{t.more&&<p>{t.more}</p>}</div>)}</section>}
   {tab==='q'&&a.question&&<section><p className="hand lr-dr-t green">À vous · <span>读后一问</span></p><Question a={a}/></section>}

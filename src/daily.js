@@ -132,8 +132,8 @@ const SENTENCES=[
  ['Bonne continuation !','祝一切顺利！','日常口语','告别时常用，祝对方接下来的事情顺利。'],
 ];
 
-// 词的主题对应到「系统学习 · 主题词汇」里最接近的单元。
-const UNITS={'城市生活':['ville','城市与出行'],'出行':['ville','城市与出行'],'住房':['ville','城市与出行'],'工作':['travail','工作与职场'],'教育':['education','教育'],'环境':['environnement','环境']};
+// 词的主题对应到「系统学习 · 单词」里最接近的单元。
+const UNITS={'城市生活':['ville','城市与出行'],'出行':['ville','城市与出行'],'住房':['maison','居住'],'饮食':['nourriture','饮食'],'咖啡馆':['nourriture','饮食'],'天气':['temps','时间与天气'],'文化':['loisirs','休闲与文化'],'休闲':['loisirs','休闲与文化'],'社会':['societe','社会与公民'],'工作':['travail','工作与职场'],'教育':['education','教育'],'环境':['environnement','环境']};
 // 以巴黎日历日计算天数，确保所有访客在同一天看到同一条内容。
 export function parisDay(date=new Date()){
  const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date).map(x=>[x.type,x.value]));
