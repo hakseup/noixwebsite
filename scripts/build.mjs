@@ -4,6 +4,7 @@ import {readFileSync,writeFileSync,rmSync,mkdirSync,cpSync,readdirSync,existsSyn
 import {createHash} from 'node:crypto';
 import {resolve} from 'node:path';
 import {build} from 'vite';
+import {buildLexique} from './build-lexique.mjs';
 
 const ROOT=process.cwd(),OUT=resolve(ROOT,'web-dist'),TMP=resolve(ROOT,'.build');
 const files=dir=>readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(dir+'/'+e.name):[dir+'/'+e.name]).sort();
@@ -41,6 +42,9 @@ await build({root:resolve(ROOT,'apps/c1'),base:'/c1/',publicDir:c1Public,build:{
 const b2Public=resolve(TMP,'b2-public');mkdirSync(b2Public);
 for(const f of ['fonts','images','icon-192.png','icon-512.png','manifest.webmanifest'])cpSync('apps/b2/public/'+f,b2Public+'/'+f,{recursive:true});
 await build({root:resolve(ROOT,'apps/b2'),base:'/b2/',publicDir:b2Public,build:{outDir:resolve(OUT,'b2'),emptyOutDir:true}});
+
+// 全站搜索用的法中词典小文件。
+buildLexique('apps/c1/public/dictionary',resolve(OUT,'mots'));
 
 // Publish the same filtered catalogues as static assets so a serverless start cannot block entry.
 cpSync('cloud/catalog.json',resolve(OUT,'b2/catalog.json'));

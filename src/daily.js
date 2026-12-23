@@ -149,5 +149,8 @@ export function dailySentence(date){
  const [fr,zh,source,note]=SENTENCES[(day*7)%SENTENCES.length];
  return {fr:'« '+fr+' »',zh,source,note};
 }
+// 全站搜索用的完整词库和句库。
+export const ALL_WORDS=WORDS.map(([fr,ipa,pos,theme,zh,example,exampleZh])=>({fr,ipa,pos,theme,zh,example,exampleZh}));
+export const ALL_SENTENCES=SENTENCES.map(([fr,zh,source,note])=>({fr,zh,source,note}));
 export const COUNTS={words:WORDS.length,sentences:SENTENCES.length};
 export const DAILY_TEXTS={words:WORDS.map(w=>w[0]),sentences:SENTENCES.map(s=>Array.isArray(s)?s[0]:s.fr)};

@@ -1,6 +1,6 @@
 // 胡桃法语门户的可编辑内容。
 // 题库练习板块的数字来自真实题库（构建时生成 bank-stats.json）。
-import stats from './bank-stats.json';
+import stats from './bank-stats.json' with {type:'json'};
 import {dailyWord,dailySentence} from './daily.js';
 
 export const NAV=[

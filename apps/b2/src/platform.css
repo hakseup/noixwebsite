@@ -3,3 +3,4 @@
 .resource-status{position:fixed;bottom:18px;left:calc(50% + 100px);transform:translateX(-50%);z-index:80;max-width:calc(100vw - 40px);padding:12px 20px;background:#fff9ed;border:1px solid #dac4a5;border-radius:14px;box-shadow:0 4px 24px #76512022;color:#886439;font-size:13px}.resource-status button{margin-left:16px;text-decoration:underline}@media(max-width:700px){.resource-status{left:50%;width:calc(100vw - 32px)}}
 
 .paywall.compact,.paywall.compact .paywall-preview{min-height:185px}.paywall.compact .paywall-cover{padding-top:28px;gap:8px}.paywall.compact .paywall-cover>b{font-size:19px}.card-bottom .card-session{font-size:11px;line-height:1.7;min-width:0;overflow-wrap:anywhere;white-space:normal;flex:1}.card-bottom .card-arrow{flex-shrink:0}.cloud-status button{margin-left:12px;text-decoration:underline}
+.account-modal .show-password{display:flex;align-items:center;gap:8px;font-weight:400}.account-modal .show-password input{width:auto}

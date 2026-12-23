@@ -1,10 +1,8 @@
-import React,{useMemo,useState} from 'react';
-import {ArrowRight,Copy,Mail,Search,Trash2,Volume2} from 'lucide-react';
+import React,{useState} from 'react';
+import {ArrowRight,Copy,Mail,Trash2,Volume2} from 'lucide-react';
 import {useAccount} from './account.jsx';
-import {NAV,TODAY,BANKS} from './site.js';
-import {ARTICLES,articleById} from './articles.js';
+import {articleById} from './articles.js';
 import {useSaved} from './saved.js';
-import {TRACKS} from './learn-data.js';
 import {useWordbook,canSpeak,speak} from './wordbook.js';
 import './pages.css';
 
@@ -109,6 +107,7 @@ export function Sources({Hero}){
   ['Brèves','短讯',['短讯由编辑部根据法国媒体和机构的公开报道，用自己的话写成中法对照短文，每天更新，全文都在本站阅读。','每条短讯末尾标注来源并附链接，想核对原文时可以点开。']],
   ['Écouter','音频',['「听一听」的文稿由编辑部原创，取材来源标在每期文末；音频是合成语音，在本站直接播放，每三天更新。','文章的「朗读全文」和单词发音也是预先生成的合成语音，不同设备听到的声音一样；只有你自己加进单词本、网站没有录音的词，才用设备自带的法语语音。','声音模型：女声 Kokoro（Apache 2.0，SIWIS 录音 CC BY 4.0），男声 Supertonic 3（Supertone）。']],
   ['Images','图片与版权',['长文的手绘插画由编辑部绘制；实拍照片来自 Unsplash、Wikimedia Commons 等可免费使用的图库，作者和授权写在图注里。','如果你是权利人并认为某些内容不应在此展示，请通过「联系我们」告诉我们，我们会尽快处理。']],
+  ['Dictionnaire','搜索词典',['搜索页的单词释义整理自 CFDICT 法中词典和 Wiktionary（CC BY-SA），部分中文释义未经人工审校，仅供学习参考。']],
   ['Banque d’exercices','题库材料',['DELF / DALF 题库的法语原文整理自历年考试材料。','题库中的中文译文是机器生成的参考译文，未经逐段人工审校，只帮助理解，不用于评分。']],
  ];
  return <>
@@ -174,54 +173,6 @@ export function Favorites({Hero}){
     </li>)}</ul>:<p className="muted">还没有加入单词。在首页「今日推送 · 一词」点「加入生词本」，单词就会出现在这里。</p>}
     <div className="row-actions"><a className="btn" href="#/">回首页看今日一词</a><a className="btn" href="#/apprendre/vocabulaire">按场景学主题词汇</a></div>
    </section>
-  </div></main>
- </>;
-}
-
-/* ---------- 全站搜索 ---------- */
-const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,"'").toLowerCase();
-function buildIndex(){
- const out=[];
- const push=(group,title,sub,href,extra='')=>out.push({group,title,sub,href,text:fold([title,sub,extra].join(' '))});
- NAV.filter(n=>n.id).forEach(n=>push('栏目',n.zh,n.fr,'#/'+n.id));
- FOOTER_LINKS.forEach(l=>push('栏目',l.zh,'',`#/${l.id}`));
- push('栏目','我的收藏','Mes favoris','#/favoris','生词本 收藏 文章 单词');push('栏目','外观设置','Réglages','#/reglages');
- if(TODAY.word)push('今日推送',TODAY.word.fr,'今日一词 · '+TODAY.word.zh,'#/',TODAY.word.example);
- if(TODAY.sentence)push('今日推送',TODAY.sentence.fr,'今日一句 · '+TODAY.sentence.zh,'#/',TODAY.sentence.note);
- BANKS.forEach(b=>push('题库',`${b.exam} ${b.level} 题库`,`${b.total} 组 · `+b.parts.map(p=>p[1]).join('、'),'#/exercer'));
- TRACKS.forEach(t=>t.groups.forEach(g=>{
-  if(t.id==='vocabulaire'){
-   push('系统学习',`${g.fr}`,`主题词汇 · ${g.zh}`,`#/apprendre/${t.id}/${g.id}`);
-   g.items.forEach(i=>push('系统学习',i.fr,`主题词汇 · ${g.zh} · ${i.zh} · ${i.level}`,`#/apprendre/${t.id}/${g.id}/${i.id}`));
-  }else g.items.forEach(i=>push('系统学习',i.fr,`${t.zh} · ${i.zh} · ${i.level}`,`#/apprendre/${t.id}/${g.id}/${i.id}`,[i.detail,i.example].join(' ')));
- }));
- ARTICLES.forEach(n=>push('法国新闻',n.title,`${n.zh} · ${{recit:'长文',histoire:'生活小事',breve:'短讯',ecoute:'听一听'}[n.kind]} · ${n.level}`,`#/lire/${n.id}`,[n.lead,n.leadZh,n.summary,...n.body.flat()].join(' ')));
- return out;
-}
-
-export function SearchPage({Hero}){
- const initial=query().get('q')||'';
- const [q,setQ]=useState(initial);
- const [seen,setSeen]=useState(initial);
- if(initial!==seen){setSeen(initial);setQ(initial);}
- const index=useMemo(buildIndex,[]);
- const terms=fold(q).split(/\s+/).filter(Boolean);
- const results=terms.length?index.filter(r=>terms.every(t=>r.text.includes(t))):[];
- const groups=[...new Set(results.map(r=>r.group))];
- return <>
-  <Hero kicker="Recherche · 搜索" title="Chercher." subtitle={terms.length?`“${q.trim()}” 共找到 ${results.length} 条结果`:'搜索语法、词汇、文章和题库'}
-   aside={<form className="search page-search" role="search" onSubmit={e=>{e.preventDefault();location.hash='#/recherche?q='+encodeURIComponent(q.trim());}}>
-    <Search size={16} aria-hidden="true"/><input aria-label="搜索全站" placeholder="例如：subjonctif、虚拟式、咖啡馆" value={q} onChange={e=>setQ(e.target.value)}/>
-   </form>}/>
-  <main className="grid-bg"><div className="wrap stack">
-   {terms.length===0?<section className="card"><p className="muted">输入法语或中文关键词，可以同时搜索系统学习、法国新闻、今日推送和题库。法语不用输入重音符号也能搜到。</p>
-    <div className="row-actions">{['subjonctif','虚拟式','passé composé','咖啡','environnement'].map(w=><a key={w} className="btn" href={'#/recherche?q='+encodeURIComponent(w)}>{w}</a>)}</div></section>
-   :results.length===0?<section className="card"><p>没有找到和「{q.trim()}」相关的内容。换个关键词试试。</p></section>
-   :groups.map(g=><section key={g} className="card">
-    <div className="section-head"><div><h2>{g}</h2></div><small className="muted">{results.filter(r=>r.group===g).length} 条</small></div>
-    <ul className="search-results">{results.filter(r=>r.group===g).slice(0,30).map((r,i)=><li key={r.href+i}><a href={r.href}><span><b className="serif">{r.title}</b>{r.sub&&<small className="muted">{r.sub}</small>}</span><ArrowRight size={16}/></a></li>)}</ul>
-   </section>)}
-   {results.length>0&&<p className="muted small">全站搜索不包含题目内容，题目请进入「题库练习」后在题库里搜索。</p>}
   </div></main>
  </>;
 }
