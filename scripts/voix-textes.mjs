@@ -9,7 +9,7 @@ import {TRACKS} from '../src/learn-data.js';
 
 export function clips(){
  const out=new Map();
- const add=(text,slow,bank)=>{if(!clipText(text))return;const path=clipPath(text);if(!out.has(path))out.set(path,{path,text:clipText(text),slow,...(bank&&{bank})});};
+ const add=(text,slow)=>{if(!clipText(text))return;const path=clipPath(text);if(!out.has(path))out.set(path,{path,text:clipText(text),slow});};
  // 单词和短语读慢一点。
  for(const w of ALL_WORDS)add(w.fr,true);
  for(const a of ARTICLES){for(const [fr] of a.vocab||[])add(fr,true);for(const g of Object.values(a.glossary||{}))add(g.fr,true);}
@@ -19,7 +19,7 @@ export function clips(){
  // 题库词书数量最多，放最后生成。
  for(const bank of ['b2','c1']){
   const {lexicon}=JSON.parse(readFileSync(new URL(`../apps/${bank}/public/content.json`,import.meta.url)));
-  for(const words of Object.values(lexicon.books))for(const w of words)add(w,true,bank);
+  for(const words of Object.values(lexicon.books))for(const w of words)add(w,true);
  }
  return [...out.values()];
 }

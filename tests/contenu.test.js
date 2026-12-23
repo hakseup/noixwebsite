@@ -41,6 +41,6 @@ test('photos and audio exist and carry credits',()=>{
  }
 });
 test('every word and paragraph that can be read aloud has a recording',()=>{
- const missing=clips().filter(c=>!c.bank&&!existsSync(file(c.path)));
+ const missing=clips().filter(c=>!existsSync(file(c.path)));
  assert.equal(missing.length,0,'运行 python3 scripts/ecoute-tts.py，缺少录音：'+missing.slice(0,5).map(c=>c.text).join(' | '));
 });
