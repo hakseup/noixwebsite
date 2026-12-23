@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs';
 import {serveC1PracticeAsset} from '../cloud/c1-assets.mjs';
 import {actualites} from '../cloud/actualites.mjs';
-import {gateway,fail,identity,setSession,sameOrigin,privatePath} from '../cloud/supabase.mjs';
+import {gateway,fail,checkNewPassword,identity,setSession,sameOrigin,privatePath} from '../cloud/supabase.mjs';
 const catalog=JSON.parse(readFileSync(new URL('../cloud/catalog.json',import.meta.url)));
 const c1Catalog=JSON.parse(readFileSync(new URL('../cloud/c1-catalog.json',import.meta.url)));
 const build=JSON.parse(readFileSync(new URL('../cloud/build.json',import.meta.url)));
@@ -10,6 +10,8 @@ const c1Pdfs=JSON.parse(readFileSync(new URL('../cloud/c1-pdf-downloads.json',im
 const c1PdfNames=new Map([...c1Pdfs.resources,...c1Pdfs.sections.flatMap(section=>section.files)].map(file=>[file.asset,file.filename]));
 const BANKS=['c1'];
 const defaultRelease={version:'1.0.0',notes:'邮箱账号、兑换码与云端学习记录。',build:build.id};
+// Supabase 对已注册的邮箱同样返回成功：已验证的不发邮件，未验证的会重发，但都保留第一次设置的密码。
+const REGISTERED='请前往邮箱点击验证链接，然后回来登录，几分钟没收到请查看垃圾邮件箱。如果此邮箱以前注册过，密码仍是第一次设置的那个，忘了可以点「忘记密码」重设。';
 export default async function handler(req,res){
  res.setHeader('Cache-Control','private, no-store');res.setHeader('X-Content-Type-Options','nosniff');
  const send=(data,status=200)=>{res.statusCode=status;res.setHeader('Content-Type','application/json; charset=utf-8');res.end(JSON.stringify(data));};
@@ -25,11 +27,14 @@ export default async function handler(req,res){
   const sb=gateway();const rpc=(name,args={},token)=>sb('/rest/v1/rpc/'+name,{method:'POST',body:args,token});
   const news=async token=>{const [notices,settings]=await Promise.all([sb('/rest/v1/noix_notices?select=*&order=published_at.desc&limit=50',{token}),sb('/rest/v1/noix_settings?select=value&key=eq.release',{token})]);return {notices:notices.map(n=>({...n,published:Date.parse(n.published_at)})),release:{...defaultRelease,...settings[0]?.value,build:build.id}};};
   if(path==='news'&&method==='GET')return send(await news());
-  if(['register','forgot','login'].includes(path)&&method==='POST'){
-   if(typeof body.email!=='string'||!/^\S+@\S+\.\S+$/.test(body.email)||body.email.length>254)fail('请输入有效邮箱。');
-   const email=body.email.trim().toLowerCase(),redirect='https://'+req.headers.host+'/';
-   if(path!=='forgot'&&(typeof body.password!=='string'||body.password.length<10||body.password.length>256))fail('密码需为10至256个字符。');
-   if(path==='register'){await sb('/auth/v1/signup?redirect_to='+encodeURIComponent(redirect),{method:'POST',body:{email,password:body.password}});return send({message:'请前往邮箱完成验证，然后返回应用登录。'});}
+  if(['register','resend','forgot','login'].includes(path)&&method==='POST'){
+   const email=typeof body.email==='string'?body.email.trim().toLowerCase():'';
+   if(!/^\S+@\S+\.\S+$/.test(email)||email.length>254)fail('请输入有效邮箱。');
+   const redirect='https://'+req.headers.host+'/';
+   if(path==='register')checkNewPassword(body.password);
+   if(path==='login'&&(typeof body.password!=='string'||!body.password))fail('请输入密码。');
+   if(path==='register'){await sb('/auth/v1/signup?redirect_to='+encodeURIComponent(redirect),{method:'POST',body:{email,password:body.password}});return send({message:REGISTERED});}
+   if(path==='resend'){await sb('/auth/v1/resend?redirect_to='+encodeURIComponent(redirect),{method:'POST',body:{type:'signup',email}});return send({message:'如果此邮箱正在等待验证，新的验证邮件会在几分钟内送达。请同时查看垃圾邮件箱。'});}
    if(path==='forgot'){await sb('/auth/v1/recover?redirect_to='+encodeURIComponent(redirect),{method:'POST',body:{email}});return send({message:'如果此邮箱已注册，你将收到重设密码邮件。'});}
    const session=await sb('/auth/v1/token?grant_type=password',{method:'POST',body:{email,password:body.password}});if(!session.user?.email_confirmed_at)fail('请先验证邮箱。',403);setSession(res,session);return send({ok:true});
   }
@@ -46,7 +51,7 @@ export default async function handler(req,res){
   if(!auth?.user.email_confirmed_at)fail('请先登录并验证邮箱。',401);
   const token=auth.token;
   if(path==='logout'&&method==='POST'){await sb('/auth/v1/logout?scope=local',{method:'POST',token});setSession(res,null);return send({ok:true});}
-  if(path==='reset'&&method==='POST'){if(typeof body.password!=='string'||body.password.length<10||body.password.length>256)fail('密码需为10至256个字符。');await sb('/auth/v1/user',{method:'PUT',token,body:{password:body.password}});return send({message:'密码已更新。'});}
+  if(path==='reset'&&method==='POST'){checkNewPassword(body.password);await sb('/auth/v1/user',{method:'PUT',token,body:{password:body.password}});return send({message:'密码已更新。'});}
   if(path==='redeem'&&method==='POST'){if(typeof body.code!=='string'||body.code.length>100)fail('兑换码无效。');await rpc('noix_redeem',{raw_code:body.code},token);return send({ok:true});}
   if(path==='admin/dashboard'&&method==='GET')return send({...await rpc('noix_dashboard',{},token),release:(await news(token)).release});
   if(path==='admin/codes'&&method==='POST')return send({codes:await rpc('noix_generate_codes',{quantity:body.count,valid_days:body.days},token)});
