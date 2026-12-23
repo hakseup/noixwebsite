@@ -1,8 +1,9 @@
 // 把 C1 公开词典（CFDICT + Wiktionary，CC BY-SA）整理成搜索用的小文件：/mots/00.json … ff.json。
 // 只取词、词性、释义和词形，不含任何题库内容；署名见 /mots/NOTICE.txt。
+// 音标在 /mots/api/00.json … 3f.json：{单词:音标}，来自 scripts/phonetique.tsv。
 // 每片：{查词键:[{w 词, g 释义, p 词性, f 词形, l 原形, n 常见度} | {z:[[法语,释义,词性]]}（中文查法语）]}
 import {readFileSync,readdirSync,writeFileSync,mkdirSync,copyFileSync} from 'node:fs';
-import {lexKey,shardOf} from '../src/lexique.js';
+import {IPA_SHARDS,ipaShardOf,lexKey,shardOf} from '../src/lexique.js';
 
 const POS={n:'n.',v:'v.',adj:'adj.',adv:'adv.',pron:'pron.',prep:'prép.',conj:'conj.',det:'dét.',article:'art.',intj:'interj.',num:'num.',phrase:'loc.',prep_phrase:'loc.',proverb:'prov.'};
 const CROSS=/[節國學說語廳]|屈折|参看|人称|另一种|替代拼|拼写|替代型|专有名称|过去分词|的复数|的阴性/;
@@ -49,6 +50,10 @@ export function buildLexique(from,out){
  for(const [zh,list] of byZh)put(zh,{z:list.sort((a,b)=>score(b)-score(a)||a[0].length-b[0].length).slice(0,5).map(x=>x.slice(0,3))});
  mkdirSync(out,{recursive:true});
  for(const [id,data] of Object.entries(shards))writeFileSync(`${out}/${id}.json`,JSON.stringify(data));
+ const api=Array.from({length:IPA_SHARDS},()=>({}));
+ for(const line of readFileSync(new URL('phonetique.tsv',import.meta.url),'utf8').trim().split('\n')){const [w,ipa]=line.split('\t');api[parseInt(ipaShardOf(w),16)][w]=ipa;}
+ mkdirSync(out+'/api',{recursive:true});
+ api.forEach((data,i)=>writeFileSync(`${out}/api/${i.toString(16).padStart(2,'0')}.json`,JSON.stringify(data)));
  for(const f of ['NOTICE.txt','CC-BY-SA-4.0.txt'])copyFileSync(from+'/'+f,out+'/'+f);
  return words.size;
 }

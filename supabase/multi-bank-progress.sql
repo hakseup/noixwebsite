@@ -1,14 +1,17 @@
--- 胡桃法语合并站点：为 B2 以外的题库（目前为 DALF C1）保存独立学习记录。
+-- 胡桃法语合并站点：为 B2 以外的内容保存独立学习记录，目前有 c1（DALF C1 题库）和 mots（门户「单词」：学习记录、自定义词书、生词本）。
+-- 2026-12 增加了 mots；以前执行过这个文件的，再执行一次就会开通，已有记录不变。
 -- 只新增表和函数，不修改或删除现有的 noix_progress、noix_access、noix_codes 等数据。
 -- 在 Supabase SQL Editor 中执行一次即可；重复执行是安全的。
 create table if not exists public.noix_bank_progress(
  user_id uuid not null references auth.users on delete cascade,
- bank text not null check(bank in ('c1')),
+ bank text not null check(bank in ('c1','mots')),
  revision bigint not null,
  state jsonb not null,
  updated_at timestamptz not null default now(),
  primary key(user_id,bank)
 );
+alter table public.noix_bank_progress drop constraint if exists noix_bank_progress_bank_check;
+alter table public.noix_bank_progress add constraint noix_bank_progress_bank_check check(bank in ('c1','mots'));
 alter table public.noix_bank_progress enable row level security;
 drop policy if exists bank_progress_read on public.noix_bank_progress;
 create policy bank_progress_read on public.noix_bank_progress for select to authenticated using(user_id=(select auth.uid()) and (select noix_private.verified()));
@@ -19,7 +22,7 @@ create or replace function noix_private.save_bank_progress(bank_id text,expected
 declare rev bigint; stamp timestamptz:=now();
 begin
  if not noix_private.verified() then raise exception 'Verified login required'; end if;
- if bank_id is distinct from 'c1' then raise exception 'Unknown bank'; end if;
+ if bank_id is null or bank_id not in ('c1','mots') then raise exception 'Unknown bank'; end if;
  if jsonb_typeof(new_state) is distinct from 'object' or pg_column_size(new_state)>4000000 then raise exception 'Invalid state'; end if;
  perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended('bank-progress:'||bank_id||':'||auth.uid()::text,0));
  select revision into rev from public.noix_bank_progress where user_id=auth.uid() and bank=bank_id; rev:=coalesce(rev,0);

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {mkdtempSync,readFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {buildLexique} from '../scripts/build-lexique.mjs';
-import {lookup} from '../src/lexique.js';
+import {ipaOf,lookup} from '../src/lexique.js';
 
 let index,search,sentences,isZh;
 before(async()=>{
@@ -25,6 +25,10 @@ test('every article result carries a passage with the word marked',async()=>{
   const r=await find(q);assert.ok(r.articles.length,q);
   for(const a of r.articles)for(const p of a.found)assert.ok(p.hits.fr.length+p.hits.zh.length>0,q+' '+a.id);
  }
+});
+test('phonetics for custom words: articles, elisions and phrases',async()=>{
+ assert.equal(await ipaOf('la maison'),'mɛzɔ̃');assert.equal(await ipaOf('L’école'),'ekɔl');assert.equal(await ipaOf('le pain d’épices'),'pɛ̃ depis');
+ assert.equal(await ipaOf('le verre d’eau'),'vɛʁ do');assert.equal(await ipaOf('zzzz'),'');
 });
 test('conjugated forms belong to the same word, look-alikes do not',async()=>{
  const got=new Set(shown(await find('manger')));

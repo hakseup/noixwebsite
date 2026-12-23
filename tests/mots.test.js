@@ -2,7 +2,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {THEME_BOOKS} from '../src/mots.js';
-import {SITE_BOOKS,advance,check,choices,diff,grade,groupsOf,isDue,mastered,parseWords,formatWords,startQueue,stepsFor,target,wordKey} from '../src/mots-core.js';
+import {NOTE_BY_THEME} from '../src/mots-exemples.js';
+import {fold} from '../src/lexique.js';
+import {SITE_BOOKS,advance,check,choices,diff,grade,groupsOf,isDue,markPhrase,mastered,noteOf,parseWords,formatWords,startQueue,stepsFor,target,wordKey} from '../src/mots-core.js';
 
 test('every built-in word is complete and appears once',()=>{
  const seen=new Set();
@@ -13,6 +15,26 @@ test('every built-in word is complete and appears once',()=>{
  }
  const total=kind=>SITE_BOOKS.filter(b=>b.kind===kind).reduce((n,b)=>n+b.items.length,0);
  assert.equal(total('level'),seen.size);assert.equal(total('theme'),seen.size);
+});
+test('every built-in word has a phonetic form and an example that really uses it',()=>{
+ for(const b of THEME_BOOKS){
+  const notes=NOTE_BY_THEME[b.id];assert.equal(notes.length,b.items.length,b.id);
+  b.items.forEach((w,i)=>{
+   const n=notes[i];
+   assert.match(n.ipa,/^[\p{L}\p{M} ]+$/u,w.fr);assert.ok(n.parts.length>=3&&n.parts.length%2,w.fr);const used=n.parts.filter((_,k)=>k%2).join(' ');assert.match(n.zh,/[\u4e00-\u9fff].*[。！？]$/,w.fr);
+   // 变位后至少开头两个字母一样。
+   const stem=s=>fold(s).replace(/^(?:(?:le|la|les|un|une|se|me|avoir|ai|a|cet|cette|son) |[ls]’|aux? )+/,'');
+   assert.equal(stem(used).slice(0,2),stem(w.fr).slice(0,2),w.fr+' / '+used);
+  });
+ }
+});
+test('examples for words people add themselves',()=>{
+ assert.equal(noteOf({fr:'maison'}).parts[1],'La maison');
+ assert.deepEqual(markPhrase('L’eau est froide, un seau aussi.','l’eau'),['','L’eau',' est froide, un seau aussi.']);
+ assert.deepEqual(markPhrase('Le seau est plein.','l’eau'),['Le seau est plein.']);
+ const own=noteOf({fr:'le zigzag',ipa:'[ziɡzaɡ]',example:'« Il fait un zigzag. »'});
+ assert.equal(own.ipa,'ziɡzaɡ');assert.deepEqual(own.parts,['Il fait un ','zigzag','.']);
+ assert.equal(noteOf({fr:'inconnu'}).parts,null);
 });
 test('answers: article, accents, apostrophes and ligatures',()=>{
  const ok=(typed,fr,o)=>assert.equal(check(typed,fr,o).ok,true,typed),no=(typed,fr,why,o)=>assert.deepEqual(check(typed,fr,o),{ok:false,why},typed);

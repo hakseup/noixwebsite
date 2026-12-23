@@ -73,7 +73,7 @@
 .ap-side{display:grid;align-content:center;gap:12px;padding:24px 0 24px 34px}
 .ap-side>p:not(.ap-stats){font-size:17px}
 .ap-pile{align-self:end;padding:30px 34px 0 26px;display:grid}
-.ap-pile a{display:flex;align-items:center;gap:14px;height:66px;padding:0 22px 0 30px;border:2px solid var(--line);border-bottom:0;border-radius:9px 4px 4px 9px;background:linear-gradient(90deg,transparent 14px,var(--line) 14px 16px,transparent 16px),var(--paper);transition:translate .18s}
+.ap-pile a{display:flex;align-items:center;gap:14px;height:66px;padding:0 22px 0 30px;border:2px solid var(--line);margin-bottom:-2px!important;border-radius:9px 4px 4px 9px;background:linear-gradient(90deg,transparent 14px,var(--line) 14px 16px,transparent 16px),var(--paper);transition:translate .18s}
 .ap-pile a:nth-child(1){margin:0 60px 0 44px}.ap-pile a:nth-child(2){margin:0 24px 0 70px;background-color:var(--leaf)}.ap-pile a:nth-child(3){margin:0 50px 0 20px}.ap-pile a:nth-child(4){margin:0 10px 0 38px;background-color:var(--leaf)}.ap-pile a:nth-child(5){margin:0 26px 0 0}
 .ap-pile a:hover{translate:-10px 0}
 .ap-pile a[aria-current]{background-color:var(--peach)}

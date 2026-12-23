@@ -12,6 +12,16 @@ function shard(id){
  if(!cache.has(id))cache.set(id,fetch(`/mots/${id}.json`).then(r=>{if(!r.ok)throw Error('mots '+r.status);return r.json();}).catch(()=>{cache.delete(id);return null;}));
  return cache.get(id);
 }
+// 音标单独分片（每片几 KB），整本自定义词书都标音标也不用下载词典正文。
+export const IPA_SHARDS=64;
+export const ipaShardOf=word=>(parseInt(shardOf(word),16)%IPA_SHARDS).toString(16).padStart(2,'0');
+const SMALL={le:'lə',la:'la',les:'le',un:'œ̃',une:'yn',de:'də',du:'dy',des:'de',à:'a',au:'o',aux:'o',en:'ɑ̃',et:'e',se:'sə',ne:'nə',que:'kə',"d'":'d',"l'":'l',"s'":'s',"n'":'n',"j'":'ʒ',"m'":'m',"t'":'t',"c'":'s',"qu'":'k'};
+// 单词的音标（不含冠词）；短语按词拼起来，有一个词查不到就返回空。
+export async function ipaOf(text){
+ const words=norm(text).replace(/^(?:(?:le|la|les|un|une) |l')(?=.)/,'').split(/\s+|(?<=^(?:[dlsnjmtc]|qu)'|\s(?:[dlsnjmtc]|qu)')/).filter(Boolean);
+ const sounds=await Promise.all(words.map(async w=>SMALL[w]||(await shard('api/'+ipaShardOf(w)))?.[w]));
+ return sounds.every(Boolean)?words.map((w,i)=>sounds[i]+(w.endsWith("'")||i===words.length-1?'':' ')).join(''):'';
+}
 const entriesFor=async key=>(await shard(shardOf(key)))?.[key]||[];
 const norm=s=>s.normalize('NFC').toLowerCase().replace(/[’‘]/g,"'").trim();
 // être、avoir 这类词的变位形式（est、a、suis）本身也是别的词，要把原形排在前面。

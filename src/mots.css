@@ -76,11 +76,27 @@ small.mots-err{text-decoration:line-through}
 .mots-input::placeholder{color:#b5b4ae;font-size:.55em}
 .mots-run.right .mots-input{color:var(--green);border-color:var(--green)}
 .mots-zh{min-height:1.6em;font-size:18px}
+/* 音标、例句 */
+.mots-ipa{font-family:'Helvetica Neue',Arial,'Segoe UI',system-ui,sans-serif;color:var(--muted);letter-spacing:.01em}
+.mots-sound{min-height:1.5em;font-size:17px}
+.mots-table td .mots-ipa{display:block;font-size:13.5px;line-height:1.4}
+.mots-phrase{line-height:1.5}
+.mots-phrase mark{background:none;color:var(--orange);font-weight:600}
+.mots-phrase .learn-status{vertical-align:middle;margin-left:6px;padding:0;border:0;background:none;color:var(--muted)}
+.mots-phrase small{display:block}
+.mots-run .mots-phrase{font-size:19px}
+.mots-run .mots-phrase small{font-size:15px}
+.mots-table .mots-phrase{font-size:14.5px;color:var(--ink-soft)}
+.mots-table .mots-phrase small{font-size:13px}
+.mots-phrase-slot{min-height:52px}
+.mots-blank{display:inline-block;width:4.5em;border-bottom:2px solid var(--orange);margin:0 .15em}
+.mots-sync{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:inherit;padding:0;font-family:var(--body);font-size:14px}
+button.mots-sync{text-decoration:underline;text-underline-offset:3px}
 .mots-accents{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
 .mots-accents button{min-width:34px;height:34px;border:1.5px solid #ded8cb;border-radius:9px;background:#fffaf2;font-size:17px}
 .mots-accents button:hover{border-color:var(--orange)}
-.mots-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:min(820px,100%)}
-.mots-options button{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:66px;padding:10px 16px;border:1.5px solid #ded8cb;border-radius:16px;background:#fffaf2;text-align:left;font-size:17px;opacity:1}
+.mots-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:min(820px,100%)}
+.mots-options button{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:54px;padding:8px 16px;border:1.5px solid #ded8cb;border-radius:16px;background:#fffaf2;text-align:left;font-size:17px;opacity:1}
 .mots-options button:hover:not(:disabled){border-color:var(--orange)}
 .mots-options .unknown{min-height:44px;color:var(--ink-soft);font-size:15px}
 .mots-options button:disabled{opacity:.6}

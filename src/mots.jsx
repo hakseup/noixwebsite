@@ -1,6 +1,6 @@
 // 「系统学习 · 单词」：词书列表、词书页、自定义词书。练习界面在 mots-practice.jsx，规则在 mots-core.js。
 import React,{useEffect,useMemo,useState} from 'react';
-import {ArrowRight,Check,FileUp,Pencil,Play,Plus,Search,Settings2,Trash2,Volume2} from 'lucide-react';
+import {ArrowRight,Check,Cloud,CloudOff,FileUp,Pencil,Play,Plus,Search,Settings2,Trash2,Volume2} from 'lucide-react';
 import {canSpeak,sayWord} from './speech.js';
 import {useAccount} from './account.jsx';
 import {useWordbook} from './wordbook.js';
@@ -10,6 +10,8 @@ import {lookup} from './lexique.js';
 import {MAX_WORDS,MODES,SITE_BOOKS,formatWords,groupsOf,isDue,mastered,parseWords,target,wordKey} from './mots-core.js';
 import {useMots} from './mots-store.js';
 import {ModePills,Practice,SettingsDialog} from './mots-practice.jsx';
+import {Ipa,Phrase,withNote} from './mots-note.jsx';
+import {retrySync,useSyncStatus} from './mots-sync.js';
 import './mots.css';
 
 const BASE='#/apprendre/vocabulaire';
@@ -50,6 +52,14 @@ function Books({scope,Hero,segments}){
  return <Library Hero={Hero} mots={mots} books={books}/>;
 }
 
+// 学习记录保存在哪里，一眼能看到。
+function SyncState(){
+ const status=useSyncStatus(),account=useAccount();
+ if(!account.ready)return null;
+ if(!account.user)return <button type="button" className="mots-sync" onClick={()=>account.open('login')}><CloudOff size={15}/> 登录后，学习记录和词书会跟着账号走</button>;
+ if(status==='error')return <button type="button" className="mots-sync" onClick={retrySync}><CloudOff size={15}/> 暂时没同步上，已存在本机，点这里重试</button>;
+ return <span className="mots-sync" role="status">{status==='off'?<><CloudOff size={15}/> 云端同步还没开通，记录先存在本机</>:<><Cloud size={15}/> {status==='saving'?'正在同步…':'已同步到账号'}</>}</span>;
+}
 const countMastered=(mots,items)=>items.filter(w=>mots.isMastered(w.fr)).length;
 
 /* ---------- 词书列表 ---------- */
@@ -60,6 +70,7 @@ function Library({Hero,mots,books}){
   <Hero kicker={<><a href="#/apprendre">Apprendre</a> › Vocabulaire · <span>单词</span></>} title="Les mots." subtitle="挑一本词书，用听写、默写、选义把单词记牢。"
    aside={<div className="mots-hero">
     <p>已掌握 {known} 个词 · 错词 {books.find(b=>b.id==='erreurs').items.length} 个</p>
+    <SyncState/>
     <div className="mots-pills" role="group" aria-label="词书分类">{[['','全部'],['level','按水平'],['theme','按主题'],['mine','我的词书']].map(([k,zh])=><button key={k} type="button" aria-pressed={kind===k} onClick={()=>setKind(k)}>{zh}</button>)}<a href={bookHref('nouveau')}><Plus size={15}/> 新建词书</a></div>
    </div>}/>
   <main className="grid-bg"><div className="wrap stack mots-library">
@@ -114,16 +125,17 @@ function BookPage({Hero,mots,notebook,books,book,focus}){
      <div className="learn-toolbar">
       <label className="learn-search"><Search size={16}/><input type="search" value={query} onChange={e=>setQuery(e.target.value)} aria-label="在这本词书里搜索" placeholder="搜索这本词书"/></label>
       {levels.length>1&&<div className="learn-filters" role="group" aria-label="按难度筛选">{['',...levels].map(l=><button type="button" className={l?'hand':''} key={l} aria-pressed={level===l} onClick={()=>setLevel(l)}>{l||'全部'}</button>)}</div>}
+      <div className="learn-filters mots-show" role="group" aria-label="显示内容">{[['ipa','音标'],['phrase','例句']].map(([k,zh])=><button key={k} type="button" aria-pressed={settings[k]} onClick={()=>mots.set({[k]:!settings[k]})}>{zh}</button>)}</div>
       {editable&&<a className="btn" href={bookHref(book.id,'modifier')}><Pencil size={14}/> 编辑词书</a>}
      </div>
      {shown.length?<table className="learn-words mots-table"><thead><tr><th>单词 / 表达</th><th>词性</th><th>释义</th>{levels.length>0&&<th>难度</th>}<th>状态</th><th><span className="sr-only">发音和生词本</span></th></tr></thead>
       <tbody>{shown.map(w=>{const known=mots.isMastered(w.fr),saved=notebook.has(w.fr);return <tr key={w.id} className={w.id===focus?'focused':''}>
-       <td className="serif" lang="fr">{w.fr}{w.err&&<small className="mots-err" title="上次写成">{w.err}</small>}</td><td>{w.pos}</td><td>{w.zh||<span className="muted">没有释义</span>}</td>
+       <td className="serif" lang="fr">{w.fr}{w.err&&<small className="mots-err" title="上次写成">{w.err}</small>}<Ipa word={w} on={settings.ipa}/></td><td>{w.pos}</td><td>{w.zh||<span className="muted">没有释义</span>}{settings.phrase&&<Phrase word={w} play={sayWord}/>}</td>
        {levels.length>0&&<td><span className="hand learn-level-badge">{w.level}</span></td>}
        <td><button className="learn-status" type="button" aria-pressed={known} aria-label={w.fr+' 已掌握'} onClick={()=>mots.toggle(w)}>{known?'已掌握':'未掌握'}</button></td>
        <td className="mots-tools">{canSpeak()&&<button className="learn-status" type="button" aria-label={'朗读 '+w.fr} onClick={()=>sayWord(w.fr)}><Volume2 size={16}/></button>}
         {book.id==='carnet'?<button className="learn-status" type="button" aria-label={'从生词本删除 '+w.fr} onClick={()=>notebook.remove(w.fr)}><Trash2 size={16}/></button>
-         :<button className="learn-status" type="button" disabled={saved} aria-label={(saved?'已在生词本：':'加入生词本：')+w.fr} title={saved?'已在生词本':'加入生词本'} onClick={()=>notebook.add(w)}>{saved?<Check size={16}/>:<Plus size={16}/>}</button>}</td>
+         :<button className="learn-status" type="button" disabled={saved} aria-label={(saved?'已在生词本：':'加入生词本：')+w.fr} title={saved?'已在生词本':'加入生词本'} onClick={()=>notebook.add(withNote(w))}>{saved?<Check size={16}/>:<Plus size={16}/>}</button>}</td>
       </tr>;})}</tbody></table>:<p className="muted">没有匹配的单词。</p>}
     </>}
    </section>
@@ -175,7 +187,7 @@ function BookEditor({Hero,mots,book}){
      {book&&(confirm?<button type="button" className="btn mots-danger" onClick={()=>{mots.removeBook(book.id);location.hash=BASE;}}>确定删除，不能恢复</button>:<button type="button" className="btn" onClick={()=>setConfirm(true)}><Trash2 size={14}/> 删除词书</button>)}
     </div>
     {note&&<p className="small" role="status">{note}</p>}
-    <p className="muted small">中文释义可以不写，保存时会从站内词典自动补上。也可以直接从 Excel 复制两列粘贴。一本最多 {MAX_WORDS} 个词，保存在这台设备的浏览器里。</p>
+    <p className="muted small">中文释义可以不写，保存时会从站内词典自动补上。也可以直接从 Excel 复制两列粘贴。一本最多 {MAX_WORDS} 个词。登录后会同步到账号，换设备也能用。</p>
    </form>
    <aside className="card"><p className="hand kicker">Aperçu · <span>预览</span></p>
     {items.length?<ul className="mots-preview">{items.slice(0,200).map(w=><li key={w.fr}><b className="serif" lang="fr">{w.fr}</b><small className="muted">{w.pos}</small><span>{w.zh||<i className="muted">待补全</i>}</span></li>)}{items.length>200&&<li className="muted">还有 {items.length-200} 个词</li>}</ul>:<p className="muted">左边写下单词，这里会显示识别结果。</p>}
