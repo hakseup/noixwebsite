@@ -10,7 +10,8 @@ import {THEMES,NIGHT_MODES,useTheme} from './theme.js';
 import {NAV,HERO,TODAY,BANKS,UPCOMING_BANKS,NEWS} from './site.js';
 import {Learn} from './learn.jsx';
 import {Admin} from './admin.jsx';
-import {About,Contribute,Sources,Contact,Favorites,SearchPage,FOOTER_LINKS,PAGE_TITLES} from './pages.jsx';
+import {About,Contribute,Sources,Contact,Favorites,FOOTER_LINKS,PAGE_TITLES} from './pages.jsx';
+import {SearchPage} from './search-page.jsx';
 import {useWordbook,canSpeak,speak} from './wordbook.js';
 import {overview} from './progress.js';
 import {ARTICLES,articleById,frShortDate} from './articles.js';
@@ -53,7 +54,7 @@ function Header({route}){
    {NAV.map(n=><a key={n.id} href={'#/'+n.id} onClick={()=>setOpen(false)} className={route===n.id?'active':''} aria-current={route===n.id?'page':undefined}>{n.zh}<small className="hand">{n.fr}</small></a>)}
   </nav>
   <form className="search" role="search" onSubmit={e=>{e.preventDefault();location.hash='#/recherche?q='+encodeURIComponent(q.trim());}}>
-   <Search size={16} aria-hidden="true"/><input aria-label="搜索" placeholder="搜索语法、词汇、文章" value={q} onChange={e=>setQ(e.target.value)}/>
+   <Search size={16} aria-hidden="true"/><input aria-label="搜索" placeholder="搜单词或中文意思" value={q} onChange={e=>setQ(e.target.value)}/>
   </form>
   <AvatarMenu initial={initial} route={route}/>
  </header>;
