@@ -1,6 +1,51 @@
 // 短讯：编辑部根据来源用自己的话写的短新闻，新的放最上面。站内阅读，来源在文末标注。
 // 每条：date 发布日，body 为 [法语, 中文] 2–4 段，vocab 3–5 个词，sources 至少一条带链接。
 export const BREVES_LIST=[
+ {id:'breve-2026-12-24-super-lune',kind:'breve',date:'2026-12-24',level:'A2-B1',topic:'天文',
+  title:'Une super Lune pour le réveillon',zh:'平安夜，抬头看超级月亮',
+  body:[
+   ['Ce soir, levez les yeux avant de passer à table. La Lune était pleine cette nuit, à 2 h 28, et elle sera encore presque ronde pour le réveillon.','今晚入席之前，先抬头看看。月亮在今天凌晨 2 点 28 分达到满月，到了平安夜，看起来还是几乎正圆。'],
+   ['Ce matin, elle passe à environ 356 600 kilomètres de la Terre. Une pleine Lune n’avait pas été aussi proche depuis janvier 2018. Elle peut paraître jusqu’à 14 % plus large que lorsqu’elle est au plus loin.','今天上午，它离地球只有约 35.66 万公里。上一次满月离我们这么近，还是 2018 年 1 月。和离得最远的满月相比，它看起来最多能宽 14%。'],
+   ['Le meilleur moment, c’est quand elle se lève, peu après le coucher du soleil : près de l’horizon, elle semble énorme. C’est dans la moitié sud du pays que le ciel devrait être le plus dégagé.','最好的观赏时间是日落后不久、月亮刚升起的时候：贴近地平线时，它显得特别大。预计法国南半部的天空最晴朗。'],
+  ],
+  vocab:[['la pleine Lune','满月'],['le réveillon','平安夜（或跨年夜）的晚餐、守夜'],['lever les yeux','抬头看'],['le coucher du soleil','日落'],['un ciel dégagé','晴朗无云的天空']],
+  sources:[{name:'Tameteo',url:'https://www.tameteo.com/actualites/astronomie/super-lune-de-noel-la-plus-grosse-et-la-plus-lumineuse-depuis-9-ans.html'},{name:'Futura, blog de J.-B. Feldmann',url:'https://blogs.futura-sciences.com/feldmann/2026/12/21/le-24-decembre-la-pleine-lune-sera-la-plus-proche-depuis-2018/'}]},
+ {id:'breve-2026-12-24-presidentielle',kind:'breve',date:'2026-12-24',level:'B1',topic:'时事',
+  title:'Présidentielle : on votera une semaine plus tôt',zh:'法国总统大选提前一周',
+  body:[
+   ['L’élection présidentielle aura lieu les dimanches 11 et 25 avril 2027, et non les 18 avril et 2 mai. L’Élysée l’a annoncé mercredi 23 décembre.','法国总统大选将在 2027 年 4 月 11 日和 25 日两个周日举行，而不是原定的 4 月 18 日和 5 月 2 日。爱丽舍宫在 12 月 23 日周三宣布了这个决定。'],
+   ['Le second tour devait tomber au lendemain des défilés du 1er mai, ce qui inquiétait des responsables politiques et syndicaux. Raphaël Glucksmann, Bruno Retailleau et Édouard Philippe, entre autres, demandaient un changement. Le Rassemblement national y était favorable aussi, mais s’inquiétait du coût pour les partis.','原定的第二轮正好在五一游行的第二天，一些政界和工会人士对此感到担心。格鲁克斯曼、勒塔约、菲利普等人都要求改期。国民联盟也赞成，但担心各党因此多花钱。'],
+   ['Pour les électeurs, une date compte surtout : le 5 mars. C’est désormais le dernier jour pour s’inscrire sur les listes électorales, sauf cas particuliers. Pour élire le président, il faut avoir la nationalité française.','对选民来说，最要紧的日期是 3 月 5 日：除特殊情况外，这是现在登记选民名册的最后一天。只有法国公民才能投票选总统。'],
+  ],
+  vocab:[['avoir lieu','举行、发生'],['le second tour','第二轮（投票）'],['un défilé','游行'],['s’inscrire','登记、报名'],['un électeur, une électrice','选民']],
+  sources:[{name:'Toute l’Europe',url:'https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-fin-des-incertitudes-sur-le-calendrier-le-scrutin-se-tiendra-les-11-et-25-avril/'},{name:'France Mag',url:'https://www.francemag.fr/article/4513/presidentielle-2027-dates-deux-tours-officiellement-avancees-voici-francais-voteront'},{name:'Landot & associés',url:'https://blog.landot-avocats.net/2026/12/23/presidentielle-avancee-dune-semaine-aux-11-et-25-avril-2027-information-de-lelysee-ce-que-cela-change-pour-les-inscriptions-electorales-les-parrainages-les-procurations-et-devent/'}]},
+ {id:'breve-2026-12-24-noel-au-balcon',kind:'breve',date:'2026-12-24',level:'A2-B1',topic:'天气',
+  title:'Noël au balcon à Perpignan',zh:'佩皮尼昂：在阳台上过圣诞',
+  body:[
+   ['Il pourrait faire de 22 à 24 degrés à Perpignan le jour de Noël. Ce serait un record : le maximum pour un 25 décembre y est de 21,2 degrés, atteint en 2019 et en 2023.','圣诞节当天，佩皮尼昂的气温可能达到 22 至 24 度。真是这样，就会破纪录：当地 12 月 25 日的最高气温是 21.2 度，出现在 2019 年和 2023 年。'],
+   ['Ailleurs, le temps sera calme et doux, mais souvent gris. On attend de 8 à 13 degrés dans la moitié nord, avec des nuages bas. Attention aux bancs de brouillard sur la route, surtout dans le Centre-Ouest.','其他地方天气平静、偏暖，但常常阴沉。北半部预计 8 到 13 度，云层很低。开车要小心一团团的雾，尤其是在中西部。'],
+   ['Un proverbe français dit : « Noël au balcon, Pâques aux tisons. » Autrement dit, si Noël est doux, il fera froid à Pâques. Ce n’est pas une prévision météo, mais c’est parfait pour lancer la conversation à table !','法国有句谚语：“圣诞在阳台，复活节守炉火。”意思是圣诞节暖和，复活节就会冷。这可不是天气预报，不过拿来在饭桌上开个话头，再合适不过！'],
+  ],
+  vocab:[['doux, douce','（天气）温和的'],['un banc de brouillard','一团雾、雾带'],['un tison','烧剩的炭火'],['autrement dit','换句话说'],['un proverbe','谚语']],
+  sources:[{name:'Ouest-France / Météo-France',url:'https://www.ouest-france.fr/meteo/temps-calme-et-sec-bancs-de-brouillard-a-quelle-meteo-faut-il-sattendre-pour-le-reveillon-et-le-jour-de-noel-38ad88e2-fe21-11f1-83ca-55352d6cd7ec'},{name:'Météo Paris',url:'https://www.meteo-paris.com/actualites/noel-au-balcon-des-temperatures-presque-printanieres-dans-certaines-regions'},{name:'Le Journal de la Météo de l’Ain',url:'https://www.lejma.fr/2026/12/22/noel-2026-plutot-au-balcon-quaux-tisons-la-douceur-revient-sur-une-grande-partie-de-la-france/'}]},
+ {id:'breve-2026-12-24-repas',kind:'breve',date:'2026-12-24',level:'A2-B1',topic:'消费',
+  title:'Repas de Noël : le foie gras baisse, les fruits flambent',zh:'圣诞大餐：肥肝降了，水果猛涨',
+  body:[
+   ['Le repas de ce soir coûte un peu plus cher que l’an dernier : 3,4 % de plus, selon l’association de consommateurs UFC-Que Choisir. Elle a comparé les prix de 5 500 drives de supermarchés.','今晚这顿饭比去年贵一点：消费者协会 UFC-Que Choisir 说，涨了 3.4%。它对比了 5500 个超市自提点的价格。'],
+   ['La surprise, c’est que les produits de luxe ne sont pas les coupables. Le foie gras, le saumon fumé et les escargots baissent de 1 %. En revanche, les fruits augmentent de 19 %, les légumes de 9 %, le poisson de 8 % et la viande de 6 %.','没想到的是，“罪魁祸首”并不是奢侈的食材。肥肝、烟熏三文鱼和蜗牛便宜了 1%；反倒是水果涨了 19%，蔬菜 9%，鱼 8%，肉 6%。'],
+   ['Et le dessert ? La bûche ne prend que 2 %. Vous pouvez donc en reprendre une part.','那甜点呢？树桩蛋糕只涨了 2%。所以，再来一块也无妨。'],
+  ],
+  vocab:[['flamber','（价格）猛涨；燃烧'],['un drive','（超市）网上下单自提点'],['un coupable, une coupable','罪魁祸首'],['une bûche','（圣诞）树桩蛋糕；木柴'],['reprendre une part','再来一份']],
+  sources:[{name:'Planet.fr / UFC-Que Choisir',url:'https://www.planet.fr/repas-de-noel-2026-pourquoi-votre-panier-de-reveillon-va-vous-couter-plus-cher.3000726.817030.html'},{name:'Actu Alt Plus',url:'https://www.actu-alt-plus.com/idees-solutions/repas-noel-moins-cher-2026-prix-fruits-foie-gras/47713/'}]},
+ {id:'breve-2026-12-24-rassat',kind:'breve',date:'2026-12-24',level:'B1',topic:'体育',
+  title:'Ski : Paco Rassat gagne en Italie',zh:'滑雪：法国人帕科·拉萨在意大利夺冠',
+  body:[
+   ['Le Français Paco Rassat a remporté mercredi soir le slalom de Madonna di Campiglio, en Italie. Déjà en tête après la première manche, il a gardé son avance jusqu’au bout.','周三晚上，法国选手帕科·拉萨在意大利的麦当娜迪坎皮利奥赢得了回转比赛。第一轮过后他就领先，并把优势一直保持到最后。'],
+   ['Le Brésilien Lucas Pinheiro Braathen termine deuxième, à 43 centièmes de seconde. Un autre Français, Clément Noël, est quatrième : il rate le podium pour 4 centièmes seulement.','巴西选手卢卡斯·皮涅罗·布拉滕获得第二，慢了 0.43 秒。另一位法国人克莱芒·诺埃尔排名第四，只差 0.04 秒就能登上领奖台。'],
+   ['À 28 ans, ce skieur né à Chambéry, en Savoie, gagne pour la troisième fois en Coupe du monde. Et oui, un Noël au pied du podium deux jours avant Noël, cela ne s’invente pas !','这位 28 岁的选手出生在萨瓦省的尚贝里，这是他第三次在世界杯分站赛夺冠。还有个巧合：法语里“诺埃尔”就是“圣诞节”，圣诞前两天，“圣诞”先生差一步上领奖台，编都编不出来！'],
+  ],
+  vocab:[['remporter','赢得'],['une manche','（比赛的）一轮；袖子'],['un centième de seconde','百分之一秒'],['au pied du podium','差一名登上领奖台（第四名）'],['cela ne s’invente pas','编都编不出来']],
+  sources:[{name:'Équipe France',url:'https://www.equipe-france.fr/ski-alpin/coupe-du-monde-2026-2027-paco-rassat-remporte-le-slalom-de-madonna-di-campiglio'},{name:'Archysport (en anglais)',url:'https://www.archysport.com/2026/12/rassat-wins-madonna-campiglio-slalom-third-career-world-cup/'}]},
  {id:'breve-2026-12-23-guimet',kind:'breve',date:'2026-12-23',level:'B1',topic:'展览',
   title:'Le Sichuan antique s’installe à Paris',zh:'三星堆来巴黎了',
   body:[
