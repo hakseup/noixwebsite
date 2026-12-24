@@ -57,4 +57,24 @@ function Rent({b}){
   <p className="lb-rent-r" role="status">这一档的上限约 <b>{euro(max)}</b>，{over>0?<>你填的房租高出 <b className="red">{euro(over)}</b></>:<>你填的房租<b className="green">没有超过上限</b></>}</p>
   <p className="lr-note">{b.note}</p><button type="button" className="lr-btn" onClick={()=>{setM2(b.m2);setRent(b.rent);setCap(0);}}><RotateCcw size={13}/> 重来</button></div>;
 }
-export const EXTRA={quiz:Quiz,chat:Chat,myths:Myths,menu:MenuCard,steps:Steps,receipt:Receipt,letters:Letters,big:Big,chart:Chart,rent:Rent};
+// 拆礼物：点开包装，看嘴上怎么说、心里怎么想。items: [图案, 法语名, 中文名, 嘴上说, 中文, 心里想, 中文]
+const GIFTS={
+ pull:<><path d="M36 24Q50 32 64 24L88 38L80 58L70 52V82Q50 87 30 82V52L20 58L12 38Z" fill="#c4543f"/><path d="M50 74V60M50 60L40 48M50 60L60 48M44 53V44M56 53V44" fill="none" stroke="#fffdf8"/><circle cx="50" cy="70" r="4" fill="#f2c14e"/></>,
+ bougie:<><path d="M30 46H70V84H30Z" fill="#f7d7bf"/><path d="M36 58H64V72H36Z" fill="#fffdf8"/><path d="M50 46V36" fill="none"/><path d="M50 36Q40 26 50 12Q60 26 50 36Z" fill="#f2c14e"/></>,
+ livre:<><path d="M20 24Q36 18 50 28Q64 18 80 24V76Q64 70 50 80Q36 70 20 76Z" fill="#fffdf8"/><path d="M50 28V80M28 36Q36 34 43 38M28 48Q36 46 43 50M57 38Q64 34 72 36M57 50Q64 46 72 48" fill="none"/></>,
+ tasse:<><path d="M70 42Q90 42 86 58Q83 70 68 68" fill="none" strokeWidth="6"/><path d="M24 32H72V72Q72 82 62 82H34Q24 82 24 72Z" fill="#c9e2d6"/><text x="48" y="62" textAnchor="middle" fontSize="16" stroke="none" fill="#262a3d" className="hs">Mari?</text></>,
+};
+function Unwrap({b,bilingual}){
+ const [open,setOpen]=useState({});
+ return <div className="lb-gifts-w"><p className="hand lb-k">Déballez ! · <span>点一下，拆开包裹</span></p>
+  <div className="lb-gifts">{b.items.map(([k,fr,zh,dit,ditZh,pense,penseZh],i)=>open[i]
+   ?<div key={k} className="lb-gift"><svg viewBox="0 0 100 96" aria-hidden="true" stroke="#262a3d" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">{GIFTS[k]}</svg>
+     <p className="lb-gift-n"><b className="serif">{fr}</b><small>{zh}</small></p>
+     <div className="lb-dit"><span className="hand">On dit</span><p className="serif">{dit}</p>{bilingual&&<small>{ditZh}</small>}</div>
+     <div className="lb-pense"><span className="hand">On pense</span><p className="serif">{pense}</p>{bilingual&&<small>{penseZh}</small>}</div></div>
+   :<button key={k} type="button" className="lb-gift wrap" data-n={i} onClick={()=>setOpen(o=>({...o,[i]:true}))} aria-label={`拆开第 ${i+1} 个包裹`}>
+     <svg viewBox="0 0 100 34" aria-hidden="true" fill="var(--bow)" stroke="#262a3d" strokeWidth="2.5" strokeLinejoin="round"><path d="M50 26Q14 -6 12 16Q12 32 50 26Q86 -6 88 16Q88 32 50 26Z"/><circle cx="50" cy="25" r="6"/></svg>
+     <span className="hand">Pour vous</span></button>)}</div>
+  {b.note&&<p className="lr-note">{b.note}</p>}</div>;
+}
+export const EXTRA={deballe:Unwrap,quiz:Quiz,chat:Chat,myths:Myths,menu:MenuCard,steps:Steps,receipt:Receipt,letters:Letters,big:Big,chart:Chart,rent:Rent};
