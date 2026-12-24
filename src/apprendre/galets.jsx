@@ -1,15 +1,26 @@
 // 「踏脚石」：四块慢慢浮动的圆石头，单词是第一块，也是最大的一块。点开一块，它会长大并露出里面的内容。
-import React,{useEffect,useRef,useState} from 'react';
+import React,{useEffect,useMemo,useRef,useState} from 'react';
 import {ArrowRight,X} from 'lucide-react';
 import {MODES} from '../mots-core.js';
 
-// 石头上轮流出现的法语小例子，橙色的字母就是这门课要学的地方。
+// 每块石头上轮流演示一点真实内容，橙色的字母就是这门课要学的地方。
+const FORMULAS=[['de + le =','du'],['à + le =','au'],['de + les =','des'],['si + il =','s’il']];
+const VERB=[['je','e'],['tu','es'],['nous','ons'],['vous','ez'],['ils','ent']];
+const LINKS=[['le','s a','mis'],['vou','s a','vez'],['u','n a','mi']];
+const Word=({fr})=>{const [,article,noun]=/^(les? |la |une? |des |l’)?(.*)$/.exec(fr);return <>{article&&<em>{article}</em>}{noun}</>;};
 const SAYS={
- vocabulaire:[<><em>la</em> noix</>,<><em>le</em> métro</>,<><em>la</em> pluie</>,<><em>un</em> billet</>,<><em>le</em> pain</>],
- grammaire:[<>de + le = <em>du</em></>,<>je <em>ne</em> sais <em>pas</em></>,<><em>plus</em> grand <em>que</em></>,<>que tu <em>viennes</em></>],
- conjugaison:[<>nous parl<em>ons</em></>,<>vous all<em>ez</em></>,<>je <em>suis</em></>,<>ils viend<em>ront</em></>],
- phonetique:[<>le<em>s a</em>mis</>,<>t<em>u</em> ≠ t<em>ou</em>t</>,<><em>un</em> b<em>on</em> v<em>in</em></>],
+ vocabulaire:(n,words)=><span className="ap-word" key={n}><Word fr={words[n%words.length].fr}/></span>,
+ grammaire:n=>{const [sum,result]=FORMULAS[n%FORMULAS.length];return <span className="ap-sum" key={n}>{sum} <em>{result}</em></span>;},
+ conjugaison:n=>{const [who,end]=VERB[n%VERB.length];return <span className="ap-verb"><i key={'q'+n}>{who}</i> parl<em key={'e'+n}>{end}</em></span>;},
+ phonetique:n=>{const [a,b,c]=LINKS[n%LINKS.length];return <span className="ap-link" key={n}>{a}<em>{b}<svg viewBox="0 0 40 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 2Q20 16 37 2" pathLength="1"/></svg></em>{c}</span>;},
 };
+// 单词石头里飘过的真实单词：位置固定，每飘完一次换一个词。
+const SPOTS=[[27,13],[55,8],[76,20],[9,35],[83,43],[10,62],[79,68],[27,80],[55,86]];
+function Drift({words}){
+ const [shown,setShown]=useState(()=>SPOTS.map((_,i)=>i+3));
+ return <div className="ap-drift" aria-hidden="true">{SPOTS.map(([x,y],i)=><span key={i} className="hand" lang="fr" style={{left:x+'%',top:y+'%',animationDelay:-i*2.3+'s'}}
+  onAnimationIteration={()=>setShown(list=>list.map((w,k)=>k===i?w+SPOTS.length:w))}>{words[shown[i]%words.length].fr}</span>)}</div>;
+}
 const TEASERS={grammaire:'从冠词到虚拟式',conjugaison:'从 être 到 venir',phonetique:'从元音到联诵'};
 const calm=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -49,6 +60,8 @@ function Lessons({track}){
 
 export function Galets({home,mots}){
  const [open,setOpen]=useState(null),stage=useRef(null);
+ // 从每本主题词书里取几个短词，第一个是我们的「核桃」。
+ const words=useMemo(()=>[{fr:'la noix',zh:'核桃'},...[0,1,2].flatMap(n=>home.themes.map(b=>b.items.filter(w=>/^(les?|la|une?) \S{3,7}$/.test(w.fr))[n]).filter(Boolean))],[]);
  const stones=[{id:'vocabulaire',zh:'单词',teaser:`${home.total} 个词，${MODES.length} 种练法`},...home.tracks.map(t=>({id:t.id,zh:t.zh,teaser:TEASERS[t.id],track:t}))];
  const turnOf=useTurns(stones.length,open!==null);
  useEffect(()=>{
@@ -67,11 +80,11 @@ export function Galets({home,mots}){
  const rest=stones.filter(s=>s.id!==open);
  return <div className={'wrap ap-o'+(open?' has-open':'')} ref={stage} onPointerMove={lean} onClick={e=>{if(e.target===e.currentTarget)setOpen(null);}}>
   {stones.map((s,n)=>{
-   const isOpen=s.id===open,says=SAYS[s.id],turn=turnOf(n)%says.length;
+   const isOpen=s.id===open,turn=turnOf(n);
    return <section key={s.id} className={'ap-stone'+(isOpen?' is-open':'')} data-n={n+1} data-slot={open?isOpen?'open':rest.indexOf(s)+1:undefined}>
-    <div className="ap-float"><div className="ap-shape"/>
+    <div className="ap-float"><div className="ap-shape"/>{!s.track&&!open&&<Drift words={words}/>}
      <button type="button" className="ap-face" aria-expanded={isOpen} aria-controls={'ap-in-'+s.id} onClick={()=>setOpen(isOpen?null:s.id)}>
-      <h2>{s.zh}</h2><span key={turn} className="hand" lang="fr">{says[turn]}</span><small>{s.teaser}</small>
+      <h2>{s.zh}</h2><span className="hand ap-say" lang="fr">{SAYS[s.id](turn,words)}</span>{!s.track&&!open&&<span className="ap-zh" key={turn}>{words[turn%words.length].zh.split(/[；，]/)[0]}</span>}<small>{s.teaser}</small>
       {isOpen&&<X className="ap-x" size={20} aria-label="收起"/>}
      </button>
      <div className="ap-in" id={'ap-in-'+s.id} hidden={!isOpen}>{isOpen&&(s.track?<Lessons track={s.track}/>:<Words home={home} mots={mots}/>)}</div>
