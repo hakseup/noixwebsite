@@ -17,6 +17,10 @@ import {reconcileAnnotations} from './annotation-utils.js';
 import {currentAttemptResults} from './attempt-results.js';
 
 import '../../shared/bank-sidebar.css';
+import '../../shared/noix-bank.css';
+import {SiteHeader} from '../../shared/site-header.jsx';
+import {mirrorToCarnet} from '../../shared/carnet-bridge.js';
+import {makePersonalWords} from './vocabulary.js';
 import {PdfDownloads} from './pdf-downloads.jsx';
 import {C1Paywall} from './access.jsx';
 
@@ -90,7 +94,8 @@ function App(){
  const filtered=exercises.filter(e=>(active==='all'||e.category===active)&&(topic==='全部主题'||e.topic===topic)&&(view!=='bookmarks'||state.bookmarks.includes(e.id))&&(view!=='mistakes'||wrongIds.has(e.id))&&(view!=='history'||state.attempts[e.id])&&(`${e.title} ${e.titleZh} ${e.topic} ${(e.searchAliases||[]).join(' ')}`.toLowerCase().includes(search.toLowerCase()))).sort((a,b)=>sort==='title'?a.title.localeCompare(b.title,'fr'):sort==='progress'?Number(!!state.attempts[b.id])-Number(!!state.attempts[a.id]):0);
  const exerciseGrid=<div className="exercise-grid">{filtered.map(e=><ExerciseCard key={e.id} exercise={e} saved={state.bookmarks.includes(e.id)} attempt={state.attempts[e.id]} open={()=>open(e)} bookmark={()=>toggleBookmark(e.id)}/>)}</div>;
  const navItems=[{id:'library',name:'题库练习',icon:Library},{id:'bookmarks',name:'我的收藏',icon:Bookmark,count:state.bookmarks.length},{id:'mistakes',name:'错题回顾',icon:RotateCcw,count:wrongIds.size},{id:'notes',name:'单词与笔记',icon:NotebookPen,count:Object.values(state.vocabProgress||{}).filter(p=>p.due<=reviewNow).length},{id:'history',name:'练习记录',icon:Clock3},{id:'downloads',name:'下载题目PDF版本',icon:Download}];
- return <div className={'app-shell '+(exercise&&!locked?'is-practicing':view==='home'&&!exercise?'is-home':'')}>
+ useEffect(()=>{mirrorToCarnet(cloud.user?.id,makePersonalWords(exercises,state),'DALF C1');},[cloud.user?.id,state.annotations,state.vocabDefinitions,exercises]);
+ return <><SiteHeader level="DALF C1" user={cloud.user||null} onMenu={()=>setSidebar(true)} menu={[{label:cloud.user?'账号、学习设置与云端备份':'注册 / 登录 · 学习设置',onClick:()=>setSettings(true)}]}/><div className={'app-shell '+(exercise&&!locked?'is-practicing':view==='home'&&!exercise?'is-home':'')}>
   {sidebar&&<div className="sidebar-shade" onClick={()=>setSidebar(false)}/>}
   <aside className={'sidebar '+(sidebar?'is-open':'')}>
    <a className="brand" href="#" onClick={e=>{e.preventDefault();nav('library');}}><Walnut/><span><strong>胡桃法语</strong></span></a>
@@ -120,7 +125,7 @@ function App(){
   </main>
   {settings&&<SettingsDialog cloud={cloud} state={state} update={update} close={()=>setSettings(false)} notify={setToast}/>}
   {toast&&<div className="toast" role="status"><CheckCircle2 size={18}/>{toast}</div>}
- </div>;
+ </div></>;
 }
 function Stat({icon:Icon,value,label,color,suffix}){return <div className="stat"><span className={'stat-icon '+color}><Icon size={20}/></span><div><strong>{value}<small>{suffix}</small></strong><span>{label}</span></div></div>;}
 function ExerciseCard({exercise:e,saved,attempt,open,bookmark}){const c=category(e.category),Icon=ICONS[c.icon];return <article className={'exercise-card '+c.color}><div className="card-top"><span className={'card-type '+c.color}><Icon size={15}/>{c.name}</span><button className={'bookmark-btn '+(saved?'saved':'')} aria-label={saved?'取消收藏 '+e.titleZh:'收藏 '+e.titleZh} aria-pressed={saved} onClick={bookmark}><Bookmark size={18} fill={saved?'currentColor':'none'}/></button></div><button className="card-main" onClick={open}><span className="card-topic">{e.topic}</span><AnnotatedText as="h3" lang="fr" pid="speaking-title" text={e.title}/><p>{e.titleZh}</p></button><div className="card-bottom"><span>{e.category==='speaking'?<><Mic size={13}/> 主题表达 · 2 篇材料</>:e.category==='writing'?<><PenLine size={13}/> 综合写作 · 自由练笔</>:<><FileText size={13}/> {e.questionCount??e.questions.length} 道题{e.audio||e.hasAudio?' · 附音频':''}</>}</span><button className="card-arrow" onClick={open} aria-label={'开始练习 '+e.titleZh}><ArrowUpRight size={19}/></button></div>{attempt&&<span className="practiced-tag"><Check size={11}/> 已练习</span>}</article>;}
@@ -224,4 +229,5 @@ function SettingsDialog({state,update,close,notify,cloud}){
  return <Modal title="学习设置与备份" close={close}><AccountPanel cloud={cloud}/><p className="muted">作答、草稿、收藏和标注保存在当前浏览器，清理浏览器数据会删除记录。你可以导出备份，在另一台设备导入。</p><div className="settings-row"><div><strong>正文大小</strong><p>适用于法语原文阅读</p></div><div className="reader-size"><button aria-label="缩小正文" disabled={state.fontSize<=14} onClick={()=>update({fontSize:Math.max(14,state.fontSize-1)})}><Minus size={16}/></button><span>{state.fontSize}px</span><button aria-label="放大正文" disabled={state.fontSize>=26} onClick={()=>update({fontSize:Math.min(26,state.fontSize+1)})}><Plus size={16}/></button></div></div><div className="settings-backup"><button className="secondary-btn" onClick={()=>{downloadJson(state,'胡桃法语-学习备份-'+dateKey()+'.json');notify('学习备份已导出');}}><Download size={17}/> 导出全部学习数据</button><button className="secondary-btn" onClick={()=>file.current.click()}><Upload size={17}/> 导入学习备份</button><input ref={file} type="file" accept=".json,application/json" hidden onChange={importFile}/></div>{error&&<p role="alert" className="inline-error">{error}</p>}{incoming&&<div className="confirm-box"><strong>用备份替换当前学习记录？</strong><p>导入会替换当前浏览器中的全部作答、草稿和标注。建议先导出当前记录。</p><div className="modal-actions"><button className="secondary-btn" onClick={()=>setIncoming(null)}>取消</button><button className="primary-btn" onClick={()=>{update({...EMPTY_STATE,...incoming,fontSize:Math.max(14,Math.min(26,Number(incoming.fontSize)||18))});setIncoming(null);notify('学习备份已导入');}}>确认导入</button></div></div>}<div className="settings-about"><Walnut small/><div><strong>胡桃法语 DALF C1</strong><p>按文章标题与主题分类 · 纯文字交互题库</p></div></div>{confirm?<div className="confirm-box"><strong>确定清除全部本地学习记录？</strong><p>{cloud?.user?'仅清除本机副本并退出登录，云端备份保留。':'此操作无法撤销，请先导出备份。题库内容不受影响。'}</p><div className="modal-actions"><button className="secondary-btn" onClick={()=>setConfirm(false)}>取消</button><button className="danger-btn" onClick={async()=>{try{if(cloud?.user)await cloud.store.signOut({clearDevice:true});else update(structuredClone(EMPTY_STATE));setConfirm(false);notify('本地学习记录已清除');}catch{notify('暂时未能退出账户，本地记录已保留。');}}}>确定清除</button></div></div>:<button className="clear-data text-btn" onClick={()=>setConfirm(true)}><Trash2 size={14}/> 清除本地学习数据</button>}</Modal>;
 }
 
+document.body.classList.add('bank-c1');
 createRoot(document.getElementById('root')).render(<App/>);

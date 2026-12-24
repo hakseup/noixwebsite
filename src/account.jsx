@@ -71,7 +71,7 @@ function AccountModal({mode,setMode,linkError}){
     <ul className="account-facts">
      <li><span>DELF B2 题库</span><b>{account.entitled?(account.expires>=253402300799000?'已开通（永久）':'已开通，至 '+new Date(account.expires).toLocaleDateString('zh-CN')):'未开通'}</b></li>
      <li><span>DALF C1 题库</span><b>开放使用，登录后自动备份</b></li>
-     <li><span>学习记录</span><b>题库、单词、词书和生词本自动云端同步</b></li>
+     <li><span>学习记录</span><b>题库、单词、词书、生词本和收藏的文章自动云端同步</b></li>
     </ul>
     <div className="modal-actions">
      {!account.entitled&&<button className="btn primary" onClick={()=>setMode('redeem')}>输入兑换码</button>}

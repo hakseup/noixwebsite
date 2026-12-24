@@ -88,3 +88,12 @@ test('merging is the same in either order and damaged data does not break it',()
  assert.deepEqual(mergeState(a,b),mergeState(b,a));
  assert.deepEqual(mergeState(null,{words:[],books:'x',carnet:{}}).books,[]);
 });
+
+test('收藏的文章随账号合并：后收藏的在前，取消比收藏晚就算取消', ()=>{
+ const a={savedAt:{x:10,y:20},savedGone:{}},b={savedAt:{z:30,x:10},savedGone:{y:25}};
+ const m=mergeState(a,b);
+ assert.deepEqual(m.saved,['z','x']);
+ assert.deepEqual(mergeState(b,a).saved,m.saved);
+ assert.deepEqual(mergeState(m,{savedAt:{y:40}}).saved,['y','z','x']);
+ assert.deepEqual(mergeState({},{}).saved,[]);
+});

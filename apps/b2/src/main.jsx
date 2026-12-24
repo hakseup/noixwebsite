@@ -21,6 +21,10 @@ import {reconcileAnnotations} from './annotation-utils.js';
 import './responsive.css';
 
 import '../../shared/bank-sidebar.css';
+import '../../shared/noix-bank.css';
+import {SiteHeader} from '../../shared/site-header.jsx';
+import {mirrorToCarnet} from '../../shared/carnet-bridge.js';
+import {makePersonalWords} from './vocabulary.js';
 
 const ICONS={headphones:Headphones,audio:AudioLines,book:BookOpen,pen:PenLine,mic:Mic};
 const category=id=>CATEGORIES.find(c=>c.id===id)||CATEGORIES[0];
@@ -85,7 +89,8 @@ function StudyApp(){
  const practiced=Object.keys(state.attempts).length;
  const filtered=exercises.filter(e=>(active==='all'||e.category===active)&&(topic==='全部主题'||e.topic===topic)&&(view!=='bookmarks'||state.bookmarks.includes(e.id))&&(view!=='mistakes'||wrongIds.has(e.id))&&(view!=='history'||state.attempts[e.id])&&(`${e.title} ${e.titleZh} ${e.topic} ${e.subtopic||''}`.toLowerCase().includes(search.toLowerCase()))).sort((a,b)=>compareExercises(sort,state.attempts,a,b));
  const navItems=[{id:'library',name:'题库练习',icon:Library},{id:'bookmarks',name:'我的收藏',icon:Bookmark,count:state.bookmarks.length},{id:'mistakes',name:'错题回顾',icon:RotateCcw,count:wrongIds.size},{id:'notes',name:'单词与笔记',icon:NotebookPen,count:Object.values(state.vocabProgress||{}).filter(p=>p.due<=reviewNow).length},{id:'history',name:'练习记录',icon:Clock3},{id:'downloads',name:'下载题目PDF版本',icon:Download}];
- return <div className={'app-shell '+(exercise?'is-practicing':view==='home'?'is-home':'')}>
+ useEffect(()=>{mirrorToCarnet(platform.user?.id,makePersonalWords(exercises,state),'DELF B2');},[platform.user?.id,state.annotations,state.vocabDefinitions,exercises]);
+ return <><SiteHeader level="DELF B2" user={platform.user} onMenu={()=>setSidebar(true)} notices={{unread:platform.unread||0,open:platform.openNews}} menu={[{label:platform.user?'我的账号':'注册 / 登录',onClick:platform.openAccount},{label:'学习设置与备份',icon:<Settings size={16}/>,onClick:()=>setSettings(true)},platform.install&&{label:'安装到设备',icon:<Download size={16}/>,onClick:platform.install},platform.openAdmin&&{label:'管理后台',icon:<Library size={16}/>,onClick:platform.openAdmin}]}/><div className={'app-shell '+(exercise?'is-practicing':view==='home'?'is-home':'')}>
   {sidebar&&<div className="sidebar-shade" onClick={()=>setSidebar(false)}/>}
   <aside className={'sidebar '+(sidebar?'is-open':'')}>
    <a className="brand" href="#" onClick={e=>{e.preventDefault();nav('library');}}><Walnut/><span><strong>胡桃法语</strong></span></a>
@@ -112,7 +117,7 @@ function StudyApp(){
   </main>
   {settings&&<SettingsDialog state={state} update={update} close={()=>setSettings(false)} notify={setToast}/>}
   {toast&&<div className="toast" role="status"><CheckCircle2 size={18}/>{toast}</div>}
- </div>;
+ </div></>;
 }
 function Stat({icon:Icon,value,label,color,suffix}){return <div className="stat"><span className={'stat-icon '+color}><Icon size={20}/></span><div><strong>{value}<small>{suffix}</small></strong><span>{label}</span></div></div>;}
 function ExerciseCard({exercise:e,saved,attempt,open,bookmark}){
@@ -225,5 +230,6 @@ function SettingsDialog({state,update,close,notify}){
 
 function LibraryAccess({entitled,children}){return entitled?children:<Paywall>{children}</Paywall>;}
 function App(){const p=usePlatform();return <StudyApp key={p.user?.id||'guest'}/>;}
+document.body.classList.add('bank-b2');
 createRoot(document.getElementById('root')).render(<PlatformProvider><App/></PlatformProvider>);
 
