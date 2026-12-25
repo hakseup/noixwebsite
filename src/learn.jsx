@@ -6,8 +6,7 @@ import {Mots} from './mots.jsx';
 import {useMots} from './mots-store.js';
 import {learnHome,learnHref} from './apprendre/data.js';
 import {LevelPicker} from './apprendre/shared.jsx';
-import {Galets} from './apprendre/galets.jsx';
-import {Phrase} from './apprendre/phrase.jsx';
+import {Accueil} from './apprendre/accueil.jsx';
 import './apprendre/apprendre.css';
 import {LEARNING_EVENT,learningKey} from './mots-sync.js';
 
@@ -40,10 +39,9 @@ function Learning({scope,Hero,segments}){
  if(track)return <LearningTrack key={track.id} Hero={Hero} track={track} groupId={segments[2]} itemId={segments[3]}
   level={level} finished={finished} finish={finish}/>;
 
- const phrase=new URLSearchParams(location.search).get('v')==='2',View=phrase?Phrase:Galets; // 选定版本前用 ?v=2 切换预览
  return <>
-  <Hero className={phrase?'ph-hero':'river-hero'} kicker="Apprendre · 系统学习" title="Pas à pas." subtitle={phrase?'一句话里，就藏着四门课。点亮其中几个字母看看。':'跟着小核桃，一步一步来。'} aside={<LevelPicker level={level} setLevel={setLevel}/>}/>
-  <main className={'grid-bg ap-plain '+(phrase?'ph-main':'river-main')}><View home={learnHome({mots,level,finished})} mots={mots}/></main>
+  <Hero kicker="Apprendre · 系统学习" title="Pas à pas." subtitle="先背几个词，再看一点语法。" aside={<LevelPicker level={level} setLevel={setLevel}/>}/>
+  <main className="grid-bg ac-main"><Accueil home={learnHome({mots,level,finished})} level={level}/></main>
  </>;
 }
 

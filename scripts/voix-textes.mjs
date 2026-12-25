@@ -6,6 +6,7 @@ import {ARTICLES} from '../src/articles.js';
 import {articleTexts} from '../src/article-texts.js';
 import {ALL_WORDS,ALL_SENTENCES} from '../src/daily.js';
 import {TRACKS} from '../src/learn-data.js';
+import {VERBS,formText} from '../src/apprendre/exemples.js';
 import {NOTE_BY_THEME,phraseText} from '../src/mots-exemples.js';
 
 export function clips(){
@@ -15,6 +16,8 @@ export function clips(){
  for(const w of ALL_WORDS)add(w.fr,true);
  for(const a of ARTICLES){for(const [fr] of a.vocab||[])add(fr,true);for(const g of Object.values(a.glossary||{}))add(g.fr,true);}
  for(const g of TRACKS.find(t=>t.id==='vocabulaire').groups)for(const i of g.items)add(i.fr,true);
+ for(const t of TRACKS)if(t.id!=='vocabulaire')for(const g of t.groups)for(const i of g.items)add(i.example,false);
+ for(const v of VERBS)for(const f of v.forms)add(formText(f),true);
  for(const s of ALL_SENTENCES)add(s.fr,false);
  for(const notes of Object.values(NOTE_BY_THEME))for(const n of notes)add(phraseText(n.parts),false);
  for(const a of ARTICLES)if(a.kind!=='ecoute')for(const t of articleTexts(a))add(t,false);
