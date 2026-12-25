@@ -47,7 +47,7 @@ function Learning({scope,Hero,segments}){
   return entry?[{t,group,entry}]:[];
  });
  return <>
-  <Hero kicker="Apprendre · 系统学习" title="Pas à pas." subtitle="先选想学的内容，每个知识点都标了难度。"
+  <Hero kicker="Apprendre · 系统学习" title="Pas à pas." mascot={{pose:'pen',mood:'wink',say:'Courage !'}} subtitle="先选想学的内容，每个知识点都标了难度。"
    aside={<div className="learn-level-setting"><label>我的水平 <select value={level} onChange={event=>setLevel(event.target.value)}><option value="">未设置</option>{LEVELS.map(l=><option key={l}>{l}</option>)}</select></label><p className="small">用于推荐内容。各分类默认显示全部难度。</p></div>}/>
   <main className="grid-bg"><div className="wrap stack">
    <div className="track-grid">{TRACKS.map(t=>{

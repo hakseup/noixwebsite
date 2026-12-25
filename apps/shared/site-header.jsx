@@ -4,6 +4,7 @@ import React,{useEffect,useRef,useState} from 'react';
 import {Bell,Bookmark,Menu,Search,Settings,UserRound,X} from 'lucide-react';
 import {NAV} from '../../src/site.js';
 import {THEMES,useTheme} from '../../src/theme.js';
+import {mascotHeadSVG} from '../../src/noix-mascot.js';
 import '@fontsource/nunito/400.css';
 import '@fontsource/nunito/700.css';
 import 'lxgw-wenkai-webfont/lxgwwenkai-regular.css';
@@ -57,7 +58,7 @@ export function SiteHeader({level,user,menu=[],notices,onMenu}){
  const initial=(user?.email||'').slice(0,1).toUpperCase();
  return <header className="nx-header">
   {onMenu&&<button className="nx-icon nx-burger" aria-label="打开题库目录" onClick={onMenu}><Menu size={20}/></button>}
-  <a className="nx-brand" href="/#/" aria-label="胡桃法语首页"><img src="/images/logo.png" alt="" width="48" height="48"/><span><b>胡桃法语</b><small className="nx-hand">{level}</small></span></a>
+  <a className="nx-brand" href="/#/" aria-label="胡桃法语首页"><span className="nx-brand-mark" aria-hidden="true" dangerouslySetInnerHTML={{__html:mascotHeadSVG(42)}}/><span><b>胡桃法语</b><small className="nx-hand">{level}</small></span></a>
   <nav className="nx-nav" aria-label="网站导航">
    {NAV.map(n=><a key={n.id} href={'/#/'+n.id} className={n.id==='exercer'?'on':''} aria-current={n.id==='exercer'?'page':undefined}>{n.zh}<small className="nx-hand">{n.fr}</small></a>)}
   </nav>

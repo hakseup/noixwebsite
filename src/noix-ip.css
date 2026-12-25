@@ -1,0 +1,39 @@
+/* 诺诺（Noix）和 Normal 风的小细节：黑色气泡 logo、薄荷绿硬投影、黑色圆形手写标牌。
+   只加点缀，不改版式。--pop 是 IP 的薄荷绿，所有主题共用。 */
+:root{--pop:#5ccdbb;--pop-deep:#2f9e8f;--noir:#1d1d1f}
+
+/* 气泡 logo：黑底白字，外套一圈薄荷绿（参考 Normal 门头招牌） */
+.site-header .brand{background:var(--noir);border-radius:22px;padding:5px 18px 5px 8px;box-shadow:0 0 0 5px var(--pop);margin-left:5px;gap:8px}
+.site-header .brand b{color:#fff!important}
+.site-header .brand small{color:var(--pop)!important}
+.brand-mark.mascot-head{width:46px;height:46px;overflow:visible;display:grid;place-items:center}
+.brand-mark.mascot-head svg{width:44px;height:44px;transform:translateY(2px)}
+@media(max-width:700px){.site-header .brand{padding:3px 12px 3px 5px;box-shadow:0 0 0 4px var(--pop)}.brand-mark.mascot-head,.brand-mark.mascot-head svg{width:36px;height:36px}}
+
+/* 大标题旁边站着的诺诺，脚踩在抬头下沿 */
+.hero.has-mascot{position:relative}
+.hero.has-mascot .hero-inner{grid-template-columns:minmax(0,1fr) auto auto}
+.hero-mascot{align-self:end;margin-bottom:calc(-1 * clamp(26px,2.6vw,38px));position:relative;z-index:3;line-height:0;pointer-events:none}
+.hero-mascot svg{display:block;height:auto}
+.hero-mascot:has(svg[viewBox^="-180 -250"]) svg{width:200px}
+.hero-mascot svg:not([viewBox^="-180 -250"]){width:118px}
+@media(max-width:860px){
+ .hero.has-mascot .hero-inner{grid-template-columns:minmax(0,1fr);position:relative}
+ .hero.has-mascot .hero-aside{text-align:left;padding-right:110px}
+ .hero.has-mascot .hero-sub{padding-right:96px}
+ .hero-mascot{position:absolute;right:0;bottom:0;margin-bottom:calc(-1 * clamp(18px,4vw,30px))}
+ .hero-mascot:has(svg[viewBox^="-180 -250"]) svg{width:150px}.hero-mascot svg:not([viewBox^="-180 -250"]){width:92px}
+}
+
+/* 卡片：墨黑描边外加一点薄荷绿硬投影 */
+.card{box-shadow:6px 6px 0 var(--pop)}
+.card.soon-card,.bank-tile.soon{box-shadow:none}
+.btn.primary{box-shadow:3px 3px 0 var(--noir)}
+.btn.primary:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--noir)}
+
+/* 黑色圆形手写标牌（Normal 店里的吐槽牌） */
+.bank-cover{position:relative}
+.sticker{position:absolute;right:-14px;top:-16px;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;text-align:center;
+ font-size:15px!important;line-height:1.08!important;font-family:Journal,'WenKai UI',cursive;background:var(--noir);color:#fff;transform:rotate(9deg);box-shadow:0 0 0 4px #fff;z-index:2}
+.sticker.c1{background:var(--pop);color:var(--noir);transform:rotate(-8deg);font-size:15px}
+.bank-row{overflow:visible}

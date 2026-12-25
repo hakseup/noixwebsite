@@ -130,7 +130,7 @@ export function Sources({Hero}){
 /* ---------- 联系我们 ---------- */
 export function Contact({Hero}){
  return <>
-  <Hero kicker="Contact · 联系我们" title="Écrivez-nous." subtitle="课程咨询、老师申请、合作或任何问题，都可以发邮件给我们。"
+  <Hero kicker="Contact · 联系我们" title="Écrivez-nous." mascot={{pose:'wave',mood:'smile'}} subtitle="课程咨询、老师申请、合作或任何问题，都可以发邮件给我们。"
    aside={<p><a className="contact-mail" href={'mailto:'+CONTACT_EMAIL}><Mail size={16}/> {CONTACT_EMAIL}</a></p>}/>
   <main className="grid-bg"><div className="wrap info-columns">
    <section className="card">
@@ -173,7 +173,7 @@ export function Favorites({Hero}){
  const {user}=useAccount(),book=useWordbook(user?.id),saved=useSaved(),exos=useBankBookmarks(user?.id);
  const articles=saved.map(articleById).filter(Boolean),speakable=canSpeak();
  return <>
-  <Hero kicker="Mes favoris · 我的收藏" title="Mes favoris." subtitle="收藏的文章、生词本里的单词和题库里收藏的练习都在这里。" aside={<p>{articles.length} 篇文章 · {book.words.length} 个单词 · {exos.length} 道练习 · {user?'登录后随账号云端同步':'还没登录：先保存在这台设备，登录后会同步到账号'}</p>}/>
+  <Hero kicker="Mes favoris · 我的收藏" title="Mes favoris." mascot={{pose:'read',mood:'smile'}} subtitle="收藏的文章、生词本里的单词和题库里收藏的练习都在这里。" aside={<p>{articles.length} 篇文章 · {book.words.length} 个单词 · {exos.length} 道练习 · {user?'登录后随账号云端同步':'还没登录：先保存在这台设备，登录后会同步到账号'}</p>}/>
   <main className="grid-bg"><div className="wrap favorites">
    <section className="card" id="articles">
     <div className="section-head"><div><p className="hand kicker blue">Articles · <span>收藏的文章</span></p><h2>文章</h2></div><small className="muted">{articles.length} 篇</small></div>

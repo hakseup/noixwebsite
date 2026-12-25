@@ -57,3 +57,8 @@
 .nx-menu-nav{display:none}
 @media(max-width:980px){.nx-menu-nav{display:grid;grid-template-columns:1fr 1fr;gap:2px;border-bottom:1.5px dashed #e2dccf;margin-bottom:6px;padding-bottom:6px}.nx-menu-nav a{padding:8px 10px;border-radius:12px;font-family:'WenKai UI',serif;font-size:14.5px}.nx-menu-nav a.on{color:#d9552c}}
 @media print{.nx-header{display:none}}
+/* 气泡 logo（和网站门户一致）：黑底白字，外套一圈薄荷绿 */
+.nx-brand{background:#1d1d1f;border-radius:22px;padding:4px 18px 4px 8px;box-shadow:0 0 0 5px #5ccdbb;margin-left:5px;gap:8px}
+.nx-brand b{color:#fff!important}.nx-brand small{color:#5ccdbb!important}
+.nx-brand-mark{display:grid;place-items:center;width:42px;height:42px}.nx-brand-mark svg{transform:translateY(2px)}
+@media(max-width:980px){.nx-brand{padding:3px 12px 3px 5px;box-shadow:0 0 0 4px #5ccdbb}}

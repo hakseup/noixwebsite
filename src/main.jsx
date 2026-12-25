@@ -21,7 +21,9 @@ import {useSaved} from './saved.js';
 import {startSync} from './mots-sync.js';
 import {ART} from './longread-art.js';
 import {speak as readAloud,stopSpeaking,useSpeaking} from './speech.js';
+import {Mascot,MascotHead} from './mascot.jsx';
 import './portal.css';
+import './noix-ip.css';
 import './theme.css';
 
 const readRoute=()=>location.hash.replace(/^#\/?/,'');
@@ -50,7 +52,7 @@ function Header({route}){
  useEffect(()=>setOpen(false),[route]);
  const initial=(account.user?.email||'').slice(0,1).toUpperCase()||'N';
  return <header className={'site-header'+(open?' nav-open':'')}>
-  <a className="brand" href="#/" aria-label="胡桃法语首页"><span className="brand-mark"><img src="/images/logo.png" alt="" width="192" height="192"/></span><span><b>胡桃法语</b><small className="hand">Maison Noix</small></span></a>
+  <a className="brand" href="#/" aria-label="胡桃法语首页"><MascotHead size={44} className="brand-mark"/><span><b>胡桃法语</b><small className="hand">Maison Noix</small></span></a>
   <button className="icon-btn nav-toggle" aria-label={open?'关闭导航':'打开导航'} aria-expanded={open} aria-controls="portal-navigation" onClick={()=>setOpen(v=>!v)}>{open?<X size={20}/>:<Menu size={20}/>}</button>
   <nav id="portal-navigation" className={'main-nav'+(open?' open':'')} aria-label="主导航">
    {NAV.map(n=><a key={n.id} href={'#/'+n.id} onClick={()=>setOpen(false)} className={route===n.id?'active':''} aria-current={route===n.id?'page':undefined}>{n.zh}<small className="hand">{n.fr}</small></a>)}
@@ -105,9 +107,10 @@ function AvatarMenu({initial,route}){
  </div>;
 }
 
-function Hero({title,subtitle,kicker,aside,className=''}){
- return <section className={'hero '+className}><div className="wrap hero-inner">
+function Hero({title,subtitle,kicker,aside,className='',mascot}){
+ return <section className={'hero '+className+(mascot?' has-mascot':'')}><div className="wrap hero-inner">
   <div>{kicker&&<p className="hand hero-kicker">{kicker}</p>}<h1 className="hand">{title}</h1>{subtitle&&<p className="hero-sub">{subtitle}</p>}</div>
+  {mascot&&<Mascot className="hero-mascot" size={120} {...mascot}/>}
   {aside&&<div className="hero-aside">{aside}</div>}
  </div></section>;
 }
@@ -126,7 +129,7 @@ function Home(){
  const word=TODAY.word,sentence=TODAY.sentence,saved=useSaved(),headline=RECITS[0];
  const name=account.user?.email?.split('@')[0];
  return <>
-  <Hero className="home-hero" title={<>{HERO.line1}<br/>{HERO.line2}</>} subtitle={`你好${name?' '+name:''}，今天想从哪里开始？`}
+  <Hero className="home-hero" mascot={{pose:'wave',mood:'joy',say:'Salut !'}} title={<>{HERO.line1}<br/>{HERO.line2}</>} subtitle={`你好${name?' '+name:''}，今天想从哪里开始？`}
    aside={<><p className="hand hero-date">{frDate()}</p><p>连续学习 {stats.streak} 天 · 本周学习 {stats.thisWeek} 天 · 已练 {stats.practiced} 组题</p></>}/>
   <HomeDashboard><div className="grid-bg home-tiles"><div className="wrap home-grid">
    <section className="card bank-card">
@@ -196,11 +199,11 @@ function QuickBar({saved}){
 function Exercises(){
  const account=useAccount(),stats=useMemo(()=>overview(BANKS,account.user?.id),[account.user?.id]);
  return <>
-  <Hero kicker="Banque d’exercices" title="S’exercer" subtitle="DELF / DALF 真题题库：听力、阅读、写作、口语，做完看复盘解析和原文定位。"
+  <Hero kicker="Banque d’exercices" title="S’exercer" mascot={{pose:'point',mood:'smile',say:'On y va ?'}} subtitle="DELF / DALF 真题题库：听力、阅读、写作、口语，做完看复盘解析和原文定位。"
    aside={<p>共 {BANKS.reduce((n,b)=>n+b.total,0)} 组练习 · 已练 {stats.practiced} 组</p>}/>
   <main className="grid-bg"><div className="wrap stack">
    {BANKS.map(b=><section key={b.id} className="card bank-row">
-    <a className="bank-cover" href={b.href} style={{'--img':`url(${b.image})`,'--img-pos':b.imagePos}}><span className="hand">{b.exam} {b.level}</span></a>
+    <a className="bank-cover" href={b.href} style={{'--img':`url(${b.image})`,'--img-pos':b.imagePos}}><span className="hand">{b.exam} {b.level}</span><span className={'sticker hand '+b.id}>{b.id==='c1'?<>C1 ?<br/>même<br/>pas peur</>:<>{b.total}<br/>组真题</>}</span></a>
     <div className="bank-info">
      <p className="hand kicker orange">{b.exam} {b.level} · Banque complète</p>
      <h2>{b.exam} {b.level} 题库 <small className="muted">{b.total} 组</small></h2>
@@ -349,7 +352,7 @@ function NewsHome(){
 /* ---------- 找老师 ---------- */
 function Teachers(){
  return <>
-  <Hero kicker="Professeurs" title="Trouver son prof." subtitle="为不同学习阶段寻找适合的法语辅导。" aside={<p>教师招募中</p>}/>
+  <Hero kicker="Professeurs" title="Trouver son prof." mascot={{pose:'think',mood:'think'}} subtitle="为不同学习阶段寻找适合的法语辅导。" aside={<p>教师招募中</p>}/>
   <main className="grid-bg"><div className="wrap">
    <section className="card teacher-intro">
     <span className="icon-bubble red"><Users size={20}/></span>
