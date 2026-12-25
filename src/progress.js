@@ -1,8 +1,8 @@
 // 从两个题库各自的本机存储读取学习统计（只读，不修改题库数据）。
-// 登录后题库使用 “存储键:user:账号ID” 保存，未登录时使用原存储键。
+// 登录后 C1 用 “存储键:user:账号ID”、B2 用 “存储键:account:账号ID” 保存，未登录时使用原存储键。
 const read=key=>{try{return JSON.parse(localStorage.getItem(key)||'null');}catch{return null;}};
-function stateFor(base,userId){
- const keys=[...(userId?[base+':user:'+userId]:[]),base];
+export function stateFor(base,userId){
+ const keys=[...(userId?[base+':user:'+userId,base+':account:'+userId]:[]),base];
  for(const k of keys){const x=read(k),s=x?.state||x;if(s&&typeof s==='object'&&s.attempts)return s;}
  return null;
 }

@@ -3,6 +3,7 @@
 // 删除会留下记号，所以两台设备各练各的也不会互相覆盖。不登录时什么都不做。
 import {useSyncExternalStore} from 'react';
 import {legacyWords} from './mots-core.js';
+import {SAVED,SAVED_AT,SAVED_GONE,SAVED_EVENT} from './saved.js';
 
 const PATH='/api/study?bank=mots',SAVE_AFTER=6000,PULL_AFTER=30000;
 export const motsKey=scope=>'noix-mots:'+(scope||'guest');
@@ -17,6 +18,11 @@ const time=r=>r?.u||r?.at||0,added=w=>Date.parse(w.added)||0,made=b=>parseInt(St
 const byKey=o=>Object.fromEntries(Object.entries(o).sort(([a],[b])=>a<b?-1:a>b?1:0));
 
 /* ---------- 合并 ---------- */
+// 收藏的文章：收藏时间晚于取消时间的算收藏，按收藏时间新的在前。
+function savedPart(a,b){
+ const at=newest(a.savedAt,b.savedAt),gone=newest(a.savedGone,b.savedGone);
+ return {saved:Object.keys(at).filter(id=>at[id]>(gone[id]||0)).sort((x,y)=>at[y]-at[x]||(x<y?-1:1)),savedAt:byKey(at),savedGone:byKey(gone)};
+}
 // 两边谁先谁后结果都一样，合并多少次也一样。
 export function mergeState(a,b){
  a=object(a);b=object(b);
@@ -36,7 +42,8 @@ export function mergeState(a,b){
   books:[...books.values()].filter(x=>!(gone[x.id]>=(x.u||0))).sort((x,y)=>made(y)-made(x)||(x.id<y.id?-1:1)),gone:byKey(gone),
   settings:(b.settingsAt||0)>(a.settingsAt||0)?b.settings:a.settings||b.settings||null,settingsAt:Math.max(a.settingsAt||0,b.settingsAt||0),
   carnet:[...carnet.values()].filter(w=>!(carnetGone[w.fr]>=added(w))).sort((x,y)=>added(y)-added(x)||(x.fr<y.fr?-1:1)),carnetGone:byKey(carnetGone),
-  learning:{done:byKey(done),at:byKey(at),level:late.level||'',levelAt:Math.max(la.levelAt||0,lb.levelAt||0)}};
+  learning:{done:byKey(done),at:byKey(at),level:late.level||'',levelAt:Math.max(la.levelAt||0,lb.levelAt||0)},
+  ...savedPart(a,b)};
 }
 const stable=x=>JSON.stringify(x,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?byKey(v):v);
 const isEmpty=s=>!Object.keys(s.words).length&&!s.books.length&&!s.carnet.length&&!Object.values(s.learning.done).some(Boolean);
@@ -52,13 +59,19 @@ export class MotsSync{
  parse(key){try{return JSON.parse(this.storage.getItem(key)||'null');}catch{return null;}}
  read(scope){
   const m=object(this.parse(motsKey(scope)));
-  return mergeState({words:m.words||legacyWords(this.parse(learningKey(scope))),books:m.books,gone:m.gone,settings:m.settingsAt?m.settings:null,settingsAt:m.settingsAt,carnet:this.parse(carnetKey(scope)),carnetGone:this.parse(carnetGoneKey(scope)),learning:this.parse(learningKey(scope))},{});
+  return mergeState({words:m.words||legacyWords(this.parse(learningKey(scope))),books:m.books,gone:m.gone,settings:m.settingsAt?m.settings:null,settingsAt:m.settingsAt,carnet:this.parse(carnetKey(scope)),carnetGone:this.parse(carnetGoneKey(scope)),learning:this.parse(learningKey(scope)),...this.readSaved()},{});
+ }
+ // 收藏的文章不分账号存（老版本就是这样）；没有收藏时间的旧收藏记为 1，任何一次取消都比它新。
+ readSaved(){
+  const list=this.parse(SAVED),at=object(this.parse(SAVED_AT));
+  return {savedAt:{...Object.fromEntries((Array.isArray(list)?list:[]).map(id=>[id,1])),...at},savedGone:this.parse(SAVED_GONE)};
  }
  write(scope,s){
   const m=object(this.parse(motsKey(scope))),put=(key,value)=>this.storage.setItem(key,JSON.stringify(value));
   put(motsKey(scope),{...m,words:s.words,books:s.books,gone:s.gone,settings:s.settings||m.settings,settingsAt:s.settingsAt});
   put(carnetKey(scope),s.carnet);put(carnetGoneKey(scope),s.carnetGone);
   put(learningKey(scope),{...object(this.parse(learningKey(scope))),...s.learning});
+  put(SAVED,s.saved);put(SAVED_AT,s.savedAt);put(SAVED_GONE,s.savedGone);
   this.notify();
  }
  async request(method,body){
@@ -120,9 +133,9 @@ let shared=null;
 function instance(){
  if(shared||typeof window==='undefined')return shared;
  let quiet=false;
- shared=new MotsSync({storage:localStorage,notify:()=>{quiet=true;for(const e of [MOTS_EVENT,CARNET_EVENT,LEARNING_EVENT])window.dispatchEvent(new Event(e));quiet=false;}});
+ shared=new MotsSync({storage:localStorage,notify:()=>{quiet=true;for(const e of [MOTS_EVENT,CARNET_EVENT,LEARNING_EVENT,SAVED_EVENT])window.dispatchEvent(new Event(e));quiet=false;}});
  const changed=()=>{if(!quiet)shared.changed();};
- for(const e of [MOTS_EVENT,CARNET_EVENT,LEARNING_EVENT])window.addEventListener(e,changed);
+ for(const e of [MOTS_EVENT,CARNET_EVENT,LEARNING_EVENT,SAVED_EVENT])window.addEventListener(e,changed);
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){if(shared.timer){clearTimeout(shared.timer);shared.timer=null;shared.sync();}}else shared.resume();});
  window.addEventListener('online',shared.resume);
  return shared;

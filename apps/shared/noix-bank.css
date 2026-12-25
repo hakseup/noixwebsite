@@ -1,0 +1,47 @@
+/* 题库换成网站的样子（定稿方案 D2）：顶上是网站导航条，下面保留题库原来的版式和玻璃卡片，
+   只把字体和颜色换成网站的；首页照片盖一层淡奶白。B2 点缀色绿色，C1 梅紫色（body.bank-c1）。 */
+@font-face{font-family:'WenKai UI';src:url('/fonts/WenKai-UI.woff2') format('woff2');font-weight:400;font-display:swap}
+:root{--nx-ink:#262a3d;--nx-soft:#4a4e60;--nx-muted:#7a7d8a;--nx-paper:#fffdf8;--nx-accent:#2f7a4e;--nx-accent-soft:#dcede5;--nx-accent-line:#b9d9c6;--nx-hot:#d9552c;--nx-hot-soft:#fbe3d6;
+ --nx-body:Nunito,'LXGW WenKai','WenKai UI','PingFang SC','Microsoft YaHei',sans-serif;--nx-han:'WenKai UI','LXGW WenKai','Kaiti SC',KaiTi,sans-serif}
+body.bank-c1{--nx-accent:#72557e;--nx-accent-soft:#efe6f1;--nx-accent-line:#d7c3dc;--nx-hot:#b0577a;--nx-hot-soft:#f6e4ec}
+body{font-family:var(--nx-body)}
+.app-shell,.app-shell button,.app-shell input,.app-shell select,.app-shell textarea{font-family:var(--nx-body)}
+
+/* ---- 版面：导航条占顶部 --nxh，原来的小顶栏、侧边栏 logo 和浮动按钮由导航条代替 ---- */
+.app-shell{min-height:calc(100dvh - var(--nxh))}
+.app-shell>.main-area>.topbar,.platform-tools,.sidebar>.brand{display:none!important}
+.is-home{height:calc(100dvh - var(--nxh))}
+.is-home .main-area{height:calc(100dvh - var(--nxh))}
+.is-practicing{min-height:calc(100dvh - var(--nxh))}
+@media(min-width:701px){
+ .sidebar{top:var(--nxh)!important;height:calc(100dvh - var(--nxh))!important}
+ .is-practicing .main-area{height:calc(100dvh - var(--nxh));min-height:0}
+ .is-practicing .detail-page:not(.is-focused){flex:1;height:auto;min-height:0}
+}
+.detail-page.is-focused{z-index:60}
+
+/* ---- 字体 ---- */
+.side-nav span,.side-section-label span,.shortcut strong,.shortcut-heading span:first-child,.phrase-zh,.phrase-source,.phrase-caption,.card-topic,.category-tab,.question-meta,.section-heading h1,.section-heading h2{font-family:var(--nx-han)!important;letter-spacing:.02em}
+.reader-content p,.paragraph-body{font-family:Nunito,var(--nx-han)!important;color:var(--nx-ink)}
+.question p,.question h3,.option{font-family:Nunito,var(--nx-han)!important;color:var(--nx-ink)}
+.detail-heading h1,.practice-heading h1{font-family:Nunito,sans-serif!important;font-weight:700!important;color:var(--nx-ink)!important}
+.question-meta>:first-child{font-family:Journal,cursive!important;font-weight:700;background:var(--nx-accent)!important;color:#fff!important;border:0!important;border-radius:50%!important;width:30px;height:30px;display:inline-grid!important;place-items:center}
+.option{border-radius:14px!important}
+
+/* ---- 颜色 ---- */
+.sidebar{background:var(--nx-paper)!important}
+.level-label{font-family:Journal,cursive!important;font-weight:700;color:var(--nx-accent)!important;font-size:30px!important}
+.level-label .dot{background:var(--nx-accent)!important}
+.side-section-label b,.side-nav small,.eyebrow,.shortcut-heading span:last-child{color:var(--nx-hot)!important}
+.side-nav{color:var(--nx-ink)!important}
+.side-nav.active,.side-nav.selected{background:var(--nx-accent-soft)!important;color:var(--nx-accent)!important;box-shadow:inset 3px 0 0 var(--nx-accent)}
+.journal-kicker,.shortcut span,.section-heading h1,.section-heading h2{color:var(--nx-accent)!important}
+.shortcut strong,.daily-phrase p:first-child{color:var(--nx-ink)!important}
+.paris-veil{background:linear-gradient(90deg,#fffdf8cc,#fffdf833 55%,transparent)!important}
+.category-tab.active{background:var(--nx-hot-soft)!important;color:var(--nx-hot)!important;border-color:var(--nx-accent-line)!important}
+.exercise-card{border-radius:20px!important}
+.primary-btn{background:var(--nx-hot)!important;border-color:var(--nx-hot)!important;color:#fff!important;border-radius:999px!important}
+body.bank-c1 .primary-btn{background:var(--nx-accent)!important;border-color:var(--nx-accent)!important}
+.cloud-status{background:transparent!important}
+.carnet-link{margin:10px 0 0;padding:10px 14px;border:1.5px dashed var(--nx-accent-line);border-radius:14px;background:var(--nx-accent-soft);color:var(--nx-soft);font-family:var(--nx-han);font-size:14px}
+.carnet-link a{color:var(--nx-accent);font-weight:700;text-decoration:none;white-space:nowrap}

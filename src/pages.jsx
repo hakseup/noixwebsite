@@ -1,8 +1,10 @@
-import React,{useState} from 'react';
+import React,{useEffect,useState} from 'react';
 import {ArrowRight,Copy,Mail,Trash2,Volume2} from 'lucide-react';
 import {useAccount} from './account.jsx';
 import {articleById} from './articles.js';
 import {useSaved} from './saved.js';
+import {BANKS} from './site.js';
+import {stateFor} from './progress.js';
 import {useWordbook,canSpeak,speak} from './wordbook.js';
 import './pages.css';
 
@@ -150,13 +152,28 @@ export function Contact({Hero}){
  </>;
 }
 
-/* ---------- 我的收藏：全站内容（文章 + 生词本），不含题库 ---------- */
-// 题库是独立的一块，题库里的收藏、错题和单词笔记都留在各自题库里，这里不链接过去。
+/* ---------- 我的收藏：文章、生词本和两个题库里收藏的练习 ---------- */
+// 题库收藏的练习从题库的本机记录里读（只读），题目名称取自公开目录 catalog.json。
+const CATS={long:'长听力',short:'短听力',reading:'阅读',reading1:'阅读1',reading2:'阅读2',writing:'写作',speaking:'口语'};
+function useBankBookmarks(userId){
+ const banks=BANKS.filter(b=>b.storageKey),[titles,setTitles]=useState({});
+ const marks=banks.map(b=>({bank:b,ids:stateFor(b.storageKey,userId)?.bookmarks||[]}));
+ const need=marks.filter(m=>m.ids.length&&!titles[m.bank.id]).map(m=>m.bank.id).join();
+ useEffect(()=>{
+  let alive=true;
+  for(const id of need.split(',').filter(Boolean)){
+   const b=banks.find(x=>x.id===id);
+   fetch(b.href+'catalog.json').then(r=>r.ok?r.json():null).then(c=>{if(alive&&c)setTitles(t=>({...t,[id]:Object.fromEntries((c.exercises||[]).map(e=>[e.id,e]))}));}).catch(()=>{});
+  }
+  return()=>{alive=false;};
+ },[need]);
+ return marks.flatMap(({bank,ids})=>ids.map(id=>({bank,id,e:titles[bank.id]?.[id]})));
+}
 export function Favorites({Hero}){
- const {user}=useAccount(),book=useWordbook(user?.id),saved=useSaved();
+ const {user}=useAccount(),book=useWordbook(user?.id),saved=useSaved(),exos=useBankBookmarks(user?.id);
  const articles=saved.map(articleById).filter(Boolean),speakable=canSpeak();
  return <>
-  <Hero kicker="Mes favoris · 我的收藏" title="Mes favoris." subtitle="收藏的文章和加入生词本的单词都在这里。" aside={<p>{articles.length} 篇文章 · {book.words.length} 个单词 · {user?'单词会同步到账号，文章保存在这台设备':'保存在这台设备的浏览器里'}</p>}/>
+  <Hero kicker="Mes favoris · 我的收藏" title="Mes favoris." subtitle="收藏的文章、生词本里的单词和题库里收藏的练习都在这里。" aside={<p>{articles.length} 篇文章 · {book.words.length} 个单词 · {exos.length} 道练习 · {user?'登录后随账号云端同步':'还没登录：先保存在这台设备，登录后会同步到账号'}</p>}/>
   <main className="grid-bg"><div className="wrap favorites">
    <section className="card" id="articles">
     <div className="section-head"><div><p className="hand kicker blue">Articles · <span>收藏的文章</span></p><h2>文章</h2></div><small className="muted">{articles.length} 篇</small></div>
@@ -164,13 +181,19 @@ export function Favorites({Hero}){
      :<p className="muted">还没有收藏的文章。在「法国新闻」里打开任意一篇文章，点「收藏」就会出现在这里。</p>}
     <div className="row-actions"><a className="btn" href="#/lire">去法国新闻 <ArrowRight size={14}/></a></div>
    </section>
+   <section className="card" id="exercices">
+    <div className="section-head"><div><p className="hand kicker green">Exercices · <span>题库收藏</span></p><h2>练习</h2></div><small className="muted">{exos.length} 道</small></div>
+    {exos.length?<ul className="search-results">{exos.map(({bank,id,e})=><li key={bank.id+id}><a href={bank.href+'#'+id}><span><b className="serif">{e?.title||id}</b><small className="muted">{bank.exam} {bank.level}{e?' · '+(CATS[e.category]||e.category)+(e.titleZh?' · '+e.titleZh:''):''}</small></span><ArrowRight size={16}/></a></li>)}</ul>
+     :<p className="muted">还没有收藏的练习。在 DELF B2 或 DALF C1 题库里点练习卡片右上角的书签，就会出现在这里。</p>}
+    <div className="row-actions"><a className="btn" href="#/exercer">去题库练习 <ArrowRight size={14}/></a></div>
+   </section>
    <section className="card" id="mots">
     <div className="section-head"><div><p className="hand kicker">Carnet · <span>生词本</span></p><h2>单词</h2></div><small className="muted">{book.words.length} 个</small></div>
     {book.words.length?<ul className="wordbook">{book.words.map(w=><li key={w.fr}>
      <div><b className="serif" lang="fr">{w.fr}</b> <small className="muted">{[w.ipa,w.pos].filter(Boolean).join(' ')}</small><p>{w.zh}</p>{w.example&&<p className="serif muted small" lang="fr">{w.example}</p>}</div>
      {speakable&&<button type="button" className="word-btn" aria-label={'朗读 '+w.fr} onClick={()=>speak(w.fr)}><Volume2 size={16}/></button>}
      <button type="button" className="word-btn" aria-label={'从生词本删除 '+w.fr} onClick={()=>book.remove(w.fr)}><Trash2 size={16}/></button>
-    </li>)}</ul>:<p className="muted">还没有加入单词。在首页「今日推送 · 一词」点「加入生词本」，单词就会出现在这里。</p>}
+    </li>)}</ul>:<p className="muted">还没有加入单词。在首页「今日推送 · 一词」点「加入生词本」，或在题库里高亮单词并写上释义，单词就会出现在这里。</p>}
     <div className="row-actions"><a className="btn" href="#/">回首页看今日一词</a>{book.words.length>0&&<a className="btn primary" href="#/apprendre/vocabulaire/carnet">练习生词本 <ArrowRight size={14}/></a>}<a className="btn" href="#/apprendre/vocabulaire">去背单词</a></div>
    </section>
   </div></main>

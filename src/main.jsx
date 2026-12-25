@@ -294,7 +294,7 @@ function NewsHome(){
    </div>}/>
   <main className="grid-bg news-page"><div className="wrap news-stack">
    {filter==='saved'&&<section>
-    <SectionTitle fr="Mes favoris" zh="我的收藏" note="收藏保存在这台设备的浏览器里" onAll={()=>setFilter('all')} all="返回全部"/>
+    <SectionTitle fr="Mes favoris" zh="我的收藏" note="登录后收藏随账号云端同步" onAll={()=>setFilter('all')} all="返回全部"/>
     {savedList.length?<div className="news-histoires">{savedList.map(x=><a key={x.id} href={'#/lire/'+x.id} className="news-card"><p className="serif">{x.title}</p><p className="news-zh">{x.zh}</p><small className="muted">{KINDS[x.kind]} · {x.minutes} 分钟</small></a>)}</div>
      :<p className="news-card muted">还没有收藏的文章。打开任意一篇文章，点「收藏」就会出现在这里。</p>}
    </section>}

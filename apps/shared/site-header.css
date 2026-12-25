@@ -1,0 +1,59 @@
+/* 题库顶部的网站导航条。颜色跟随网站主题色（theme.js 写在 <html data-theme>）。
+   这里只用 --h-* 和 --nx-* 变量，不碰题库自己的 --ink、--line 等变量。 */
+@font-face{font-family:'WenKai UI';src:url('/fonts/WenKai-UI.woff2') format('woff2');font-weight:400;font-display:swap}
+:root{--nxh:84px}
+.nx-header{--h-peach:#f3c6a8;--h-header-ink:#262a3d;--h-hero-accent:#d9552c;--h-brand-ink:#684633;--h-avatar-bg:#fbefcf;--h-avatar-ink:#262a3d;
+ position:sticky;top:0;z-index:45;height:var(--nxh);box-sizing:border-box;display:flex;align-items:center;gap:clamp(14px,2vw,30px);padding:0 clamp(16px,2.2vw,32px);
+ background:var(--h-peach);color:var(--h-header-ink);font-family:Nunito,'WenKai UI','LXGW WenKai',sans-serif}
+[data-theme="agrume"] .nx-header{--h-peach:#ec7a35;--h-header-ink:#3a1d10;--h-hero-accent:#fff1a8;--h-brand-ink:#fff6da;--h-avatar-bg:#fbeec0}
+[data-theme="ciel"] .nx-header{--h-peach:#9ccaee;--h-header-ink:#1f2759;--h-hero-accent:#2b3a9b;--h-brand-ink:#1f2759;--h-avatar-bg:#eef4fb}
+[data-theme="citron"] .nx-header{--h-peach:#f3df7c;--h-header-ink:#2a2440;--h-hero-accent:#c8346f;--h-brand-ink:#2a2440;--h-avatar-bg:#fffdf8}
+[data-theme="brique"] .nx-header{--h-peach:#c7342c;--h-header-ink:#fbefe2;--h-hero-accent:#f8eadb;--h-brand-ink:#f8eadb;--h-avatar-bg:#f8eadb}
+[data-theme="mosaique"] .nx-header{--h-peach:#1b8576;--h-header-ink:#fff4e2;--h-hero-accent:#fde8c4;--h-brand-ink:#fde8c4;--h-avatar-bg:#fde8c4}
+[data-theme="nuit"] .nx-header{--h-peach:#2a2826;--h-header-ink:#efe8de;--h-hero-accent:#f09a5b;--h-brand-ink:#f6d6b8;--h-avatar-bg:#3a3734;--h-avatar-ink:#efe8de}
+.nx-header *{box-sizing:border-box}
+.nx-hand{font-family:Journal,'WenKai UI',cursive;font-weight:700}
+.nx-header a{color:inherit;text-decoration:none}
+.nx-brand{display:flex;align-items:center;gap:11px;flex:none}
+.nx-brand img{width:48px;height:48px;border-radius:50%;object-fit:contain}
+.nx-brand b{display:block;font-family:'WenKai UI','LXGW WenKai',serif;font-weight:400;font-size:23px;letter-spacing:.04em;line-height:1.1;color:var(--h-header-ink)}
+.nx-brand small{display:block;font-size:13px;color:var(--h-hero-accent);margin-top:2px}
+.nx-nav{display:flex;gap:clamp(14px,1.8vw,28px);min-width:0}
+.nx-nav a{display:flex;align-items:baseline;gap:6px;padding:8px 0;border-bottom:3px solid transparent;font-family:'WenKai UI','LXGW WenKai',serif;font-size:17px;white-space:nowrap}
+.nx-nav small{font-size:12.5px;opacity:.72}
+.nx-nav a:hover{border-bottom-color:currentColor}
+.nx-nav a.on{border-bottom-color:var(--h-hero-accent)}.nx-nav a.on small{color:var(--h-hero-accent);opacity:1}
+.nx-search{margin-left:auto;display:flex;align-items:center;gap:8px;width:clamp(170px,14vw,240px);border:2px solid var(--h-header-ink);border-radius:999px;padding:0 14px;height:42px;background:#fffdf8;color:#7a7d8a}
+.nx-search input{border:0;outline:0;background:none;font:inherit;font-size:14.5px;color:#262a3d;width:100%;min-width:0}
+.nx-icon{position:relative;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:0;background:none;color:inherit;cursor:pointer;flex:none}
+.nx-icon:hover{background:rgba(255,255,255,.35)}
+.nx-icon b,.nx-badge{position:absolute;top:3px;right:2px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#d9552c;color:#fff;font:700 11px/17px Nunito,sans-serif}
+.nx-badge{position:static;margin-left:auto}
+.nx-burger{display:none}
+.nx-avatar-wrap{position:relative;flex:none}
+.nx-avatar{width:48px;height:48px;border-radius:50%;border:2px solid var(--h-header-ink);background:var(--h-avatar-bg);color:var(--h-avatar-ink);display:grid;place-items:center;font-size:20px;cursor:pointer}
+.nx-avatar.open,.nx-avatar:hover{box-shadow:0 0 0 4px rgba(255,255,255,.45)}
+.nx-menu{position:absolute;right:0;top:calc(100% + 10px);width:290px;background:#fffdf8;color:#262a3d;border:2px solid #262a3d;border-radius:20px;padding:10px;box-shadow:0 18px 40px rgba(38,42,61,.18);z-index:60}
+.nx-menu-user{display:flex;gap:10px;align-items:center;padding:6px 8px 12px;border-bottom:1.5px dashed #e2dccf;margin-bottom:6px}
+.nx-menu-user>span{width:38px;height:38px;border-radius:50%;background:#fbefcf;display:grid;place-items:center;font-size:17px;flex:none}
+.nx-menu-user b{display:block;font-size:14px;word-break:break-all}.nx-menu-user small{color:#7a7d8a;font-size:12px}
+.nx-menu>button,.nx-menu>a{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:0;background:none;border-radius:12px;font:inherit;font-size:14.5px;color:inherit;text-align:left;cursor:pointer;font-family:'WenKai UI','LXGW WenKai',Nunito,sans-serif}
+.nx-menu>button:hover,.nx-menu>a:hover{background:#f4efe6}
+.nx-menu-theme{border-top:1.5px dashed #e2dccf;margin-top:6px;padding:10px 8px 4px}
+.nx-menu-theme p{margin:0 0 8px;font-size:13px;color:#4a4e60;font-family:'WenKai UI',sans-serif}.nx-menu-theme p .nx-hand{color:#d9552c;margin-right:4px}
+.nx-menu-theme div{display:flex;gap:7px;flex-wrap:wrap}
+.nx-menu-theme button{padding:2px;border:2px solid transparent;border-radius:50%;background:none;cursor:pointer}
+.nx-menu-theme button.on{border-color:#262a3d}
+.nx-menu-theme button span{display:block;width:26px;height:26px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+.nx-shade{position:fixed;inset:0;z-index:200;background:rgba(38,42,61,.35);display:grid;place-items:center;padding:20px}
+.nx-dialog{width:min(520px,100%);max-height:80vh;overflow:auto;background:#fffdf8;border:2px solid #262a3d;border-radius:22px;padding:24px;color:#262a3d;font-family:Nunito,'WenKai UI',sans-serif}
+.nx-dialog h2{margin:0 0 14px;font-size:20px;font-family:'WenKai UI',serif;font-weight:400}.nx-dialog h2 .nx-hand{color:#d9552c;margin-right:6px}
+.nx-dialog article{border-top:1.5px dashed #e2dccf;padding:12px 0}.nx-dialog h3{margin:0 0 4px;font-size:16px}.nx-dialog p{margin:0 0 6px;white-space:pre-wrap}.nx-dialog small{color:#7a7d8a}
+.nx-empty{color:#7a7d8a}
+.nx-primary{margin-top:10px;border:0;border-radius:999px;background:#d9552c;color:#fff;padding:10px 20px;font:inherit;font-weight:700;cursor:pointer}
+@media(max-width:1240px){.nx-nav small{display:none}}
+@media(max-width:980px){:root{--nxh:64px}.nx-nav,.nx-search{display:none}.nx-brand img{width:40px;height:40px}.nx-brand b{font-size:20px}.nx-header{gap:10px}.nx-bell{margin-left:auto}.nx-avatar{width:42px;height:42px;font-size:18px}}
+@media(max-width:700px){.nx-burger{display:grid;margin-left:-8px}}
+.nx-menu-nav{display:none}
+@media(max-width:980px){.nx-menu-nav{display:grid;grid-template-columns:1fr 1fr;gap:2px;border-bottom:1.5px dashed #e2dccf;margin-bottom:6px;padding-bottom:6px}.nx-menu-nav a{padding:8px 10px;border-radius:12px;font-family:'WenKai UI',serif;font-size:14.5px}.nx-menu-nav a.on{color:#d9552c}}
+@media print{.nx-header{display:none}}
