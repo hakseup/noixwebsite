@@ -7,7 +7,6 @@ import {useMots} from './mots-store.js';
 import {learnHome,learnHref} from './apprendre/data.js';
 import {LevelPicker} from './apprendre/shared.jsx';
 import {Accueil} from './apprendre/accueil.jsx';
-import {Moities,Page,Volets} from './apprendre/trois.jsx';
 import './apprendre/apprendre.css';
 import {LEARNING_EVENT,learningKey} from './mots-sync.js';
 
@@ -40,10 +39,9 @@ function Learning({scope,Hero,segments}){
  if(track)return <LearningTrack key={track.id} Hero={Hero} track={track} groupId={segments[2]} itemId={segments[3]}
   level={level} finished={finished} finish={finish}/>;
 
- const v=new URLSearchParams(location.search).get('v')||'1',View={1:Moities,2:Page,3:Volets}[v]||Accueil; // 选定版本前用 ?v= 切换
  return <>
   <Hero kicker="Apprendre · 系统学习" title="Pas à pas." subtitle="先背几个词，再看一点语法。" aside={<LevelPicker level={level} setLevel={setLevel}/>}/>
-  <main className={'grid-bg ac-main ac-v'+v}><View home={learnHome({mots,level,finished})} level={level}/></main>
+  <main className="grid-bg ac-main"><Accueil home={learnHome({mots,level,finished})} level={level}/></main>
  </>;
 }
 

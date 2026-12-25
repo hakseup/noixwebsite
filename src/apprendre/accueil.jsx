@@ -7,12 +7,12 @@ import {canSpeak,speak,useSpeaking} from '../speech.js';
 import {SOUNDS,VERBS,formText} from './exemples.js';
 import {learnHref} from './data.js';
 
-export const lessonsOf=track=>track.groups.flatMap(g=>g.items.map(i=>({...i,href:learnHref(track.id,g.id,i.id)})));
-export function Listen({id,text,label,playing,big}){
+const lessonsOf=track=>track.groups.flatMap(g=>g.items.map(i=>({...i,href:learnHref(track.id,g.id,i.id)})));
+function Listen({id,text,label,playing,big}){
  return canSpeak()&&<button type="button" className={'ac-play'+(big?' big':'')+(playing===id?' on':'')} aria-label={label} title={label} onClick={()=>speak(id,[text])}><Volume2 size={big?24:18}/></button>;
 }
 
-export function Words({home,playing}){
+function Words({home,playing}){
  const {book}=home,words=book.words,[n,setN]=useState(0),at=Math.min(n,words.length-1),word=words[at];
  const ipa=useIpa(word),note=noteOf(word);
  const go=i=>setN((i+words.length)%words.length);
@@ -54,7 +54,7 @@ function Verbs({track,playing}){
  </section>;
 }
 
-export const NAMES={'u-ou':'u 和 ou',nasales:'鼻化元音',liaison:'联诵',intonation:'疑问语调'};
+const NAMES={'u-ou':'u 和 ou',nasales:'鼻化元音',liaison:'联诵',intonation:'疑问语调'};
 function Sounds({track,playing}){
  const list=lessonsOf(track).filter(l=>SOUNDS[l.id]),[id,setId]=useState('liaison'),lesson=list.find(l=>l.id===id)||list[0];
  return <section className="ac-son" aria-labelledby="ac-s">

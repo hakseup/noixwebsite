@@ -1,4 +1,4 @@
-// 「系统学习」首页的数据：单词进度、推荐词书和其他三条线的下一步。版式在 galets.jsx。
+// 「系统学习」首页的数据：单词进度、推荐词书和其他三条线的下一步。版式在 accueil.jsx。
 import {LEVELS,TRACKS} from '../learn-data.js';
 import {SITE_BOOKS,groupsOf,isDue,mastered,wordKey} from '../mots-core.js';
 import {bookHref} from '../mots.jsx';
