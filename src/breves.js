@@ -1,6 +1,52 @@
 // 短讯：编辑部根据来源用自己的话写的短新闻，新的放最上面。站内阅读，来源在文末标注。
 // 每条：date 发布日，body 为 [法语, 中文] 2–4 段，vocab 3–5 个词，sources 至少一条带链接。
 export const BREVES_LIST=[
+ {id:'breve-2026-12-25-nouvel-an-transports',kind:'breve',date:'2026-12-25',level:'A2-B1',topic:'出游',
+  title:'31 décembre : métro gratuit et feu d’artifice à Paris',zh:'跨年夜的巴黎：地铁免费，还有烟花',
+  body:[
+   ['En Île-de-France, les transports seront gratuits du jeudi 31 décembre à 17 heures jusqu’au vendredi 1er janvier à midi : métro, RER, trains, trams et bus. Seule exception : les trajets vers les aéroports de Roissy et d’Orly.','法兰西岛大区的公共交通将从 12 月 31 日周四 17 点免费到 1 月 1 日周五中午，包括地铁、RER、郊区火车、有轨电车和公交。唯一的例外是前往戴高乐机场和奥利机场的行程。'],
+   ['Six lignes de métro rouleront toute la nuit : la 1, la 2, la 4, la 6, la 9 et la 14. Mais elles ne s’arrêteront pas partout. Vérifiez votre station avant de sortir.','六条地铁线通宵运行：1、2、4、6、9 和 14 号线。不过它们不是每站都停，出门前先查好你要去的那一站。'],
+   ['Sur les Champs-Élysées, l’accès ouvre à 19 heures. Des images seront projetées sur l’Arc de Triomphe à 23 h 50, puis le feu d’artifice partira à minuit. C’est gratuit et sans réservation, mais laissez le champagne à la maison : l’alcool et les bouteilles en verre sont interdits.','香榭丽舍大街 19 点开始入场。23 点 50 分，凯旋门上会有投影表演，午夜准时放烟花。免费，也不用预约，但香槟请留在家里：现场禁止带酒和玻璃瓶。'],
+  ],
+  vocab:[['un feu d’artifice','烟花'],['gratuit, gratuite','免费的'],['un trajet','行程、路程'],['toute la nuit','整夜'],['interdit, interdite','被禁止的']],
+  sources:[{name:'Transilien, ligne H',url:'https://maligneh.transilien.com/2026/12/23/nouvel-an-2027-des-trains-gratuits-toute-la-nuit/'},{name:'Ville de Paris',url:'https://www.paris.fr/evenements/le-feu-d-artifice-du-31-sur-les-champs-elysees-129226'}]},
+ {id:'breve-2026-12-25-bhv',kind:'breve',date:'2026-12-25',level:'B1',topic:'巴黎',
+  title:'Le BHV ferme dimanche, après 170 ans',zh:'开了 170 年的 BHV，周日永久关门',
+  body:[
+   ['Le BHV Marais, le grand magasin en face de l’Hôtel de Ville de Paris, fermera définitivement dimanche 27 décembre à 19 heures. Le BHV Parly 2, dans les Yvelines, ferme en même temps. La direction l’a annoncé jeudi, la veille de Noël.','巴黎市政厅对面的百货公司 BHV Marais 将在 12 月 27 日周日 19 点永久关门，伊夫林省的 BHV Parly 2 店同时关闭。管理层在周四，也就是圣诞节前一天，宣布了这个消息。'],
+   ['Les magasins devaient rester ouverts jusqu’au 11 janvier, date de la décision du tribunal. Mais aucun repreneur n’a été trouvé. Environ 660 salariés sont concernés. Le président du BHV, Karl-Stéphane Cottendin, parle d’un « immense gâchis ».','两家店本来要开到 1 月 11 日，也就是法院作出裁决的那天，但一直没有找到接手的买家。约 660 名员工受到影响。BHV 总裁科唐丹说，这是“巨大的糟蹋”。'],
+   ['Fondé en 1856 par Xavier Ruel, le Bazar de l’Hôtel de Ville était connu pour son rayon bricolage. En novembre 2025, l’arrivée de la marque Shein avait provoqué des protestations et le départ de plusieurs marques.','BHV 全名是“市政厅百货”，1856 年由格扎维埃·吕埃尔创办，以五金和手工用品区闻名。2025 年 11 月，希音（Shein）进驻曾引发抗议，多个品牌因此撤柜。'],
+  ],
+  vocab:[['un grand magasin','百货公司'],['définitivement','永久地、彻底地'],['un repreneur','（企业的）接手者、买家'],['un gâchis','糟蹋、浪费'],['le bricolage','自己动手做、修修补补']],
+  sources:[{name:'20 Minutes',url:'https://fr.news.yahoo.com/sport/paris-direction-annonce-fermeture-d%C3%A9finitive-203246855.html'},{name:'Entrevue',url:'https://entrevue.fr/en/economie/apres-170-ans-dhistoire-le-bhv-marais-et-parly-2-ferme-definitivement/'},{name:'Business Times',url:'https://business-times.fr/liquidation-du-bhv-11-janvier-2027-660-salaries/'}]},
+ {id:'breve-2026-12-25-amendes',kind:'breve',date:'2026-12-25',level:'B1',topic:'生活',
+  title:'Amendes : le paiement en ligne est suspendu',zh:'交通罚款暂时不能网上交了',
+  body:[
+   ['Depuis jeudi 24 décembre, on ne peut plus payer ses amendes routières sur Internet. Le ministère de l’Intérieur a suspendu le service par précaution, après une suspicion de cyberattaque.','从 12 月 24 日周四起，交通罚款不能在网上缴纳了。因为怀疑遭到网络攻击，内政部出于谨慎暂停了这项服务。'],
+   ['Plus de 2,7 millions de contraventions pourraient avoir été exposées. Le parquet de Paris a confirmé que des données étaient compromises. Le ministère, lui, affirme qu’aucune donnée personnelle n’est concernée.','超过 270 万张罚单的信息可能已经外泄。巴黎检察院证实有数据遭到泄露；内政部则表示，不涉及任何个人数据。'],
+   ['Vous avez une amende à payer ? Les délais continuent de courir : aucun report général n’a été annoncé. Vous pouvez payer par téléphone au 0806 20 30 40, par chèque ou chez un buraliste agréé.','手上有罚单要交？期限照算，目前没有宣布统一延期。可以打电话 0806 20 30 40 缴纳，也可以寄支票，或者去有授权的烟草店交。'],
+   ['Et méfiez-vous des SMS qui réclament un paiement : ne cliquez pas sur le lien.','另外，收到催你交罚款的短信要当心：不要点里面的链接。'],
+  ],
+  vocab:[['une amende','罚款'],['une contravention','（交通）违章、罚单'],['par précaution','出于谨慎'],['un délai','期限'],['se méfier de','提防、当心']],
+  sources:[{name:'20 Minutes / AFP',url:'https://fr.news.yahoo.com/sport/cyberattaque-service-paiement-ligne-contraventions-215420573.html'},{name:'Ouest-France',url:'https://www.ouest-france.fr/societe/cyberattaque/des-millions-de-contraventions-exposees-basee-a-rennes-lagence-nationale-qui-gere-les-amendes-victime-dune-cyberattaque-ecba1f9e-ffcf-11f1-83ca-55352d6cd7ec'},{name:'L’Automobiliste',url:'https://lautomobiliste.fr/25/12/2026/amendes-gouv-suspension-payer-pv-alternatives-2026/'}]},
+ {id:'breve-2026-12-25-rasonque',kind:'breve',date:'2026-12-25',level:'B1',topic:'健康',
+  title:'Cancer du pancréas : un nouveau traitement attendu en janvier',zh:'胰腺癌新药，法国有望一月用上',
+  body:[
+   ['Le laboratoire américain Revolution Medicines s’est engagé à ouvrir un accès accéléré à son médicament Rasonque en France. Emmanuel Macron l’a annoncé jeudi 24 décembre. Le traitement pourrait être disponible dès janvier.','美国药企 Revolution Medicines 承诺，让法国患者更快用上它的药物 Rasonque。马克龙在 12 月 24 日周四宣布了这个消息。这种药最早一月就可能开始使用。'],
+   ['Il s’agit de comprimés contre le cancer du pancréas métastatique, pour des adultes qui ont déjà reçu un traitement. Dans un essai sur 500 patients, la survie médiane était de 12,4 mois, contre 6,7 mois avec une chimiothérapie. Ce n’est pas une guérison, mais c’est du temps gagné.','这是一种药片，用于已经接受过治疗的成年转移性胰腺癌患者。在一项有 500 名患者参加的试验中，中位生存期是 12.4 个月，而化疗组是 6.7 个月。这不等于治愈，但争取到了时间。'],
+   ['L’Europe a autorisé ce médicament en novembre, et des malades français réclamaient d’y avoir accès. Prochaine étape : l’avis de la Haute Autorité de santé, attendu le 30 décembre.','欧盟已在 11 月批准这种药，法国患者一直在呼吁尽快用上。下一步要看法国卫生高级管理局的意见，预计 12 月 30 日公布。'],
+  ],
+  vocab:[['un médicament','药品'],['un comprimé','药片'],['un essai','（临床）试验'],['une guérison','治愈'],['s’engager à','承诺（做某事）']],
+  sources:[{name:'France 24 / AFP',url:'https://fr.news.yahoo.com/m%C3%A9dicament-contre-cancer-pancr%C3%A9as-pression-171951274.html'},{name:'France Épargne',url:'https://www.france-epargne.fr/news/cancer-du-pancreas-paris-obtient-un-acces-accelere-au-rasonque-avis-de-la-has-le-30-decembre'}]},
+ {id:'breve-2026-12-25-mariah-carey',kind:'breve',date:'2026-12-25',level:'A2-B1',topic:'音乐',
+  title:'Mariah Carey, encore et toujours',zh:'又到圣诞，又是玛丽亚·凯莉',
+  body:[
+   ['Vous l’avez sûrement entendue cette semaine, au supermarché ou chez des amis. « All I Want for Christmas Is You », sortie en 1994, a passé sa 25e semaine à la première place du Hot 100, le grand classement américain des chansons.','这一周，你多半在超市或朋友家听到过它。1994 年发行的《All I Want for Christmas Is You》，已经累计 25 周登上美国公告牌百强单曲榜（Hot 100）第一名。'],
+   ['Autre bonne nouvelle pour elle : lundi 21 décembre, la chanson a été certifiée double diamant aux États-Unis. Cela représente 20 millions d’exemplaires, en comptant les écoutes en ligne.','她还有一个好消息：12 月 21 日周一，这首歌在美国获得双钻石认证，相当于 2000 万份销量，在线播放也折算在内。'],
+   ['Et comment dire le titre en français ? « Tout ce que je veux pour Noël, c’est toi. » Une phrase utile, même sans savoir chanter. Joyeux Noël !','歌名用法语怎么说？“Tout ce que je veux pour Noël, c’est toi.”（圣诞节我只想要你。）就算不会唱歌，这句话也用得上。圣诞快乐！'],
+  ],
+  vocab:[['un classement','排行榜、排名'],['une chanson','歌曲'],['un exemplaire','（一）份、（一）册'],['une écoute','收听、播放（次数）'],['encore et toujours','一如既往、又一次']],
+  sources:[{name:'Billboard (en anglais)',url:'https://www.yahoo.com/entertainment/music/articles/mariah-carey-celebrates-25-weeks-172856783.html'},{name:'iHeart (en anglais)',url:'https://www.iheart.com/content/2026-12-22-mariah-careys-all-i-want-for-christmas-is-you-reaches-2x-diamond-status/'}]},
  {id:'breve-2026-12-24-super-lune',kind:'breve',date:'2026-12-24',level:'A2-B1',topic:'天文',
   title:'Une super Lune pour le réveillon',zh:'平安夜，抬头看超级月亮',
   body:[
