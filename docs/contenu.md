@@ -53,7 +53,7 @@ python3 scripts/ecoute-tts.py
 
 正文写法：`[法语, 中文]`；法语里 `[[文字|键]]` 是可点的词，`{{?键}}` 是小知识圆点。块的参数看 `src/longread.jsx` 和 `src/longread-blocks.jsx`：
 
-`h` 小标题 · `brief` 一分钟看懂 · `compare` 对比 · `timeline` 时间线 · `bars`/`chart` 柱状图 · `cards` 卡片 · `photo`/`duo` 照片 · `video` 视频 · `quiz` 猜一猜 · `chat` 对话 · `myths` 真的假的 · `menu` 菜单 · `steps` 步骤 · `receipt` 小票 · `letters` 明信片 · `big` 大数字 · `rent` 房租计算器
+`h` 小标题 · `brief` 一分钟看懂 · `compare` 对比 · `timeline` 时间线 · `bars`/`chart` 柱状图 · `cards` 卡片 · `photo`/`duo` 照片 · `video` 视频 · `quiz` 猜一猜 · `chat` 对话 · `myths` 真的假的 · `menu` 菜单 · `steps` 步骤 · `receipt` 小票 · `letters` 明信片 · `big` 大数字 · `rent` 房租计算器 · `deballe` 拆礼物（嘴上说／心里想）
 
 需要新的互动就在 `longread-blocks.jsx` 里加一个，不引入新依赖。
 
