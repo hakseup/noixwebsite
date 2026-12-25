@@ -2,6 +2,32 @@
 // voices：按段落轮流使用的声音，siwis 为女声、pierre 为男声（对应的模型见 scripts/ecoute-tts.py）；对话用 ['siwis','pierre']。
 // 改完文稿后运行 python3 scripts/ecoute-tts.py 生成音频。
 export const ECOUTES_TEXTS=[
+ {id:'ecoute-traineau-autorise',date:'2026-12-24',level:'B1',topic:'节日',
+  title:'Le Père Noël a une autorisation',zh:'圣诞老人有飞行许可',summary:'法国市长们一本正经地给雪橇发了许可。',
+  body:[
+   ['Vingt-quatre décembre, vingt heures. À Noyelles-lès-Seclin, dans le Nord, un véhicule sans moteur entre dans le ciel. Neuf rennes, un conducteur, aucun permis. Mais tout est en règle.','12 月 24 日晚上八点，北部省的努瓦耶勒-莱塞克兰。一辆没有发动机的车驶入天空：九头驯鹿，一位驾驶员，没有驾照。但一切手续齐全。'],
+   ['Le maire a signé un arrêté. Le traîneau peut survoler la commune et se garer sur les toits, jusqu’à sept heures du matin. Pour lui, pas de limitation de vitesse. Et le nez rouge de Rudolphe sert de feu de signalisation.','市长签了一份政令：雪橇可以飞越全镇，在屋顶上停车，直到早上七点。它不受限速约束，驯鹿鲁道夫的红鼻子就当信号灯。'],
+   ['Ailleurs, on est plus sévère. À Hérin, le traîneau n’a pas le droit de stationner dans la rue. Sauf, bien sûr, en cas de panne de renne.','别处就严格些了。在埃兰，雪橇不准停在马路上。当然，驯鹿抛锚的情况除外。'],
+   ['Et dans l’Aisne, à Passy-en-Valois, l’arrêté s’adresse aux enfants : au lit à vingt et une heures trente, et interdiction de regarder derrière les rideaux.','在埃纳省的帕西-昂瓦卢瓦，政令是写给孩子们的：九点半上床，禁止从窗帘后面偷看。'],
+   ['Ces textes n’ont aucune valeur juridique. Mais pour une fois, un papier de la mairie fait sourire tout le monde. Alors, ce soir, si vous entendez du bruit sur le toit, n’appelez pas la police. Il a une autorisation.','这些文件没有任何法律效力。但难得有一次，市政府的公文让所有人都笑了。所以今晚，如果听见屋顶有动静，别报警。他有许可证。'],
+  ],
+  vocab:[['un arrêté','（市长等签发的）政令'],['un traîneau','雪橇'],['un renne','驯鹿'],['survoler','飞越'],['stationner','停车'],['une panne','故障、抛锚']],
+  sources:[{name:'Horizon Actu · 北部省几个市镇的圣诞老人政令',url:'https://www.horizonactu.fr/actualite-50971-noel-2026-ces-communes-du-nord-prennent-des-arretes-municipaux-pour-autoriser-le-passage-du-pere-noel'},{name:'ID, l’Info Durable / AFP · 市长们规定圣诞老人的行程',url:'https://www.linfodurable.fr/des-maires-reglementent-la-tournee-du-pere-noel-60147'}]},
+ {id:'ecoute-echanger-un-cadeau',date:'2026-12-24',level:'A2',topic:'生活',voices:['pierre','siwis'],
+  title:'Au magasin : « C’est un cadeau… »',zh:'在商店：“这是别人送的……”（对话）',summary:'毛衣太小了，还能换吗？顺便学会要代金券。',
+  body:[
+   ['Bonjour. Je voudrais échanger ce pull, s’il vous plaît. C’est un cadeau.','您好，我想换一下这件毛衣，是别人送的礼物。'],
+   ['Bien sûr. Il y a un problème ? Il a un défaut ?','好的。有什么问题吗？有瑕疵？'],
+   ['Non, non. Il est trop petit. Et puis… il y a un cerf.','没有没有。太小了。而且……上面有头鹿。'],
+   ['Je vois. Vous avez le ticket de caisse, ou un ticket cadeau ?','明白了。您有购物小票或者礼品小票吗？'],
+   ['Oui, le voilà. Vous pouvez me rembourser ?','有，给您。能退钱吗？'],
+   ['Ah non, désolée. Ici, on ne rembourse pas. Mais je peux vous faire un échange, ou un avoir.','不行，抱歉。我们店不退钱，不过可以给您换，或者开一张代金券。'],
+   ['Un avoir ? Qu’est-ce que c’est ?','代金券（avoir）？那是什么？'],
+   ['C’est un bon du même montant. Vous revenez quand vous voulez, avant fin mars.','就是一张同等金额的券，三月底之前随时可以来用。'],
+   ['Parfait. Et s’il vous plaît… ne dites rien à ma belle-mère. Elle est juste derrière vous.','太好了。还有，拜托……别告诉我岳母。她就在您身后。'],
+  ],
+  vocab:[['échanger','换（货）'],['rembourser','退款'],['un ticket de caisse','购物小票'],['un avoir','代金券、抵用凭证'],['un défaut','瑕疵'],['la belle-mère','岳母、婆婆']],
+  sources:[{name:'编辑部原创情景对话；店里的期限为虚构，各店规定不同'},{name:'INC · 实体店没有义务退换没有瑕疵的礼物',url:'https://www.inc-conso.fr/node/8716'}]},
  {id:'ecoute-31-ou-1er',date:'2026-12-21',level:'A2',topic:'节日',voices:['siwis','pierre'],
   title:'On fait quoi pour le réveillon ?',zh:'跨年夜我们干什么？（对话）',summary:'两个朋友商量 12 月 31 日。',
   body:[

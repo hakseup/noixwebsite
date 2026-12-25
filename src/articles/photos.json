@@ -119,5 +119,38 @@
   "license": "Unsplash License",
   "site": "",
   "url": "https://unsplash.com/photos/a-city-street-filled-with-lots-of-traffic-at-night-sgTCFeEiVow"
+ },
+ "pull-miniature": {
+  "src": "/images/news/pull-miniature.webp",
+  "pos": "center",
+  "tag": "资料图",
+  "title": "一件挂着红丝带的迷你毛衣",
+  "zh": "太小了，谁也穿不上。可总得说声谢谢。",
+  "author": "Nik",
+  "license": "Unsplash License",
+  "site": "",
+  "url": "https://unsplash.com/photos/a-hand-holding-a-red-and-white-knitted-scarf-wXTnmRsjE6g"
+ },
+ "colis-camionnette": {
+  "src": "/images/news/colis-camionnette.webp",
+  "pos": "center",
+  "tag": "资料图",
+  "title": "塞满包裹的送货车",
+  "zh": "圣诞前送来一批，圣诞后又寄走一批。（资料图，与文中平台无关）",
+  "author": "Claudio Schwarz",
+  "license": "Unsplash License",
+  "site": "",
+  "url": "https://unsplash.com/photos/cardboard-shipping-boxes-in-delivery-van-q8kR_ie6WnI"
+ },
+ "chat-pull": {
+  "src": "/images/news/chat-pull.webp",
+  "pos": "center",
+  "tag": "资料图",
+  "title": "穿着红绿毛衣的猫",
+  "zh": "它没有假装喜欢。这是人类才有的本事。",
+  "author": "Jun Ren",
+  "license": "Unsplash License",
+  "site": "",
+  "url": "https://unsplash.com/photos/a-cat-wearing-a-festive-red-and-green-sweater-fk-Am3gDtC4"
  }
 }
