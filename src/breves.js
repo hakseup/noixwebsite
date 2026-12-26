@@ -1,6 +1,53 @@
 // 短讯：编辑部根据来源用自己的话写的短新闻，新的放最上面。站内阅读，来源在文末标注。
 // 每条：date 发布日，body 为 [法语, 中文] 2–4 段，vocab 3–5 个词，sources 至少一条带链接。
 export const BREVES_LIST=[
+ {id:'breve-2026-12-26-sapins',kind:'breve',date:'2026-12-26',level:'A2-B1',topic:'环保',
+  title:'Noël est fini : où déposer son sapin à Paris ?',zh:'圣诞过完了，巴黎的圣诞树送去哪儿？',
+  body:[
+   ['À partir d’aujourd’hui et jusqu’au 20 janvier, Paris récupère les sapins de Noël. Près de 200 points de collecte sont installés dans les vingt arrondissements, surtout dans les jardins.','从今天起到 1 月 20 日，巴黎市回收圣诞树。二十个区一共设了近 200 个回收点，大多在公园里。'],
+   ['Avant de partir, retirez les guirlandes, les boules, le sac et le pied en métal. Seuls les sapins naturels sont acceptés, sans peinture ni neige artificielle.','出门前，先把彩带、彩球、袋子和金属底座都拿掉。只收天然的圣诞树，喷过漆或人造雪的不行。'],
+   ['Les arbres sont broyés sur place, puis les copeaux sont étalés au pied des plantes. Cela garde l’humidité et limite les mauvaises herbes. L’hiver dernier, la ville a collecté environ 100 800 sapins.','圣诞树会当场打碎，木屑铺在植物根部，既能保湿，又能少长杂草。去年冬天，全市回收了约 10 万零 800 棵。'],
+   ['Et si on le laisse sur le trottoir ? C’est un dépôt sauvage : 135 euros d’amende. Le sapin devient alors plus cher que les cadeaux.','要是直接扔在人行道上呢？那算乱倒垃圾，罚款 135 欧。这棵树可就比礼物还贵了。'],
+  ],
+  vocab:[['un sapin','圣诞树、冷杉'],['déposer','放下、送到（某处）'],['une guirlande','彩带、灯串'],['broyer','打碎、粉碎'],['un dépôt sauvage','乱倒垃圾']],
+  sources:[{name:'Ville de Paris',url:'https://www.paris.fr/pages/recyclons-nos-sapins-3193'},{name:'Business Times',url:'https://business-times.fr/collecte-sapins-noel-paris-2026-2027/'}]},
+ {id:'breve-2026-12-26-wembanyama',kind:'breve',date:'2026-12-26',level:'B1',topic:'体育',
+  title:'Wembanyama gâche le Noël de New York',zh:'文班亚马搅了纽约人的圣诞节',
+  body:[
+   ['Le jour de Noël, le Français Victor Wembanyama a marqué 41 points et pris 13 rebonds sur le terrain des Knicks, à New York. Son équipe, les San Antonio Spurs, a gagné de justesse : 93 à 91.','圣诞节当天，法国球员维克托·文班亚马在纽约尼克斯的主场拿下 41 分、13 个篮板。他所在的圣安东尼奥马刺队以 93 比 91 险胜。'],
+   ['Les Spurs avaient pourtant perdu leurs 16 points d’avance, et le score était de 79 partout. À une minute de la fin, « Wemby » a réussi un panier à trois points avec une faute en sa faveur, puis le lancer franc. Quatre points d’un coup.','马刺其实一度领先 16 分，却被追到 79 平。离结束还有一分钟左右，“文班”投进一记三分，还造成对方犯规，加罚也进了，一下子拿到四分。'],
+   ['Les deux équipes ne s’étaient pas affrontées depuis la finale NBA de juin, gagnée 4 à 1 par les Knicks. Une revanche ? Pour lui, un match de saison ne se compare pas du tout à une finale.','这是两队自六月 NBA 总决赛之后第一次交手，当时尼克斯 4 比 1 夺冠。算是报仇了吗？在文班亚马看来，一场常规赛根本没法和总决赛相比。'],
+  ],
+  vocab:[['gâcher','搅坏、糟蹋'],['de justesse','勉强地、险些没成'],['un panier','（篮球）进球；篮子'],['un lancer franc','罚球'],['une revanche','复仇、扳回一局']],
+  sources:[{name:'NBA / AP (en anglais)',url:'https://www.nba.com/news/victor-wembanyama-uses-another-huge-game-on-christmas-day-to-make-sure-the-spurs-finish-the-knicks-this-time'},{name:'ESPN (en anglais)',url:'https://www.espn.com/nba/recap?gameId=401909097'},{name:'LFM / Keystone-ATS',url:'https://www.lfm.ch/actualite/sport/les-spurs-gachent-le-noel-des-knicks-41-points-pour-wembanyama/'}]},
+ {id:'breve-2026-12-26-fromages',kind:'breve',date:'2026-12-26',level:'B1',topic:'美食',
+  title:'Camembert, brie, feta : la bataille des noms',zh:'卡芒贝尔、布里、菲达：一场名字争夺战',
+  body:[
+   ['Peut-on appeler « brie » un fromage fabriqué aux États-Unis ? Une grande loi agricole, signée cette semaine par Donald Trump, défend ce droit. Elle concerne au moins 53 noms d’aliments, dont le camembert, le parmesan et la feta.','在美国做的奶酪，能不能叫“布里”？特朗普本周签署了一部大型农业法，要维护的正是这种权利。它涉及至少 53 个食品名称，包括卡芒贝尔、帕尔玛干酪和菲达。'],
+   ['Vendredi, le président de la Fédération des producteurs de lait, Yohann Barbe, a accusé les États-Unis de « voler » la gastronomie française. Il demande à l’Europe de taxer davantage les produits américains.','周五，法国奶农联合会主席约翰·巴尔布指责美国在“偷”法国美食，并要求欧洲对美国产品加税。'],
+   ['Pour Washington, ces mots sont devenus des noms courants, que ses producteurs doivent pouvoir utiliser à l’étranger. La loi ne change pas les règles en Europe : la feta, par exemple, y reste un fromage grec protégé.','在华盛顿看来，这些词早已是通用名称，美国生产商在国外也应该能用。这部法律不会改变欧洲的规定：比如菲达，在欧洲仍然是受保护的希腊奶酪。'],
+   ['Au supermarché, cherchez le logo AOP. Il garantit que le produit vient bien de sa région et suit une recette précise.','在超市可以认准 AOP 标志，也就是“原产地保护”：它保证产品确实来自当地，并按规定的方法制作。'],
+  ],
+  vocab:[['une loi','法律'],['accuser quelqu’un de','指责某人（做某事）'],['un nom courant','通用名称、常用名'],['à l’étranger','在国外'],['garantir','保证']],
+  sources:[{name:'Boursorama / AFP',url:'https://www.boursorama.com/actualite-economique/actualites/aop-les-etats-unis-accuses-de-voler-la-france-aux-mille-fromages-appel-a-surtaxer-les-produits-americains-4bf4f76c2596ab2a3e3f204c8d7c862f'},{name:'Greek Reporter (en anglais)',url:'https://greekreporter.com/2026/12/23/us-congress-challenge-greece-feta-eu-food-names/'},{name:'Food Engineer Talks (en anglais)',url:'https://www.foodengineertalks.com/news/us-farm-bill-hr7567-section-3202-common-food-names-parmesan-asiago-italy-eu-gi-backlash'}]},
+ {id:'breve-2026-12-26-cent-ans',kind:'breve',date:'2026-12-26',level:'A2-B1',topic:'人物',
+  title:'Cent ans et 536 cartes',zh:'一百岁生日，收到 536 张贺卡',
+  body:[
+   ['Claude Girard a eu 100 ans le 24 décembre. Elle habite dans une maison de retraite de Toulouse, Le Bois Vert. Ce jour-là, sa famille était autour d’elle, avec 536 cartes.','12 月 24 日，克洛德·吉拉尔满一百岁。她住在图卢兹一家叫“绿树林”的养老院。那天，家人都陪在她身边，还有 536 张贺卡。'],
+   ['L’idée vient d’une animatrice de la maison. À la mi-novembre, elle a lancé un appel pour recevoir 100 cartes. Il en est arrivé cinq fois plus.','主意来自养老院的一位活动组织员。十一月中旬，她向大家征集贺卡，本来只想凑够 100 张，结果来了五倍还多。'],
+   ['Elles ont été envoyées de toute la France, mais aussi de La Réunion, de Nouvelle-Calédonie, de Belgique et d’Allemagne. La maison pense déjà recommencer pour son prochain centenaire.','贺卡来自法国各地，还有留尼汪、新喀里多尼亚、比利时和德国。养老院已经在考虑，等下一位老人满百岁时再办一次。'],
+  ],
+  vocab:[['une maison de retraite','养老院'],['un animateur, une animatrice','活动组织员'],['lancer un appel','发出号召、公开征集'],['recommencer','再来一次、重新开始'],['un centenaire, une centenaire','百岁老人']],
+  sources:[{name:'franceinfo',url:'https://www.franceinfo.fr/societe/pour-ses-100-ans-une-residente-d-un-ehpad-a-toulouse-recoit-plus-de-500-cartes-de-v-ux_8344166.html'},{name:'ICI Occitanie',url:'https://www.ici.fr/occitanie/haute-garonne-31/toulouse/pour-ses-100-ans-la-residente-d-un-ehpad-toulousain-recoit-plus-de-500-cartes-de-voeux-2414817'},{name:'Matrix News (reprise en anglais)',url:'https://web.matrixnews.in/news/eth4lybqcfkjk/toulouse-resident-receives-536-cards-for-her-100th-birthday'}]},
+ {id:'breve-2026-12-26-tele',kind:'breve',date:'2026-12-26',level:'B1',topic:'电视',
+  title:'Que regardait la France le soir du réveillon ?',zh:'平安夜，法国人在看什么电视？',
+  body:[
+   ['Jeudi soir, près de 3 millions de personnes ont choisi un jeu télévisé : « Les 12 coups de Noël », sur TF1. C’est la version de fête des « 12 coups de midi », présentés par Jean-Luc Reichmann. Les gains allaient aux Restos du Cœur, qui offrent des repas aux plus pauvres.','周四晚上，近 300 万人选择了一档竞猜节目：TF1 台的《圣诞十二响》。它是《正午十二响》的节日特别版，由让-吕克·赖希曼主持。奖金捐给“爱心餐厅”，这家协会为贫困的人提供餐食。'],
+   ['Derrière, France 3 avait changé d’ambiance avec « Le Bon, la Brute et le Truand », en hommage à Clint Eastwood. Un million et demi de téléspectateurs ont passé Noël au Far West.','排在第二的 France 3 画风完全不同：为了纪念克林特·伊斯特伍德，播了《黄金三镖客》。150 万观众在美国西部过了平安夜。'],
+   ['Sur France 5, le ballet « La Dame aux camélias » n’a réuni que 30 000 personnes. La danse attendra peut-être le jour de l’An.','France 5 播的芭蕾舞剧《茶花女》，只有 3 万人看。跳舞的事，也许要等到元旦再说。'],
+  ],
+  vocab:[['un jeu télévisé','电视竞猜节目'],['un téléspectateur, une téléspectatrice','电视观众'],['en hommage à','向……致敬、纪念'],['réunir','聚集、吸引'],['le Far West','（美国）西部']],
+  sources:[{name:'Toutelatele / Ouest-France',url:'https://toutelatele.ouest-france.fr/audiences-tv-prime-jeudi-24-decembre-2026-sebastien-bat-xavier-aux-12-coups-de-noel-tf1-devance-le-film-le-bon-la-brute-et-le-truand-sur-france-3-192450'},{name:'Molotov',url:'https://www.molotov.tv/actu-tv/audiences-tv/audiences-tv-du-24-12-2026-9075/'},{name:'Stars Actu',url:'https://www.stars-actu.fr/2026/12/audiences-24-decembre-2026-les-12-coups-de-noel-loin-devant-lhommage-a-clint-eastwood/'}]},
  {id:'breve-2026-12-25-nouvel-an-transports',kind:'breve',date:'2026-12-25',level:'A2-B1',topic:'出游',
   title:'31 décembre : métro gratuit et feu d’artifice à Paris',zh:'跨年夜的巴黎：地铁免费，还有烟花',
   body:[
