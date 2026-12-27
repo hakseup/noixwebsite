@@ -1,6 +1,52 @@
 // 短讯：编辑部根据来源用自己的话写的短新闻，新的放最上面。站内阅读，来源在文末标注。
 // 每条：date 发布日，body 为 [法语, 中文] 2–4 段，vocab 3–5 个词，sources 至少一条带链接。
 export const BREVES_LIST=[
+ {id:'breve-2026-12-27-suez',kind:'breve',date:'2026-12-27',level:'B1',topic:'生活',
+  title:'Factures d’eau : les sites de Suez sont coupés',zh:'苏伊士水务遭网络攻击，网上查不了水费了',
+  body:[
+   ['Depuis jeudi, les clients de Suez ne peuvent plus ouvrir leur compte sur « Tout sur mon eau ». L’entreprise a coupé l’accès par sécurité, après une cyberattaque. Selon le site spécialisé FrenchBreaches, 27 sites de services d’eau sont hors service.','从周四起，苏伊士（Suez）的用户就登录不了“Tout sur mon eau”网站了。公司遭到网络攻击，为了安全主动关闭了入口。据专业网站 FrenchBreaches 统计，共有 27 个供水服务网站无法使用。'],
+   ['L’eau du robinet, elle, coule normalement : seuls les services en ligne sont touchés. Impossible, pour le moment, de voir ses factures ou de suivre sa consommation. Aucune date de retour n’est annoncée.','自来水照常供应，受影响的只是网上服务：目前没法查看账单，也没法查用水量。什么时候恢复，还没有消息。'],
+   ['Des données ont-elles été volées ? Rien n’est confirmé à ce stade. Par prudence, ne cliquez pas sur un message qui vous demande de payer votre eau. Pour une urgence, appelez le numéro écrit sur une ancienne facture.','用户数据被偷了吗？目前还没有得到证实。小心起见，收到催你交水费的信息，别点里面的链接。有急事，就打旧账单上印的客服电话。'],
+  ],
+  vocab:[['une facture','账单'],['couper l’accès','切断入口、停止访问'],['le robinet','水龙头'],['la consommation','用量、消费'],['par prudence','出于谨慎']],
+  sources:[{name:'FrenchBreaches',url:'https://frenchbreaches.com/blog/cyberattaque-suez-liste-villes-sites-eau-concernes'},{name:'Putsch',url:'https://putsch.media/20261226/actualites/cyberattaque-suez-factures-eau/'},{name:'Méditerranée',url:'https://www.mediaterranee.com/2552026-suez-suspend-son-site-de-factures-deau-apres-une-cyberattaque.html'}]},
+ {id:'breve-2026-12-27-houilles',kind:'breve',date:'2026-12-27',level:'A2-B1',topic:'体育',
+  title:'À Houilles, on court après la bûche',zh:'吃完圣诞蛋糕，去乌耶跑一场',
+  body:[
+   ['Ce dimanche, plus de 5 000 coureurs sont attendus à Houilles, à l’ouest de Paris. La Corrida, une course à pied dans les rues de la ville, fête sa 54e édition.','这个周日，巴黎西边的小城乌耶（Houilles）预计会迎来五千多名跑者。在市区街道上举行的“科里达”路跑，今年是第 54 届。'],
+   ['Nouveauté cette année : un 5 km, à 14 h. Le 10 km ouvert à tous part à 15 h 15, et celui des champions à 17 h 15. Les inscriptions sont fermées, mais on peut venir encourager les coureurs, puis regarder le feu d’artifice à 18 h 15.','今年新增了 5 公里，下午两点开跑。大众 10 公里 15 点 15 分出发，高手组 17 点 15 分出发。报名已经截止，不过可以去路边加油，18 点 15 分还有烟花。'],
+   ['Deux noms à suivre : la Française Agathe Guillemot, sur 5 km, et l’Éthiopien Lamecha Girma, recordman du monde du 3 000 mètres steeple. Il court son premier 10 km sur route. La course est aussi diffusée en direct sur YouTube, sur la chaîne de Stadion.','有两个人值得关注：跑 5 公里的法国选手阿加特·吉耶莫，还有 3000 米障碍世界纪录保持者、埃塞俄比亚的拉梅查·吉尔马，这是他第一次跑公路 10 公里。比赛也会在 YouTube 的 Stadion 频道直播。'],
+  ],
+  vocab:[['un coureur, une coureuse','跑者'],['une course à pied','跑步比赛'],['une inscription','报名'],['encourager','加油、鼓励'],['en direct','直播、现场']],
+  sources:[{name:'Stadion',url:'https://stadion-actu.fr/live-suivez-la-corrida-de-houilles-2026-en-direct-sur-la-chaine-youtube-de-stadion-avec-agathe-guillemot/'},{name:'The Running Collective',url:'https://blog.therunningcollective.fr/corrida-de-houilles-2026-parcours-favoris-horaires-et-infos/'},{name:'Reference Trail',url:'https://reference-trail.fr/corrida-de-houilles-2026-favoris-startlist-parcours-et-horaires/'}]},
+ {id:'breve-2026-12-27-maison-un-euro',kind:'breve',date:'2026-12-27',level:'A2-B1',topic:'住房',
+  title:'Maison à vendre : un euro, toit à refaire',zh:'一欧元卖房，屋顶得自己修',
+  body:[
+   ['À Frebécourt, un village d’environ 350 habitants dans les Vosges, la mairie vend une maison du XIXe siècle pour un euro. Elle est vide depuis plus de trente ans et elle a un jardin.','孚日省的弗雷贝库尔村只有 350 人左右，村政府要卖一栋 19 世纪的房子，只要一欧元。房子带花园，已经空了三十多年。'],
+   ['Évidemment, il y a des conditions. Il faut tout rénover, à commencer par le toit, et y habiter dans les trois ans. Il faut aussi montrer qu’on a le budget. Les frais de notaire sont à la charge de l’acheteur.','当然是有条件的：要全部翻修，首先就是屋顶，而且三年内得住进去。还要证明自己有足够的预算，公证费也由买家出。'],
+   ['La commune cherche de préférence quelqu’un qui achète son premier logement, et qui aime bricoler. Les portes ouvertes ont lieu le 20 janvier, et les dossiers sont acceptés jusqu’au 16 mars. Le nom de l’acheteur sera choisi le 6 avril.','村里希望优先卖给首次买房、又爱自己动手的人。1 月 20 日开放看房，3 月 16 日截止申请，4 月 6 日选出买家。'],
+  ],
+  vocab:[['un toit','屋顶'],['rénover','翻修'],['les frais de notaire','公证费'],['bricoler','自己动手做、修修补补'],['les portes ouvertes','开放日']],
+  sources:[{name:'Communauté de communes de l’Ouest vosgien',url:'https://ccov.fr/1e-la-maison-a-frebecourt-retape-ton-toit/'},{name:'Orange / 6Medias',url:'https://actu.orange.fr/societe/insolite/vosges-une-commune-met-en-vente-une-maison-pour-1-euro-symbolique-6medias-CNT000002ujdbj.html'}]},
+ {id:'breve-2026-12-27-iss',kind:'breve',date:'2026-12-27',level:'B1',topic:'航天',
+  title:'Réparer la clim, mais dans l’espace',zh:'修空调，不过是在太空里',
+  body:[
+   ['Dimanche, deux astronautes doivent sortir de la Station spatiale internationale pour réparer son système de refroidissement. Le Canadien Joshua Kutryk et l’Américain Anil Menon commenceront vers 13 h 30, heure de Paris. La NASA diffuse la sortie en direct.','周日，两名宇航员要走出国际空间站，去修它的冷却系统。加拿大人约书亚·库特里克和美国人阿尼尔·梅农预计巴黎时间 13 点 30 分左右开始，NASA 会全程直播。'],
+   ['Une pompe est tombée en panne lundi. Elle aide à éviter que les appareils électroniques chauffent trop. Un deuxième circuit fonctionne normalement, et la NASA assure que les sept membres de l’équipage sont en sécurité.','周一，一台泵坏了，它的作用是防止电子设备过热。另一条冷却回路运转正常，NASA 表示空间站里的七个人都很安全。'],
+   ['Les deux hommes ont déjà travaillé dehors le 24 décembre, pendant plus de six heures. Mais une pièce est restée bloquée. S’ils ne finissent pas dimanche, une troisième sortie sera organisée.','12 月 24 日，两人已经在舱外忙了六个多小时，可是有个零件卡住了，拆不下来。要是周日还修不完，就会安排第三次出舱。'],
+  ],
+  vocab:[['le refroidissement','冷却'],['tomber en panne','出故障、坏掉'],['un équipage','机组、乘组'],['une pièce','零件'],['bloqué, bloquée','卡住的']],
+  sources:[{name:'Orange / AFP',url:'https://actu.orange.fr/societe/high-tech/panne-sur-l-iss-nouvelle-sortie-spatiale-dimanche-CNT000002ujd6N.html'},{name:'Starlust (en anglais)',url:'https://starlust.org/nasa-pushes-urgent-iss-spacewalk-to-december-27-after-stuck-clamp-stalls-cooling-fix-heres-how-to-watch-live/'},{name:'The Boston Report (en anglais)',url:'https://thebostonreport.com/2026/12/26/space-station-spacewalk-december-27-ammonia-pump-replacement'}]},
+ {id:'breve-2026-12-27-coquilles',kind:'breve',date:'2026-12-27',level:'A2-B1',topic:'海边',
+  title:'211 coquilles Saint-Jacques dans la camionnette',zh:'小货车里，藏着 211 只扇贝',
+  body:[
+   ['À Granville, en Normandie, les gendarmes ont contrôlé un pêcheur amateur. Dans sa camionnette, ils ont trouvé 211 coquilles Saint-Jacques. La limite est de 30 par personne et par jour.','在诺曼底的格朗维尔，宪兵检查了一位业余捕捞者，在他的小货车里发现了 211 只扇贝。按规定，每人每天最多只能捞 30 只。'],
+   ['Autre problème : la taille. Une coquille doit mesurer au moins 11 centimètres. Seules 11 étaient assez grandes ; la plus petite faisait 8,3 centimètres.','还有一个问题：大小。扇贝至少要有 11 厘米才能捞，而这一车里只有 11 只够格，最小的才 8.3 厘米。'],
+   ['Pourquoi ces règles ? Une coquille Saint-Jacques met deux ou trois ans à devenir adulte. Si on la pêche trop tôt, elle n’a pas le temps de se reproduire.','为什么管得这么细？扇贝要长两三年才成熟，捞得太早，它就来不及繁殖了。'],
+   ['Vous voulez essayer ? La pêche à pied est ouverte en général du 1er octobre au 14 mai, mais les dates changent selon les lieux. Vérifiez les règles locales, et prenez une règle.','你也想试试？赶海捞扇贝的季节一般是 10 月 1 日到 5 月 14 日，但各地日期不同。去之前先查好当地规定，再带上一把尺子。'],
+  ],
+  vocab:[['une coquille Saint-Jacques','扇贝'],['un pêcheur, une pêcheuse','捕鱼的人'],['une camionnette','小货车'],['la taille','大小、尺寸'],['une règle','规定；尺子']],
+  sources:[{name:'Ouest-France',url:'https://www.ouest-france.fr/societe/faits-divers/de-quoi-garnir-genereusement-les-tables-de-reveillon-la-brigade-nautique-intercepte-211-coquilles-saint-jacques-a-granville-03dc3c9a-0145-11f2-8655-5e6c9321deed'},{name:'Figaro Nautisme',url:'https://figaronautisme.meteoconsult.fr/actus-nautisme-loisirs/2026-10-01/82047-peche-a-la-coquille-saint-jacques-une-reglementation-stricte-sous-haute-surveillance'}]},
  {id:'breve-2026-12-26-sapins',kind:'breve',date:'2026-12-26',level:'A2-B1',topic:'环保',
   title:'Noël est fini : où déposer son sapin à Paris ?',zh:'圣诞过完了，巴黎的圣诞树送去哪儿？',
   body:[
