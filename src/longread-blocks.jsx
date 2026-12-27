@@ -77,4 +77,25 @@ function Unwrap({b,bilingual}){
      <span className="hand">Pour vous</span></button>)}</div>
   {b.note&&<p className="lr-note">{b.note}</p>}</div>;
 }
-export const EXTRA={deballe:Unwrap,quiz:Quiz,chat:Chat,myths:Myths,menu:MenuCard,steps:Steps,receipt:Receipt,letters:Letters,big:Big,chart:Chart,rent:Rent};
+// 老电梯：按楼层按钮，门打开，看那一层的故事。items: [楼层, 图案, 法语名, 中文名, 法语, 中文]
+const FLOORS={
+ vis:<><path d="M34 14H66L62 28H38Z" fill="#f2c14e"/><path d="M43 28H57V70L50 86L43 70Z" fill="#cfd6de"/><path d="M43 38L57 33M43 48L57 43M43 58L57 53M43 68L57 63M44 21H56" fill="none"/></>,
+ parfum:<><path d="M28 42H72V84H28Z" fill="#f7d7bf"/><path d="M42 28H58V42H42Z" fill="#fffdf8"/><path d="M46 16H60V28H46Z" fill="#c4543f"/><path d="M38 54H62V70H38Z" fill="#fffdf8"/><path d="M68 18H78M67 24L76 30M67 13L76 7" fill="none"/></>,
+ cintre:<><path d="M50 34V28Q60 26 58 18Q50 10 43 19" fill="none"/><path d="M50 34L86 62Q88 70 80 70H20Q12 70 14 62Z" fill="#c9e2d6"/><path d="M50 45L70 60H30Z" fill="#fffdf8"/></>,
+ casque:<><path d="M14 38Q50 10 86 38" fill="none" strokeWidth="5"/><path d="M18 36H82Q88 36 88 44V62Q88 70 80 70H62L50 60L38 70H20Q12 70 12 62V44Q12 36 18 36Z" fill="#3c6797"/><path d="M22 46H44V56H22ZM56 46H78V56H56Z" fill="#f2c14e"/></>,
+ robe:<><path d="M38 12V22M60 12V22" fill="none"/><path d="M34 22Q49 34 64 22L62 46L80 86H18L36 46Z" fill="#c4543f"/><path d="M36 46H62" fill="none" stroke="#fffdf8"/><path d="M58 56L96 50L98 68L60 74Z" fill="#f2c14e"/><text x="78" y="67" textAnchor="middle" fontSize="13" stroke="none" fill="#262a3d" className="hs" transform="rotate(-8 78 62)">−40%</text></>,
+ lit:<><path d="M12 28V80M12 68H88M88 50V80" fill="none" strokeWidth="4"/><path d="M12 52H74Q88 52 88 68H12Z" fill="#72557e"/><path d="M18 40H40V52H18Z" fill="#fffdf8"/><path d="M64 12L67 20L75 20L69 25L71 33L64 28L57 33L59 25L53 20L61 20Z" fill="#f2c14e"/></>,
+};
+function Lift({b,bilingual}){
+ const [at,setAt]=useState(1),[n,,fr,zh,text,textZh]=b.items[at];
+ return <div className="lb-lift-w"><p className="hand lb-k">Quel étage ? · <span>按一下，去那一层</span></p>
+  <div className="lb-lift">
+   <div className="lb-lift-btns" role="group" aria-label="选择楼层">{b.items.map((x,i)=>({x,i})).reverse().map(({x,i})=><button key={x[0]} type="button" className={'hand'+(i===at?' on':'')} aria-pressed={i===at} aria-label={x[3]} onClick={()=>setAt(i)}>{x[0]}</button>)}</div>
+   <div className="lb-lift-cab"><p className="lb-lift-n hand" aria-hidden="true">{n}</p>
+    <div className="lb-lift-in" role="status" key={at}>
+     <div className="lb-lift-txt"><svg viewBox="0 0 100 96" aria-hidden="true" stroke="#262a3d" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">{FLOORS[b.items[at][1]]}</svg>
+      <p className="lb-lift-t"><b className="hand">{fr}</b><small>{zh}</small></p><p className="serif">{text}</p>{bilingual&&<p className="article-zh">{textZh}</p>}</div>
+     <i className="lb-door l"/><i className="lb-door r"/></div></div>
+  </div>{b.note&&<p className="lr-note">{b.note}</p>}</div>;
+}
+export const EXTRA={ascenseur:Lift,deballe:Unwrap,quiz:Quiz,chat:Chat,myths:Myths,menu:MenuCard,steps:Steps,receipt:Receipt,letters:Letters,big:Big,chart:Chart,rent:Rent};

@@ -2,6 +2,33 @@
 // voices：按段落轮流使用的声音，siwis 为女声、pierre 为男声（对应的模型见 scripts/ecoute-tts.py）；对话用 ['siwis','pierre']。
 // 改完文稿后运行 python3 scripts/ecoute-tts.py 生成音频。
 export const ECOUTES_TEXTS=[
+ {id:'ecoute-deux-freres',date:'2026-12-27',level:'B1',topic:'人物',
+  title:'Monsieur Charles et monsieur Charles',zh:'两位夏尔先生',summary:'同一个姓，同样的高个子，失散四十年。',
+  body:[
+   ['Plumelec, en Bretagne. Dans une résidence pour personnes âgées, Jean-Claude, soixante-six ans, a ses habitudes. Il vit ici depuis quatre ans.','布列塔尼的普吕默莱克。在一家老年公寓里，66 岁的让-克洛德有自己的老习惯，他在这儿住了四年。'],
+   ['Fin novembre, un nouveau voisin arrive : Thierry, cinquante-huit ans. Il est très grand. Jean-Claude aussi. Et quand on prépare les étiquettes de ses vêtements, on lit un nom de famille : Charles. Le même.','十一月底，来了一位新邻居：58 岁的蒂埃里。他个子很高，让-克洛德也是。工作人员给他的衣服做名签时，看到了他的姓：夏尔。一模一样。'],
+   ['Ils sont frères. Dans la famille, il y avait dix enfants. Tout petits, ils ont été placés dans des familles différentes. Leur dernier repas ensemble, c’était il y a quarante ans.','他们是亲兄弟。家里一共有十个孩子，很小的时候就被送到不同的人家抚养。上一次同桌吃饭，已经是四十年前。'],
+   ['Le plus incroyable ? Vers 1990, ils ont habité la même commune pendant deux ans. Sans le savoir.','最不可思议的是，1990 年前后，他们曾在同一个小镇住了两年，彼此都不知道。'],
+   ['Aujourd’hui, Jean-Claude a un projet : apprendre la belote à son petit frère. Le hasard fait bien les choses, dit-il. Et il ajoute : on ne va plus se quitter.','现在，让-克洛德有个计划：教弟弟打“贝洛特”纸牌。他说，缘分真会安排。又补了一句：我们再也不分开了。'],
+  ],
+  vocab:[['une résidence','公寓、住所'],['une étiquette','标签'],['un nom de famille','姓'],['le hasard fait bien les choses','机缘巧合，天作安排'],['la belote','贝洛特（法国常见的纸牌游戏）'],['se quitter','分开、分别']],
+  sources:[{name:'The Connexion · 布列塔尼老年公寓里重逢的兄弟',url:'https://www.connexionfrance.com/living-in-france/brothers-separated-as-children-reunited-by-chance-in-brittany-retirement-home/837583'},{name:'Orange Actualités / 6Medias · 失散 40 年的两兄弟',url:'https://actu.orange.fr/societe/insolite/morbihan-deux-freres-se-retrouvent-par-hasard-dans-la-meme-residence-autonomie-apres-40-ans-de-separation-6medias-CNT000002ujd9y.html'}]},
+ {id:'ecoute-prevenir-les-voisins',date:'2026-12-27',level:'A2',topic:'生活',voices:['siwis','pierre'],
+  title:'Le 31, je fais une petite fête…',zh:'31 号我家有个小聚会……（对话）',summary:'跨年开派对，先去敲敲邻居的门。',
+  body:[
+   ['Bonsoir monsieur ! Je suis Léa, votre voisine du troisième. Je ne vous dérange pas ?','先生晚上好！我是莱娅，住您楼上四楼的邻居。没打扰您吧？'],
+   ['Non, non. Il y a un problème ?','没有没有。出什么事了吗？'],
+   ['Pas du tout ! Je voulais vous prévenir. Le 31, je fais une petite fête chez moi.','完全没有！我是想提前跟您说一声，31 号我家有个小聚会。'],
+   ['Une petite fête… Petite comment ?','小聚会……有多小？'],
+   ['Une dizaine de personnes. On va baisser la musique après minuit, c’est promis.','十来个人。过了零点我们就把音乐调小，我保证。'],
+   ['Vous savez, le bruit la nuit, c’est interdit, même le 31. L’amende est de soixante-huit euros.','您知道吧，夜里吵闹是不允许的，31 号也一样。罚款 68 欧。'],
+   ['Je sais. Voici mon numéro. S’il y a trop de bruit, appelez-moi, et j’arrête tout.','我知道。这是我的电话。要是太吵，您就打给我，我马上停。'],
+   ['Merci, c’est gentil. Mais j’habite juste en dessous. J’entends tout, moi.','谢谢，您真客气。不过我就住您正下方，什么都听得见。'],
+   ['Oh, je suis désolée…','哎呀，真不好意思……'],
+   ['Alors, le plus simple, c’est de m’inviter. J’apporte le champagne ?','所以最简单的办法，就是请我也去。我带香槟，行吗？'],
+  ],
+  vocab:[['prévenir','提前告知'],['déranger','打扰'],['une dizaine de personnes','十来个人'],['baisser la musique','把音乐调小'],['une amende','罚款'],['juste en dessous','正下方']],
+  sources:[{name:'编辑部原创情景对话。法国的 troisième étage 相当于中国的四楼'},{name:'Service-public · 夜间噪音（22 点至 7 点）与罚款',url:'https://www.service-public.gouv.fr/particuliers/vosdroits/F612'},{name:'MySweetImmo · 年底在家聚会的规定',url:'https://www.mysweetimmo.com/2026/12/23/reveillon-fete-chez-soi-tapage-nocturne-voisins/'}]},
  {id:'ecoute-traineau-autorise',date:'2026-12-24',level:'B1',topic:'节日',
   title:'Le Père Noël a une autorisation',zh:'圣诞老人有飞行许可',summary:'法国市长们一本正经地给雪橇发了许可。',
   body:[
