@@ -152,5 +152,38 @@
   "license": "Unsplash License",
   "site": "",
   "url": "https://unsplash.com/photos/a-cat-wearing-a-festive-red-and-green-sweater-fk-Am3gDtC4"
+ },
+ "bhv-noel-nuit": {
+  "src": "/images/news/bhv-noel-nuit.webp",
+  "pos": "center 45%",
+  "tag": "资料图",
+  "title": "圣诞灯光里的 BHV",
+  "zh": "街角的圆顶和“LE BHV MARAIS”招牌，楼下挤满了行人。照片 2019 年上传，不是今年冬天拍的。",
+  "author": "Andrei Ianovskii",
+  "license": "Unsplash License",
+  "site": "",
+  "url": "https://unsplash.com/photos/lighted-building-during-nighttime-XBD1gc-02UY"
+ },
+ "tiroirs-quincaillerie": {
+  "src": "/images/news/tiroirs-quincaillerie.webp",
+  "pos": "center",
+  "tag": "资料图",
+  "title": "一整面五金抽屉",
+  "zh": "每个抽屉外面都钉着里面的东西：挂钩、合页、把手。这是一面老式五金柜，不是 BHV 的柜台，但那种快乐是一样的。",
+  "author": "T",
+  "license": "Unsplash License",
+  "site": "",
+  "url": "https://unsplash.com/photos/a-wall-of-antique-drawers-filled-with-hardware-zQz_TYFcV1A"
+ },
+ "samaritaine-facade": {
+  "src": "/images/news/samaritaine-facade.webp",
+  "pos": "center",
+  "tag": "资料图",
+  "title": "莎玛丽丹百货的外墙",
+  "zh": "同样是巴黎老牌百货：2005 年关门，2021 年重开。图为 2026 年上传的资料照片。",
+  "author": "Tim Photoguy",
+  "license": "Unsplash License",
+  "site": "",
+  "url": "https://unsplash.com/photos/samaritaine-building-in-paris-MDRF0siGC0s"
  }
 }
