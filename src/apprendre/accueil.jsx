@@ -40,7 +40,7 @@ function Grammar({track,level,playing}){
  const list=[...mine,...order.filter(l=>!mine.includes(l))].slice(0,5),lesson=list.find(l=>l.id===id)||list[0];
  return <section className="ac-gram" aria-labelledby="ac-g">
   <header><h2 id="ac-g"><a href={track.href}>语法 <small>{track.total} 课</small></a></h2><a className="ac-more" href={lesson.href}>看讲解</a></header>
-  <div className="ac-show" key={lesson.id}><p className="serif ac-line" lang="fr">{lesson.example}</p><Listen id="ac-gram" text={lesson.example} label="朗读例句" playing={playing}/></div>
+  <div className="ac-show" key={lesson.id}><p className="serif ac-line" lang="fr">{lesson.example}{'\u00a0'}</p><Listen id="ac-gram" text={lesson.example} label="朗读例句" playing={playing}/></div>
   <ul className="ac-tabs">{list.map(l=><li key={l.id}><button type="button" aria-pressed={l===lesson} onClick={()=>setId(l.id)}>{l.zh.replace(/（.*/,'')}</button></li>)}</ul>
  </section>;
 }
@@ -59,7 +59,7 @@ function Sounds({track,playing}){
  const list=lessonsOf(track).filter(l=>SOUNDS[l.id]),[id,setId]=useState('liaison'),lesson=list.find(l=>l.id===id)||list[0];
  return <section className="ac-son" aria-labelledby="ac-s">
   <header><h2 id="ac-s"><a href={track.href}>语音发音</a></h2><a className="ac-more" href={lesson.href}>看讲解</a></header>
-  <div className="ac-show" key={lesson.id}><p className="hand ac-line" lang="fr">{SOUNDS[lesson.id].split(/[{}]/).map((t,i)=>i%2?<em key={i}>{t}</em>:t)}</p><Listen id="ac-son" text={lesson.example} label="听这一句" playing={playing}/><p className="ac-tip">{lesson.detail}</p></div>
+  <div className="ac-show" key={lesson.id}><p className="hand ac-line" lang="fr">{SOUNDS[lesson.id].split(/[{}]/).map((t,i)=>i%2?<em key={i}>{t}</em>:t)}{'\u00a0'}</p><Listen id="ac-son" text={lesson.example} label="听这一句" playing={playing}/><p className="ac-tip">{lesson.detail}</p></div>
   <ul className="ac-tabs">{list.map(l=><li key={l.id}><button type="button" aria-pressed={l===lesson} onClick={()=>setId(l.id)}>{NAMES[l.id]}</button></li>)}</ul>
  </section>;
 }
