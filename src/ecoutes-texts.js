@@ -2,6 +2,33 @@
 // voices：按段落轮流使用的声音，siwis 为女声、pierre 为男声（对应的模型见 scripts/ecoute-tts.py）；对话用 ['siwis','pierre']。
 // 改完文稿后运行 python3 scripts/ecoute-tts.py 生成音频。
 export const ECOUTES_TEXTS=[
+ {id:'ecoute-bouteille-a-la-mer',date:'2026-12-30',level:'B1',topic:'人物',
+  title:'Une bouteille, deux mois de mer',zh:'一只瓶子，漂了两个月',summary:'字被海水泡没了，线索在瓶塞上。',
+  body:[
+   ['Octobre, à Leucate, au bord de la Méditerranée. Trois amis retraités viennent de manger des huîtres. Ils sont heureux. Alors, ils écrivent un message, le glissent dans une bouteille vide, et la jettent à la mer.','十月，地中海边的勒卡特。三位退休的朋友刚吃完生蚝，心情很好。于是他们写了几句话，塞进一只空酒瓶，扔进了海里。'],
+   ['Le vingt décembre, en Sardaigne, une actrice allemande se promène sur la plage. Dans le sable, une bouteille. Dedans, deux messages en français. Mais l’eau est entrée, et l’encre a presque disparu. Le numéro de téléphone ? Illisible.','12 月 20 日，撒丁岛。一位德国女演员在海滩上散步，沙子里有只瓶子，里面是两封法语留言。可是海水渗了进去，墨迹几乎没了。电话号码？看不清。'],
+   ['Il reste un indice : un nom, sur le bouchon. C’est celui d’un vigneron, près de Leucate. Elle publie une photo et demande de l’aide.','还剩一条线索：瓶塞上有个名字，是勒卡特附近一家酒庄的。她在网上发了照片，请大家帮忙。'],
+   ['Deux jours plus tard, elle reçoit une réponse. Ce sont eux. La bouteille a mis deux mois pour traverser la mer. Internet a mis deux jours pour faire le chemin inverse.','两天后，她收到了回信，正是他们。瓶子过海用了两个月，网络往回找只用了两天。'],
+   ['Et vous, si vous aviez une bouteille vide et une feuille de papier, qu’écririez-vous à quelqu’un que vous ne connaissez pas ?','如果你手里有一只空瓶子和一张纸，你会对一个陌生人写些什么？'],
+  ],
+  vocab:[['une huître','生蚝、牡蛎'],['glisser','塞进；滑'],['l’encre','墨水'],['illisible','字迹看不清的'],['un indice','线索'],['un bouchon','瓶塞；堵车'],['un vigneron','葡萄种植者、酿酒人']],
+  sources:[{name:'Ouest-France · 三位退休老人的漂流瓶',url:'https://www.ouest-france.fr/societe/trois-retraites-francais-lancent-une-bouteille-a-la-mer-une-touriste-la-decouvre-sur-une-plage-italienne-et-les-retrouve-grace-a-instagram-5156b344-fee6-11f1-9e12-7bdc94642f4a'},{name:'Orange Actualités / 6Medias · 从勒卡特到撒丁岛',url:'https://actu.orange.fr/societe/insolite/une-bouteille-a-la-mer-lancee-par-des-retraites-francais-retrouvee-en-sardaigne-par-une-actrice-allemande-6medias-CNT000002uiVh1.html'}]},
+ {id:'ecoute-machine-a-cafe',date:'2026-12-30',level:'A2',topic:'职场',voices:['pierre','siwis'],
+  title:'Bonne année… euh… vous !',zh:'新年好……呃……您！（对话）',summary:'节后第一天上班，忘了同事叫什么。',
+  body:[
+   ['Ah, bonjour ! Bonne année ! Et surtout, bonne santé !','啊，早上好！新年快乐！最要紧的是身体健康！'],
+   ['Merci, Thomas ! Meilleurs vœux à toi aussi. Tu as passé de bonnes fêtes ?','谢谢，托马斯！也祝你一切都好。节过得怎么样？'],
+   ['Très bonnes, merci. J’ai trop mangé, comme tout le monde. Et toi… euh… toi ?','很好，谢谢。吃太多了，跟大家一样。你呢……呃……你？'],
+   ['Moi aussi. Tu as pris une bonne résolution ?','我也是。你定新年计划了吗？'],
+   ['Oui. Cette année, je veux être plus attentif aux autres.','定了。今年我想多关心关心别人。'],
+   ['C’est une très belle idée. Au fait, Thomas… comment je m’appelle ?','这主意真好。对了，托马斯……我叫什么？'],
+   ['Alors… ça commence par un M ?','嗯……是 M 开头的？'],
+   ['On travaille dans le même bureau depuis trois ans.','我们在同一间办公室待了三年了。'],
+   ['Je suis vraiment désolé. Je t’offre un café, et on recommence à zéro ?','真对不起。我请你喝杯咖啡，咱们从头来过？'],
+   ['D’accord. Enchantée, moi c’est Julie. Et je le prends sans sucre.','行。很高兴认识你，我叫朱莉。咖啡不加糖。'],
+  ],
+  vocab:[['meilleurs vœux','最美好的祝愿（贺年用语）'],['passer de bonnes fêtes','过个好节'],['une bonne résolution','新年计划、新年决心'],['être attentif aux autres','关心、留意别人'],['au fait','对了、顺便说一句'],['recommencer à zéro','从头再来']],
+  sources:[{name:'编辑部原创情景对话。法国人整个一月都可以互道新年好'}]},
  {id:'ecoute-deux-freres',date:'2026-12-27',level:'B1',topic:'人物',
   title:'Monsieur Charles et monsieur Charles',zh:'两位夏尔先生',summary:'同一个姓，同样的高个子，失散四十年。',
   body:[

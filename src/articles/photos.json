@@ -185,5 +185,38 @@
   "license": "Unsplash License",
   "site": "",
   "url": "https://unsplash.com/photos/samaritaine-building-in-paris-MDRF0siGC0s"
+ },
+ "galette-doree": {
+  "src": "/images/news/galette-doree.webp",
+  "pos": "center 52%",
+  "tag": "资料图",
+  "title": "金黄的酥皮圆饼",
+  "zh": "法式酥皮圆饼，表面划出太阳般的花纹。国王饼常见的就是这副样子。旁边散落的是碧根果。",
+  "author": "Damien Creatz",
+  "license": "Unsplash License",
+  "site": "",
+  "url": "https://unsplash.com/photos/baked-pie-on-plate-AaH4vapCK68"
+ },
+ "marianne-egalite": {
+  "src": "/images/news/marianne-egalite.webp",
+  "pos": "center 14%",
+  "tag": "资料图",
+  "title": "ÉGALITÉ，平等",
+  "zh": "巴黎共和国广场的纪念碑，“平等”两个字下面坐着平等女神。",
+  "author": "Guillaume Didelet",
+  "license": "Unsplash License",
+  "site": "",
+  "url": "https://unsplash.com/photos/a-statue-of-a-woman-holding-a-child-on-top-of-a-building-VqBfZm4quZk"
+ },
+ "vitrine-boulangerie": {
+  "src": "/images/news/vitrine-boulangerie.webp",
+  "pos": "center 45%",
+  "tag": "资料图",
+  "title": "橱窗里",
+  "zh": "面包店橱窗：上层是牛角包，下层是一摞摞圆饼。",
+  "author": "Siebe Warmoeskerken",
+  "license": "Unsplash License",
+  "site": "",
+  "url": "https://unsplash.com/photos/pantry-display-counter-R3iAcQxylmE"
  }
 }

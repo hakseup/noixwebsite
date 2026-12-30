@@ -98,4 +98,34 @@ function Lift({b,bilingual}){
      <i className="lb-door l"/><i className="lb-door r"/></div></div>
   </div>{b.note&&<p className="lr-note">{b.note}</p>}</div>;
 }
-export const EXTRA={ascenseur:Lift,deballe:Unwrap,quiz:Quiz,chat:Chat,myths:Myths,menu:MenuCard,steps:Steps,receipt:Receipt,letters:Letters,big:Big,chart:Chart,rent:Rent};
+// 切国王饼：点一块，揭晓归谁；瓷偶随机藏在其中一块。items: [法语名, 中文名, 当上国王后的法语句子, 中文]
+const SLICE_TONES=['#d9552c','#3c6797','#2f7a4e','#72557e','#e59db0','#b98a5e','#59658c'];
+function Galette({b,bilingual}){
+ const N=b.items.length,deal=()=>Math.floor(Math.random()*N);
+ const [at,setAt]=useState(deal),[order,setOrder]=useState([]),[peek,setPeek]=useState(false);
+ const turn=order.length,king=order.indexOf(at),over=king>=0,next=b.items[turn];
+ const pt=(r,a)=>[150+r*Math.cos(a),150+r*Math.sin(a)].map(v=>v.toFixed(1)).join(' ');
+ const cut=i=>{if(!over&&!order.includes(i))setOrder(o=>[...o,i]);};
+ const reset=()=>{setAt(deal());setOrder([]);setPeek(false);};
+ return <div className="lb-gal-w"><p className="hand lb-k">C’est pour qui ? · <span>你就是桌子底下的孩子，点一块，分给下一位</span></p>
+  <div className="lb-gal">
+   <svg viewBox="0 0 300 300" role="group" aria-label={`一只切成 ${N} 块的国王饼`} strokeLinejoin="round" strokeLinecap="round">
+    <circle cx="150" cy="150" r="146" fill="#fffdf8" stroke="#262a3d" strokeWidth="2.5"/><circle cx="150" cy="150" r="132" fill="#c9e2d6" stroke="#262a3d" strokeWidth="1.5"/>
+    {b.items.map((_,i)=>{const w=2*Math.PI/N,a=i*w-Math.PI/2,m=a+w/2,got=order.indexOf(i),done=got>=0,fx=150+72*Math.cos(m),fy=150+72*Math.sin(m);
+     return <g key={i} className={'lb-gal-s'+(done?' done':'')} role="button" tabIndex={done||over?-1:0} aria-disabled={done||over} aria-label={done?`第 ${i+1} 块，给了${b.items[got][1]}`:`第 ${i+1} 块`} onClick={()=>cut(i)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();cut(i);}}}>
+      <path d={`M150 150L${pt(122,a)}A122 122 0 0 1 ${pt(122,a+w)}Z`} fill={done?'#fffdf8':'#e9ab4c'} stroke="#262a3d" strokeWidth="2.5"/>
+      {done?i!==at&&<circle cx={150+100*Math.cos(m)} cy={150+100*Math.sin(m)} r="8" fill={SLICE_TONES[got%7]} stroke="#262a3d" strokeWidth="2"/>
+       :<path d={[-.3,-.1,.1,.3].map(k=>`M${pt(34,m+k*w*.8)}Q${pt(76,m+k*w+.1)} ${pt(112,m+k*w)}`).join('')} fill="none" stroke="#b9722a" strokeWidth="2.5"/>}
+      {i===at&&(done||peek)&&<g transform={`translate(${fx.toFixed(1)} ${fy.toFixed(1)})`}><path d="M-13 4Q-15 -13 1 -13Q16 -12 13 3Q10 17 0 15Q-11 16 -13 4Z" fill="#fffdf8" stroke="#262a3d" strokeWidth="2.5"/><path d="M-11 -12L-13 -25L-5 -18L0 -28L6 -18L13 -25L11 -12Z" fill="#f2c14e" stroke="#262a3d" strokeWidth="2.5"/><circle cx="-4" cy="0" r="1.6" fill="#262a3d"/><circle cx="5" cy="0" r="1.6" fill="#262a3d"/><path d="M-4 6Q1 10 5 6" fill="none" stroke="#262a3d" strokeWidth="2"/></g>}
+     </g>;})}
+   </svg>
+   <div className="lb-gal-r">
+    <ul>{b.items.map(([fr,zh],i)=><li key={fr} className={i===king?'king':i<turn?'got':i===turn&&!over?'now':''}><i style={{background:i<turn?SLICE_TONES[i%7]:'transparent'}}/><b className="serif">{fr}</b><small>{zh}</small></li>)}</ul>
+    <div className="lb-gal-t" role="status">{over
+     ?<><p className="hand">{king===N-1?'Pas de roi !':king===0?'Vous avez la fève !':b.items[king][0]+' a la fève !'}</p><p className="serif">{b.items[king][2]}</p>{bilingual&&<p className="article-zh">{b.items[king][3]}</p>}</>
+     :<><p className="hand">{next[0]}</p><p className="article-zh">{turn?`上一块什么都没有。下一块给：${next[1]}`:`第一块给：${next[1]}。选哪一块？`}</p></>}</div>
+    <p className="lb-gal-b"><button type="button" className="lr-btn" onClick={reset}><RotateCcw size={13}/> 换一只饼</button> {!over&&<button type="button" className="lr-btn" aria-pressed={peek} onClick={()=>setPeek(v=>!v)}>{peek?'假装没看见':'作弊'}</button>}</p>
+   </div>
+  </div>{b.note&&<p className="lr-note">{b.note}</p>}</div>;
+}
+export const EXTRA={galette:Galette,ascenseur:Lift,deballe:Unwrap,quiz:Quiz,chat:Chat,myths:Myths,menu:MenuCard,steps:Steps,receipt:Receipt,letters:Letters,big:Big,chart:Chart,rent:Rent};

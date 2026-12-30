@@ -16,6 +16,7 @@ import {SIGNATURES} from './articles/500-signatures.js';
 import {NOEL_SEUL} from './articles/noel-seul.js';
 import {CADEAUX} from './articles/cadeaux-revendus.js';
 import {BHV} from './articles/bhv.js';
+import {GALETTE} from './articles/galette.js';
 import {BREVES_LIST} from './breves.js';
 import {ECOUTES_LIST} from './ecoutes.js';
 
@@ -24,6 +25,7 @@ const minutes=body=>Math.max(1,Math.round(body.filter(Array.isArray).reduce((n,[
 
 // 长文按发布时间从新到旧排；最上面那篇就是新闻页的头条。
 const LIST=[
+ GALETTE,
  BHV,
  CADEAUX,
  RESEAUX,CLIMAT,ETUDIANTS,LOYERS,SHEIN,NATALITE,LOUVRE,BUCHE,SIGNATURES,NOEL_SEUL,
