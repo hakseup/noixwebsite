@@ -12,9 +12,9 @@ function Listen({id,text,label,playing,big}){
  return canSpeak()&&<button type="button" className={'ac-play'+(big?' big':'')+(playing===id?' on':'')} aria-label={label} title={label} onClick={()=>speak(id,[text])}><Volume2 size={big?24:18}/></button>;
 }
 
-// 板块标题：每个字单独成一格，后面垫几颗圆点，动效都在 CSS 里。
-export function Title({id,href,text,children}){
- return <h2 id={id}><a href={href} aria-label={text}><span className={'ac-t n'+text.length} aria-hidden="true">{[0,1,2,3,4].map(i=><i key={i}/>)}{[...text].map((c,i)=><b key={i} style={{'--i':i}}>{c}</b>)}</span>{children}</a></h2>;
+// 板块标题：每个字下面垫一颗圆点，动效在 CSS 里。
+function Title({id,href,text,children}){
+ return <h2 id={id}><a href={href} aria-label={text}><span className="ac-hop" aria-hidden="true">{[...text].map((c,i)=><span key={i} style={{'--i':i}}><i/><b>{c}</b></span>)}</span>{children}</a></h2>;
 }
 
 function Words({home,playing}){
