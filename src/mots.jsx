@@ -1,4 +1,4 @@
-// 「系统学习 · 单词」：词书列表、词书页、自定义词书。练习界面在 mots-practice.jsx，规则在 mots-core.js。
+// 「法语学习 · 单词」：词书列表、词书页、自定义词书。练习界面在 mots-practice.jsx，规则在 mots-core.js。
 import React,{useEffect,useMemo,useState} from 'react';
 import {ArrowRight,Check,Cloud,CloudOff,FileUp,Pencil,Play,Plus,Search,Settings2,Trash2,Volume2} from 'lucide-react';
 import {canSpeak,sayWord} from './speech.js';

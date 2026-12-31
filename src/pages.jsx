@@ -26,8 +26,7 @@ const query=()=>new URLSearchParams(location.hash.split('?')[1]||'');
 export function About({Hero}){
  const sections=[
   {href:'#/lire',fr:'Actualités',zh:'法国新闻',text:'把法国的新闻和生活小事整理成中法对照的读物，长文、短讯和音频按难度标注，适合每天读一点。'},
-  {href:'#/apprendre',fr:'Apprendre',zh:'系统学习',text:'语法、单词、动词变位和语音发音四条线，每个知识点都标了 A1 到 C2 的难度，可以记录学习进度。'},
-  {href:'#/exercer',fr:"S'exercer",zh:'题库练习',text:'DELF B2 和 DALF C1 真题题库，听力、阅读、写作、口语四项都有，做完可以看复盘解析和原文定位。'},
+  {href:'#/apprendre',fr:'Apprendre',zh:'法语学习',text:'单词和语法（含动词变位、语音发音）都标了 A1 到 C2 的难度，可以记录学习进度；还有 DELF B2 和 DALF C1 真题练习，听力、阅读、写作、口语四项都有，做完可以看复盘解析和原文定位。'},
   {href:'#/professeurs',fr:'Professeurs',zh:'找老师',text:'正在招募法语老师，之后会在这里介绍每位老师的教学方向，帮你找到合适的辅导。'},
  ];
  return <>
@@ -185,7 +184,7 @@ export function Favorites({Hero}){
     <div className="section-head"><div><p className="hand kicker green">Exercices · <span>题库收藏</span></p><h2>练习</h2></div><small className="muted">{exos.length} 道</small></div>
     {exos.length?<ul className="search-results">{exos.map(({bank,id,e})=><li key={bank.id+id}><a href={bank.href+'#'+id}><span><b className="serif">{e?.title||id}</b><small className="muted">{bank.exam} {bank.level}{e?' · '+(CATS[e.category]||e.category)+(e.titleZh?' · '+e.titleZh:''):''}</small></span><ArrowRight size={16}/></a></li>)}</ul>
      :<p className="muted">还没有收藏的练习。在 DELF B2 或 DALF C1 题库里点练习卡片右上角的书签，就会出现在这里。</p>}
-    <div className="row-actions"><a className="btn" href="#/exercer">去题库练习 <ArrowRight size={14}/></a></div>
+    <div className="row-actions"><a className="btn" href="#/apprendre">去真题练习 <ArrowRight size={14}/></a></div>
    </section>
    <section className="card" id="mots">
     <div className="section-head"><div><p className="hand kicker">Carnet · <span>生词本</span></p><h2>单词</h2></div><small className="muted">{book.words.length} 个</small></div>

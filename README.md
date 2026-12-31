@@ -1,6 +1,6 @@
 # 胡桃法语 · Noix le français
 
-胡桃法语的完整网站：首页门户 + 系统学习 + 阅读精听 + 题库练习 + 找老师。
+胡桃法语的完整网站：首页门户 + 法语学习 + 阅读精听 + 题库练习 + 找老师。
 题库练习板块包含两套完整题库，原样迁入：
 
 | 题库 | 来源分支 / 提交 | 组数 | 访问方式 |
@@ -13,7 +13,7 @@
 ## 目录
 
 ```
-index.html, src/          门户（首页、系统学习、阅读精听、题库练习、找老师、账号）
+index.html, src/          门户（首页、法语学习、阅读精听、题库练习、找老师、账号）
 src/site.js               门户里可编辑的文字与占位内容（sample: true 为待替换的示例）
 public/                   门户的字体、图片
 apps/b2/                  DELF B2 完整应用（原分支文件树），站点路径 /b2/
@@ -60,7 +60,7 @@ npm test               # 后端接口 + B2 + C1 测试
 
 新闻板块（长文、短讯、听一听）的写法和更新步骤见 `docs/contenu.md`。
 
-「系统学习 · 单词」的词库在 `src/mots.js`，每个主题一本词书，按水平的词书自动汇总；加词后运行 `python3 scripts/ecoute-tts.py` 录音。练习规则在 `src/mots-core.js`。音标和例句在 `src/mots-exemples.js`（按行对应，加词时一起加）；自定义词书的音标来自 `scripts/phonetique.tsv`。学习记录、自定义词书和生词本存在本机，登录后由 `src/mots-sync.js` 合并到账号。
+「法语学习 · 单词」的词库在 `src/mots.js`，每个主题一本词书，按水平的词书自动汇总；加词后运行 `python3 scripts/ecoute-tts.py` 录音。练习规则在 `src/mots-core.js`。音标和例句在 `src/mots-exemples.js`（按行对应，加词时一起加）；自定义词书的音标来自 `scripts/phonetique.tsv`。学习记录、自定义词书和生词本存在本机，登录后由 `src/mots-sync.js` 合并到账号。
 
 门户其他板块目前只做了版式。编辑 `src/site.js` 即可替换今日推送、新闻、课程、文章、听写和老师；把对应条目的 `sample: true` 去掉，「示例 / 版式占位」标记就会消失。题库练习板块里的数字来自真实题库，构建时自动统计（`src/bank-stats.json`）。
 

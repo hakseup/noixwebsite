@@ -75,7 +75,7 @@ export function buildIndex(){
  const pages=[...NAV.filter(n=>n.id).map(n=>({zh:n.zh,fr:n.fr,href:'#/'+n.id})),
   {zh:'我的收藏',fr:'Mes favoris',href:'#/favoris',also:'生词本 收藏'},{zh:'外观设置',fr:'Réglages',href:'#/reglages',also:'主题 夜间模式'},
   {zh:'关于我们',fr:'À propos',href:'#/a-propos'},{zh:'投稿与纠错',fr:'Contribuer',href:'#/contribuer'},{zh:'新闻来源说明',fr:'Sources',href:'#/sources'},{zh:'联系我们',fr:'Contact',href:'#/contact'},
-  ...BANKS.map(b=>({zh:`${b.exam} ${b.level} 题库`,fr:`${b.exam} ${b.level}`,href:'#/exercer',also:b.parts.map(p=>p[1]).join(' ')}))];
+  ...BANKS.map(b=>({zh:`${b.exam} ${b.level} 题库`,fr:`${b.exam} ${b.level}`,href:'#/apprendre',also:b.parts.map(p=>p[1]).join(' ')}))];
  return {vocab,topics,articles,lines,pages};
 }
 

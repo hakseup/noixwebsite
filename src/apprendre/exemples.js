@@ -1,4 +1,4 @@
-// 「系统学习」首页上的动词变位表和发音例子。文字也用来生成录音（scripts/voix-textes.mjs）。
+// 「法语学习」首页上的动词变位表和发音例子。文字也用来生成录音（scripts/voix-textes.mjs）。
 const verb=(id,fr,zh,text)=>({id,fr,zh,forms:text.split('|').map(f=>{const at=Math.max(f.lastIndexOf(' '),f.lastIndexOf('’'));return [f.slice(0,at+1),f.slice(at+1)];})});
 // id 对应 learn-data.js 里动词变位的课；每行是 [人称, 变位]。
 export const VERBS=[

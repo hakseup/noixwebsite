@@ -116,7 +116,7 @@ export function SearchPage({Hero}){
      {!open&&r.topics.length>FIRST&&<button type="button" className="btn" onClick={()=>setAll(term)}>再看 {r.topics.length-FIRST} 个</button>}</Section>}
     {r.pages.length>0&&<Section title="页面"><div className="row-actions">{r.pages.map(p=><a key={p.zh} className="btn" href={p.href}>{p.zh}</a>)}</div></Section>}
    </>}
-   {term&&!nothing&&<p className="muted small sr-foot">搜索范围：法中词典、今日推送的词句、系统学习和法国新闻全文，不含题库里的题目。词典释义来自 <a className="link" href="/mots/NOTICE.txt" target="_blank" rel="noopener noreferrer">CFDICT 与 Wiktionary（CC BY-SA）</a>，仅供参考。</p>}
+   {term&&!nothing&&<p className="muted small sr-foot">搜索范围：法中词典、今日推送的词句、法语学习和法国新闻全文，不含题库里的题目。词典释义来自 <a className="link" href="/mots/NOTICE.txt" target="_blank" rel="noopener noreferrer">CFDICT 与 Wiktionary（CC BY-SA）</a>，仅供参考。</p>}
   </div></main>
  </>;
 }

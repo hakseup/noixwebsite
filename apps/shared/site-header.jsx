@@ -59,7 +59,7 @@ export function SiteHeader({level,user,menu=[],notices,onMenu}){
   {onMenu&&<button className="nx-icon nx-burger" aria-label="打开题库目录" onClick={onMenu}><Menu size={20}/></button>}
   <a className="nx-brand" href="/#/" aria-label="胡桃法语首页"><img src="/images/logo.png" alt="" width="48" height="48"/><span><b>胡桃法语</b><small className="nx-hand">{level}</small></span></a>
   <nav className="nx-nav" aria-label="网站导航">
-   {NAV.map(n=><a key={n.id} href={'/#/'+n.id} className={n.id==='exercer'?'on':''} aria-current={n.id==='exercer'?'page':undefined}>{n.zh}<small className="nx-hand">{n.fr}</small></a>)}
+   {NAV.map(n=><a key={n.id} href={'/#/'+n.id} className={n.id==='apprendre'?'on':''} aria-current={n.id==='apprendre'?'page':undefined}>{n.zh}<small className="nx-hand">{n.fr}</small></a>)}
   </nav>
   <form className="nx-search" role="search" onSubmit={e=>{e.preventDefault();location.assign('/#/recherche?q='+encodeURIComponent(q.trim()));}}>
    <Search size={16} aria-hidden="true"/><input aria-label="搜索" placeholder="搜单词或中文意思" value={q} onChange={e=>setQ(e.target.value)}/>
@@ -69,7 +69,7 @@ export function SiteHeader({level,user,menu=[],notices,onMenu}){
    <button className={'nx-avatar'+(open?' open':'')} aria-label="我的账号、学习设置与外观" aria-haspopup="true" aria-expanded={open} onClick={()=>setOpen(v=>!v)}><span className="nx-hand">{initial||'N'}</span></button>
    {open&&<div className="nx-menu" role="menu">
     <div className="nx-menu-user"><span className="nx-hand">{initial||'N'}</span><div><b>{user?.email||'还没有登录'}</b><small>{user?'题库记录随账号云端同步':'登录后学习记录自动云端同步'}</small></div></div>
-    <nav className="nx-menu-nav" aria-label="网站导航">{NAV.map(n=><a key={n.id} href={'/#/'+n.id} className={n.id==='exercer'?'on':''}>{n.zh}</a>)}</nav>
+    <nav className="nx-menu-nav" aria-label="网站导航">{NAV.map(n=><a key={n.id} href={'/#/'+n.id} className={n.id==='apprendre'?'on':''}>{n.zh}</a>)}</nav>
     {menu.filter(Boolean).map(m=><button key={m.label} role="menuitem" onClick={()=>{setOpen(false);m.onClick();}}>{m.icon||<UserRound size={16}/>} {m.label}{m.badge?<b className="nx-badge">{m.badge}</b>:null}</button>)}
     <button role="menuitem" onClick={openNews}><Bell size={16}/> 消息{unread>0&&<b className="nx-badge">{unread}</b>}</button>
     <a role="menuitem" href="/#/favoris"><Bookmark size={16}/> 我的收藏与生词本</a>
