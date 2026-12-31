@@ -59,7 +59,7 @@ function Verbs({track,playing}){
  </section>;
 }
 
-const NAMES={'u-ou':'u 和 ou',nasales:'鼻化元音',liaison:'联诵',intonation:'疑问语调'};
+export const NAMES={'u-ou':'u 和 ou',nasales:'鼻化元音',liaison:'联诵',intonation:'疑问语调'};
 export function Sounds({track,playing}){
  const list=lessonsOf(track).filter(l=>SOUNDS[l.id]),[id,setId]=useState('liaison'),lesson=list.find(l=>l.id===id)||list[0];
  return <section className="ac-son" aria-labelledby="ac-s">

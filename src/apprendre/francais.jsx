@@ -1,53 +1,58 @@
-// 「法语学习」：把系统学习和题库练习放进一页的三个待选版面。动词变位并进语法。
+// 「法语学习」：单词、语法、真题练习三块的四个待选版面。变位和发音都收进语法；真题练习保留线条框。
 import React,{useMemo,useState} from 'react';
 import {ArrowRight} from 'lucide-react';
 import {useAccount} from '../account.jsx';
-import {BANKS,UPCOMING_BANKS} from '../site.js';
+import {BANKS} from '../site.js';
 import {overview} from '../progress.js';
 import {speak,useSpeaking} from '../speech.js';
-import {Listen,Sounds,Title,Words,lessonsOf} from './accueil.jsx';
-import {VERBS,formText} from './exemples.js';
+import {Listen,NAMES,Title,Words,lessonsOf} from './accueil.jsx';
+import {SOUNDS,VERBS,formText} from './exemples.js';
 
-// 语法：上面是例句，下面是动词变位，两边各自切换。
-function Grammar({home,level,playing}){
- const track=home.tracks.find(t=>t.id==='grammaire'),conj=home.tracks.find(t=>t.id==='conjugaison');
- const all=lessonsOf(track),first=Math.max(0,all.findIndex(l=>l.id===track.next?.id)),[id,setId]=useState(null),[n,setN]=useState(2);
+const Tabs=({list,on,pick,...rest})=><ul className="ac-tabs" {...rest}>{list.map(([id,name])=><li key={id}><button type="button" aria-pressed={id===on} onClick={()=>pick(id)}>{name}</button></li>)}</ul>;
+
+function Rules({track,level,playing}){
+ const all=lessonsOf(track),first=Math.max(0,all.findIndex(l=>l.id===track.next?.id)),[id,setId]=useState(null);
  const order=[...all.slice(first),...all.slice(0,first)],mine=level?order.filter(l=>l.level===level):[];
- const list=[...mine,...order.filter(l=>!mine.includes(l))].slice(0,4),lesson=list.find(l=>l.id===id)||list[0],verb=VERBS[n];
- return <section className="ac-gram fr-gram" aria-labelledby="fr-g">
-  <header><Title id="fr-g" href={track.href} text="语法"><small>{track.total+conj.total} 课</small></Title><a className="ac-more" href={lesson.href}>看讲解</a></header>
-  <div className="fr-two">
-   <div className="fr-ex"><div className="ac-show" key={lesson.id}><p className="serif ac-line" lang="fr">{lesson.example}{'\u00a0'}</p><Listen id="fr-gram" text={lesson.example} label="朗读例句" playing={playing}/></div>
-    <ul className="ac-tabs">{list.map(l=><li key={l.id}><button type="button" aria-pressed={l===lesson} onClick={()=>setId(l.id)}>{l.zh.replace(/（.*/,'')}</button></li>)}</ul></div>
-   <div className="fr-conj"><h3><a href={conj.href}>动词变位</a></h3>
-    <ul className="fr-forms hand" lang="fr" key={verb.fr}>{verb.forms.map(f=><li key={f[0]}><button type="button" className={playing===formText(f)?'on':''} title="听发音" onClick={()=>speak(formText(f),[formText(f)])}><span>{f[0]}</span>{f[1]}</button></li>)}</ul>
-    <ul className="ac-tabs" lang="fr">{VERBS.map((v,i)=><li key={v.fr}><button type="button" title={v.zh} aria-pressed={i===n} onClick={()=>setN(i)}>{v.fr}</button></li>)}</ul></div>
-  </div>
- </section>;
+ const list=[...mine,...order.filter(l=>!mine.includes(l))].slice(0,4),lesson=list.find(l=>l.id===id)||list[0];
+ return <><div className="ac-show" key={lesson.id}><p className="serif ac-line" lang="fr">{lesson.example}{'\u00a0'}</p><Listen id="fr-gram" text={lesson.example} label="朗读例句" playing={playing}/><p className="ac-tip">{lesson.detail}</p></div>
+  <Tabs list={list.map(l=>[l.id,l.zh.replace(/（.*/,'')])} on={lesson.id} pick={setId}/></>;
+}
+function Conj({playing}){
+ const [n,setN]=useState(2),verb=VERBS[n];
+ return <><ul className="fr-forms hand" lang="fr" key={verb.fr}>{verb.forms.map(f=><li key={f[0]}><button type="button" className={playing===formText(f)?'on':''} title="听发音" onClick={()=>speak(formText(f),[formText(f)])}><span>{f[0]}</span>{f[1]}</button></li>)}</ul>
+  <Tabs lang="fr" list={VERBS.map((v,i)=>[i,v.fr])} on={n} pick={setN}/></>;
+}
+function Son({track,playing}){
+ const list=lessonsOf(track).filter(l=>SOUNDS[l.id]),[id,setId]=useState('liaison'),lesson=list.find(l=>l.id===id)||list[0];
+ return <><div className="ac-show" key={lesson.id}><p className="hand ac-line" lang="fr">{SOUNDS[lesson.id].split(/[{}]/).map((t,i)=>i%2?<em key={i}>{t}</em>:t)}{'\u00a0'}</p><Listen id="ac-son" text={lesson.example} label="听这一句" playing={playing}/><p className="ac-tip">{lesson.detail}</p></div>
+  <Tabs list={list.map(l=>[l.id,NAMES[l.id]])} on={lesson.id} pick={setId}/></>;
 }
 
-function Exam({bank,practiced}){
- return <div className={'fr-exam is-'+bank.id}>
-  <a className="fr-name hand" href={bank.href} lang="fr">{bank.exam} <b>{bank.level}</b></a>
-  <p className="fr-count">{bank.total} 组练习{practiced>0&&<>，已练 {practiced} 组</>}</p>
+// 语法：tabs 时三类内容切换着看，否则三类同时摆出来。
+function Grammar({home,level,playing,tabs}){
+ const [g,c,s]=['grammaire','conjugaison','phonetique'].map(id=>home.tracks.find(t=>t.id===id)),[at,setAt]=useState('rules');
+ const parts=[['rules','语法点',g,<Rules track={g} level={level} playing={playing}/>],['conj','动词变位',c,<Conj playing={playing}/>],['son','语音发音',s,<Son track={s} playing={playing}/>]];
+ const head=<Title id="fr-g" href={g.href} text="语法"><small>{g.total+c.total+s.total} 课</small></Title>;
+ if(tabs){const cur=parts.find(p=>p[0]===at);return <section className="ac-gram fr-gram is-tabs" aria-labelledby="fr-g"><header>{head}<div className="fr-kinds" role="group" aria-label="语法内容">{parts.map(([k,l])=><button key={k} type="button" aria-pressed={k===at} onClick={()=>setAt(k)}>{l}</button>)}</div></header><div className="fr-part" key={at}>{cur[3]}</div></section>;}
+ return <section className="ac-gram fr-gram" aria-labelledby="fr-g"><header>{head}<a className="ac-more" href={g.href}>看讲解</a></header>
+  <div className="fr-three">{parts.map(([k,l,t,body])=><div className={'fr-part is-'+k} key={k}><h3><a href={t.href}>{l}</a></h3>{body}</div>)}</div></section>;
+}
+
+function Exam({bank,photo,practiced}){
+ return <article className={'fr-exam'+(photo?' has-photo':'')}>
+  {photo&&<a className="fr-cover" href={bank.href} tabIndex={-1} aria-hidden="true" style={{'--img':`url(${bank.image})`,'--img-pos':bank.imagePos}}/>}
+  <p className="fr-top"><a className="fr-name hand" href={bank.href} lang="fr">{bank.exam} <b>{bank.level}</b></a><span>{bank.total} 组{practiced>0&&`，已练 ${practiced} 组`}</span></p>
   <ul className="fr-parts">{bank.parts.map(([k,l])=><li key={k}><span>{l}</span><b className="hand">{bank.categories[k]||0}</b></li>)}</ul>
-  <p className="fr-act"><a className="ac-go" href={bank.href}>进入题库 <ArrowRight size={18}/></a><a href={bank.href+'?view=mistakes'}>错题回顾</a>{[['bookmarks','我的收藏'],['notes','单词笔记'],['downloads','PDF 下载']].map(([q,l])=><a key={q} className="fr-more" href={bank.href+'?view='+q}>{l}</a>)}</p>
- </div>;
-}
-function Exams({stats,title=true}){
- return <section className="fr-bank" aria-label="题库练习">
-  {title&&<header><Title id="fr-b" href="#/apprendre" text="题库练习"/><p className="ac-more">DELF 和 DALF 真题</p></header>}
-  {BANKS.map(b=><Exam key={b.id} bank={b} practiced={stats.per[b.id].practiced}/>)}
-  <p className="fr-soon">{UPCOMING_BANKS.map(b=>`${b.exam} ${b.level}`).join('、')} 正在整理</p>
- </section>;
+  <p className="fr-act"><a className="btn primary" href={bank.href}>进入题库 <ArrowRight size={16}/></a><a className="btn" href={bank.href+'?view=mistakes'}>错题回顾</a>{[['bookmarks','我的收藏'],['notes','单词笔记']].map(([q,l])=><a key={q} className="btn fr-extra" href={bank.href+'?view='+q}>{l}</a>)}</p>
+ </article>;
 }
 
-export function Francais({v,home,level,part}){
+export function Francais({v,home,level}){
  const playing=useSpeaking(),{user}=useAccount(),stats=useMemo(()=>overview(BANKS,user?.id),[user?.id]);
- const learn=<><Words key={home.book.id+home.book.unit} home={home} playing={playing}/><Grammar key={level} home={home} level={level} playing={playing}/><Sounds track={home.tracks.find(t=>t.id==='phonetique')} playing={playing}/></>;
- if(v==='3')return <div className={'wrap ac fr fr-3 '+part} key={part}>{part==='bank'?<Exams stats={stats} title={false}/>:learn}</div>;
- return <div className={'wrap ac fr fr-'+v}>{learn}<Exams stats={stats}/></div>;
-}
-export function PartSwitch({part,setPart}){
- return <div className="fr-seg" role="group" aria-label="学习或练题">{[['learn','学习'],['bank','题库练习']].map(([k,l])=><button key={k} type="button" aria-pressed={k===part} onClick={()=>setPart(k)}>{l}</button>)}</div>;
+ return <div className={'wrap ac fr fr-'+v}>
+  <Words key={home.book.id+home.book.unit} home={home} playing={playing}/>
+  <Grammar key={level} home={home} level={level} playing={playing} tabs={v==='3'||v==='4'}/>
+  <section className="fr-bank" aria-labelledby="fr-b"><header><Title id="fr-b" href="#/apprendre" text="真题练习"/></header>
+   {BANKS.map(b=><Exam key={b.id} bank={b} photo={v!=='3'} practiced={stats.per[b.id].practiced}/>)}</section>
+ </div>;
 }
