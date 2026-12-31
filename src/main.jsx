@@ -147,7 +147,7 @@ function Home(){
      {BREVES.slice(0,3).map(n=><a key={n.id} className="news-line" href={'#/lire/'+n.id} title={n.title}><span className="serif">{n.title}</span><small>{n.zh}</small></a>)}
     </aside>
    </section>
-   <SectionCard to="apprendre" icon={FileText} tone="green" fr="Apprendre" zh="系统学习" desc="按语法、词汇、变位和发音选择学习内容。" foot={<>即将开课 · <span className="hand orange">A1 → C2</span></>}/>
+   <SectionCard to="apprendre" icon={FileText} tone="green" fr="Apprendre" zh="法语学习" desc="单词、语法和 DELF、DALF 真题练习都在这里。" foot={<>即将开课 · <span className="hand orange">A1 → C2</span></>}/>
    <SectionCard to="lire" icon={Headphones} tone="blue" fr="Actualités" zh="法国新闻" desc="按主题和难度浏览法国新闻。" foot={<><b className="hand orange">{ARTICLES.length}</b> 篇中法对照内容 · 每天更新</>}/>
    <SectionCard to="professeurs" icon={Users} tone="red" fr="Professeurs" zh="找老师" desc="了解法语辅导方向与教师招募进展。" foot={<>老师招募中 · <span className="hand orange">bientôt</span></>}/>
   </div></div>
@@ -190,36 +190,6 @@ function QuickBar({saved}){
   {href:'#/professeurs',label:'我的课程'},
  ];
  return <nav className="quick-bar" aria-label="快速入口"><span className="hand">Accès rapide</span><div>{items.map(i=><a key={i.label} href={i.href}>{i.label}{i.n!=null&&<b className="hand">{i.n}</b>}</a>)}</div></nav>;
-}
-
-/* ---------- 题库练习 ---------- */
-function Exercises(){
- const account=useAccount(),stats=useMemo(()=>overview(BANKS,account.user?.id),[account.user?.id]);
- return <>
-  <Hero kicker="Banque d’exercices" title="S’exercer" subtitle="DELF / DALF 真题题库：听力、阅读、写作、口语，做完看复盘解析和原文定位。"
-   aside={<p>共 {BANKS.reduce((n,b)=>n+b.total,0)} 组练习 · 已练 {stats.practiced} 组</p>}/>
-  <main className="grid-bg"><div className="wrap stack">
-   {BANKS.map(b=><section key={b.id} className="card bank-row">
-    <a className="bank-cover" href={b.href} style={{'--img':`url(${b.image})`,'--img-pos':b.imagePos}}><span className="hand">{b.exam} {b.level}</span></a>
-    <div className="bank-info">
-     <p className="hand kicker orange">{b.exam} {b.level} · Banque complète</p>
-     <h2>{b.exam} {b.level} 题库 <small className="muted">{b.total} 组</small></h2>
-     <p className="muted small">{b.note}</p>
-     <ul className="parts">{b.parts.map(([k,l])=><li key={k}><span>{l}</span><b className="hand">{b.categories[k]||0}</b></li>)}</ul>
-     <div className="row-actions">
-      <a className="btn primary" href={b.href}>进入题库 <ArrowRight size={16}/></a>
-      <a className="btn" href={b.href+'?view=mistakes'}>错题回顾</a>
-      <a className="btn" href={b.href+'?view=bookmarks'}>我的收藏</a>
-      <a className="btn" href={b.href+'?view=notes'}>单词笔记</a>
-      <a className="btn" href={b.href+'?view=downloads'}>PDF 下载</a>
-      {!account.entitled&&<button className="btn ghost" onClick={()=>account.open(account.user?'redeem':'login')}><Lock size={14}/> {account.user?'输入兑换码开通':'登录后开通'}</button>}
-     </div>
-     <p className="small muted">本机已练 {stats.per[b.id].practiced} 组 · 收藏 {stats.per[b.id].bookmarks} 组</p>
-    </div>
-   </section>)}
-   <div className="soon-row">{UPCOMING_BANKS.map(b=><div key={b.level} className="card soon-card"><span className="hand big">{b.level}</span><p>{b.exam} {b.level} 题库</p><small className="muted">题库整理中 · 即将上线</small></div>)}</div>
-  </div></main>
- </>;
 }
 
 /* ---------- 法国新闻 ---------- */
@@ -397,8 +367,10 @@ function Footer({route}){
 function App(){
  const segments=useRoute().split('?')[0].split('/');
  const [route]=segments,{user,ready}=useAccount();
+ // 题库练习已并进法语学习，旧链接跳过去。
+ useEffect(()=>{if(route==='exercer')location.replace('#/apprendre');},[route]);
  useEffect(()=>{if(ready)startSync(user?.id);},[ready,user?.id]);
- const Page={'':Home,exercer:Exercises,apprendre:Learn,lire:Read,professeurs:Teachers,recherche:SearchPage,admin:Admin,reglages:Settings,'a-propos':About,contribuer:Contribute,sources:Sources,contact:Contact,favoris:Favorites,carnet:Favorites}[route]||Home;
+ const Page={'':Home,apprendre:Learn,lire:Read,professeurs:Teachers,recherche:SearchPage,admin:Admin,reglages:Settings,'a-propos':About,contribuer:Contribute,sources:Sources,contact:Contact,favoris:Favorites,carnet:Favorites}[route]||Home;
  useEffect(()=>{const n=NAV.find(n=>n.id===route);document.title=route==='admin'?'管理后台 · Maison Noix':route==='reglages'?'外观设置 · Maison Noix':PAGE_TITLES[route]?`${PAGE_TITLES[route]} · Maison Noix`:n&&n.id?`${n.zh} · Maison Noix`:'Maison Noix · 胡桃法语';},[route]);
  return <><Header route={route}/><Page Hero={Hero} segments={segments}/>{Page!==Home&&<Footer route={route}/>}</>;
 }

@@ -6,8 +6,7 @@ import {dailyWord,dailySentence} from './daily.js';
 export const NAV=[
  {id:'',zh:'首页',fr:'Accueil'},
  {id:'lire',zh:'法国新闻',fr:'Actualités'},
- {id:'apprendre',zh:'系统学习',fr:'Apprendre'},
- {id:'exercer',zh:'题库练习',fr:"S'exercer"},
+ {id:'apprendre',zh:'法语学习',fr:'Apprendre'},
  {id:'professeurs',zh:'找老师',fr:'Professeurs'},
 ];
 

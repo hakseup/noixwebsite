@@ -40,7 +40,7 @@ function Learning({scope,Hero,segments}){
   level={level} finished={finished} finish={finish}/>;
 
  return <>
-  <Hero kicker="Apprendre · 系统学习" title="Pas à pas." subtitle="先背几个词，再看一点语法。" aside={<LevelPicker level={level} setLevel={setLevel}/>}/>
+  <Hero kicker="Apprendre · 法语学习" title="Pas à pas." subtitle="先学一点，再做几道真题。" aside={<LevelPicker level={level} setLevel={setLevel}/>}/>
   <main className="grid-bg ac-main"><Accueil home={learnHome({mots,level,finished})} level={level}/></main>
  </>;
 }
