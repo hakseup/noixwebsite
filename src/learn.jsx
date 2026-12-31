@@ -6,7 +6,7 @@ import {Mots} from './mots.jsx';
 import {useMots} from './mots-store.js';
 import {learnHome,learnHref} from './apprendre/data.js';
 import {LevelPicker} from './apprendre/shared.jsx';
-import {Accueil} from './apprendre/accueil.jsx';
+import {Francais,PartSwitch} from './apprendre/francais.jsx';
 import './apprendre/apprendre.css';
 import {LEARNING_EVENT,learningKey} from './mots-sync.js';
 
@@ -29,6 +29,8 @@ function Learning({scope,Hero,segments}){
   const next=change(progress);setProgress(next);
   try{localStorage.setItem(key,JSON.stringify(next));window.dispatchEvent(new Event(LEARNING_EVENT));}catch{/* Learning remains usable without storage. */}
  };
+ const [v,setV]=useState(()=>window.__v||new URLSearchParams(location.search).get('v')||'1'),[part,setPart]=useState('learn'); // 选定版面前用 ?v= 切换
+ useEffect(()=>{const f=()=>setV(window.__v);window.addEventListener('noix-v',f);return()=>window.removeEventListener('noix-v',f);},[]);
  const track=TRACKS.find(t=>t.id===segments[1]);
  const done=progress.done||{},mots=useMots(scope);
  const finished=(t,entry)=>t.id==='vocabulaire'?mots.isMastered(entry.fr):!!done[t.id+'/'+entry.id];
@@ -40,8 +42,8 @@ function Learning({scope,Hero,segments}){
   level={level} finished={finished} finish={finish}/>;
 
  return <>
-  <Hero kicker="Apprendre · 系统学习" title="Pas à pas." subtitle="先背几个词，再看一点语法。" aside={<LevelPicker level={level} setLevel={setLevel}/>}/>
-  <main className="grid-bg ac-main"><Accueil home={learnHome({mots,level,finished})} level={level}/></main>
+  <Hero kicker="Apprendre · 法语学习" title="Pas à pas." subtitle="先学一点，再做几道真题。" aside={<>{v==='3'&&<PartSwitch part={part} setPart={setPart}/>}{(v!=='3'||part==='learn')&&<LevelPicker level={level} setLevel={setLevel}/>}</>}/>
+  <main className="grid-bg ac-main"><Francais v={v} part={part} home={learnHome({mots,level,finished})} level={level}/></main>
  </>;
 }
 
