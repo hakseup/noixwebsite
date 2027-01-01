@@ -4,7 +4,7 @@ import '@fontsource/nunito/400.css';
 import '@fontsource/nunito/500.css';
 import '@fontsource/nunito/700.css';
 import 'lxgw-wenkai-webfont/lxgwwenkai-regular.css';
-import {Search,Volume2,Plus,Layers,FileText,Headphones,Users,ArrowRight,Lock,Menu,X,Check,LogOut,UserRound,Shield,Bookmark,Play,Pause,Square} from 'lucide-react';
+import {Search,Volume2,Plus,Layers,FileText,Headphones,Users,ArrowRight,Lock,Menu,X,Check,LogOut,UserRound,Shield,Bookmark,Play,Pause,Square,Timer} from 'lucide-react';
 import {AccountProvider,useAccount,api} from './account.jsx';
 import {THEMES,NIGHT_MODES,useTheme} from './theme.js';
 import {NAV,HERO,TODAY,BANKS,UPCOMING_BANKS,NEWS} from './site.js';
@@ -23,6 +23,8 @@ import {ART} from './longread-art.js';
 import {speak as readAloud,stopSpeaking,useSpeaking} from './speech.js';
 import {Mascot,MascotHead} from './mascot.jsx';
 import './portal.css';
+import {Horloge,ClockPill} from './horloge.jsx';
+import {bindClock} from './clock-store.js';
 import './noix-ip.css';
 import './theme.css';
 
@@ -89,11 +91,13 @@ function AvatarMenu({initial,route}){
    {u?<>
     <button role="menuitem" onClick={()=>go('account')}><UserRound size={16}/> 我的学习账号</button>
     <a role="menuitem" href="#/favoris"><Bookmark size={16}/> 我的收藏</a>
+    <a role="menuitem" href="#/horloge"><Timer size={16}/> 核桃钟</a>
     {u.admin&&<a role="menuitem" href="#/admin"><Shield size={16}/> 管理后台</a>}
    </>:<>
     <button role="menuitem" onClick={()=>go('login')}><UserRound size={16}/> 登录</button>
     <button role="menuitem" onClick={()=>go('register')}><Plus size={16}/> 注册账号</button>
     <a role="menuitem" href="#/favoris"><Bookmark size={16}/> 我的收藏</a>
+    <a role="menuitem" href="#/horloge"><Timer size={16}/> 核桃钟</a>
    </>}
    <div className="menu-theme">
     <p className="menu-head"><span className="hand">Apparence</span><span>外观 · 主题色</span></p>
@@ -189,6 +193,7 @@ function QuickBar({saved}){
  // 题库只从「题库」入口进入；错题和题目收藏留在各题库里。「我的收藏」是题库以外的全站内容。
  const items=[
   ...BANKS.map(b=>({href:b.href,label:`${b.exam} ${b.level} 题库`,n:b.total})),
+  {href:'#/horloge',label:'核桃钟'},
   {href:'#/favoris',label:'我的收藏',n:saved||null},
   {href:'#/professeurs',label:'我的课程'},
  ];
@@ -401,9 +406,10 @@ function App(){
  const segments=useRoute().split('?')[0].split('/');
  const [route]=segments,{user,ready}=useAccount();
  useEffect(()=>{if(ready)startSync(user?.id);},[ready,user?.id]);
- const Page={'':Home,exercer:Exercises,apprendre:Learn,lire:Read,professeurs:Teachers,recherche:SearchPage,admin:Admin,reglages:Settings,'a-propos':About,contribuer:Contribute,sources:Sources,contact:Contact,favoris:Favorites,carnet:Favorites}[route]||Home;
+ useEffect(()=>{if(ready)bindClock(user?.id);},[ready,user?.id]);
+ const Page={'':Home,exercer:Exercises,apprendre:Learn,lire:Read,professeurs:Teachers,recherche:SearchPage,admin:Admin,reglages:Settings,'a-propos':About,contribuer:Contribute,sources:Sources,contact:Contact,favoris:Favorites,carnet:Favorites,horloge:Horloge}[route]||Home;
  useEffect(()=>{const n=NAV.find(n=>n.id===route);document.title=route==='admin'?'管理后台 · Maison Noix':route==='reglages'?'外观设置 · Maison Noix':PAGE_TITLES[route]?`${PAGE_TITLES[route]} · Maison Noix`:n&&n.id?`${n.zh} · Maison Noix`:'Maison Noix · 胡桃法语';},[route]);
- return <><Header route={route}/><Page Hero={Hero} segments={segments}/>{Page!==Home&&<Footer route={route}/>}</>;
+ return <><Header route={route}/><Page Hero={Hero} segments={segments}/>{Page!==Home&&<Footer route={route}/>}<ClockPill route={route}/></>;
 }
 
 createRoot(document.getElementById('root')).render(<AccountProvider><App/></AccountProvider>);

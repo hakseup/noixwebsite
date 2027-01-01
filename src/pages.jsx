@@ -18,7 +18,7 @@ export const FOOTER_LINKS=[
  {id:'sources',zh:'新闻来源说明'},
  {id:'contact',zh:'联系我们'},
 ];
-export const PAGE_TITLES={'a-propos':'关于我们','contribuer':'投稿与纠错','sources':'新闻来源说明','contact':'联系我们','favoris':'我的收藏','recherche':'搜索'};
+export const PAGE_TITLES={'a-propos':'关于我们','contribuer':'投稿与纠错','sources':'新闻来源说明','contact':'联系我们','favoris':'我的收藏','recherche':'搜索','horloge':'核桃钟'};
 
 const query=()=>new URLSearchParams(location.hash.split('?')[1]||'');
 
